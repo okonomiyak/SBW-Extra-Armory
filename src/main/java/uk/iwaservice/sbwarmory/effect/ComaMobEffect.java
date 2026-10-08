@@ -15,7 +15,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public class ComaMobEffect extends MobEffect {
 
     private static final String SPEED_MODIFIER_UUID = "a1e4d9c2-3b1a-4f2e-9c3a-a00000000001";
-    private static final int BLINDNESS_TOPUP_TICKS = 30; // > 1 effect tick, so it never visibly lapses
+    /**
+     * Vanilla's blindness fog starts thinning below 20 ticks left, so it's topped up to this whenever it drops
+     * below REFRESH_BELOW_TICKS - not every tick, since each extension sends players an effect-update
+     * packet. The 10-tick margin covers client/server latency.
+     */
+    private static final int BLINDNESS_TOPUP_TICKS = 40;
+    private static final int REFRESH_BELOW_TICKS = 30;
 
     public ComaMobEffect() {
         super(MobEffectCategory.HARMFUL, 0x2B2B3A);
@@ -24,7 +30,10 @@ public class ComaMobEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLINDNESS_TOPUP_TICKS, 0, true, false));
+        MobEffectInstance current = entity.getEffect(MobEffects.BLINDNESS);
+        if (current == null || current.getDuration() < REFRESH_BELOW_TICKS) {
+            entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLINDNESS_TOPUP_TICKS, 0, true, false));
+        }
     }
 
     @Override

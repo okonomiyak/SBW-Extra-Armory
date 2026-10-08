@@ -112,7 +112,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 ### 4.1 暗視ゴーグル (`night_vision_goggles` / `night_vision_goggles_red`)
 - **本物の`ArmorItem`(HEADスロット)**。素材はレザー相当(防御力1)を流用。
 - GeckoLibの`GeoArmorRenderer`+`armorHead`ボーン(`pivot=[0,24,0]`必須、プレイヤーモデルの頭座標系に合わせる)で専用3Dモデルを描画。5%大きめにスケール(`withScale(1.05F)`)してバニラの頭とのZファイティングを回避。
-- 装備中(頭スロットに入っている間)、`inventoryTick`でバニラ`NIGHT_VISION`効果を継続付与(220tickごとに再付与)。
+- 装備中(頭スロットに入っている間)、`inventoryTick`でバニラ`NIGHT_VISION`効果を継続付与。残り210tick未満になったときだけ240tickに延長する(バニラは残り200tickで点滅し始めるので、その手前で延長。延長のたびに効果更新パケットが飛ぶため、毎tickは延長しない)。
 - **Nキー**(`ModKeyMappings.TOGGLE_NIGHT_VISION`)でON/OFFトグル可能。NBTの`Active`フラグ(既定true)で管理、`ToggleNightVisionPacket`でサーバーに反映。
 - 緑エフェクトは**一人称視点かつ効果ON**の時だけ有効。当初はバニラPostChain(`GameRenderer#loadEffect`)を使う専用シェーダーJSONだったが、Rubidium/Oculus系の軽量化Modを併用する実機環境でPostChainがシェーダーパック未選択でも黙って無効化される事例が確認されたため、**HUDレイヤーへのブレンド描画方式に切り替え済み**(`ClientForgeEvents#drawNightVisionOverlay`)。Sodium系Modの影響を受けない。`ClientModEvents#onRegisterGuiOverlays`で`RegisterGuiOverlaysEvent#registerBelowAll`(ID `night_vision`)として登録し、HUDの一番下に描くので、ホットバー・体力・照準などはゴーグルの色・ノイズ・視野の影響を受けずに上に表示される(以前は`RenderGuiEvent.Post`でHUDごと緑になっていた)。バニラの画面端の暗がり(vignette)と同じく、描く間は深度テストと深度書き込みを切る。HUDごと描かれないので、F1でHUDを消すと暗視の見た目も消える。旧`shaders/post/night_vision.json`は削除済み。
 - 見た目はEscape from Tarkov風の暗視装置(明るい蛍光グリーン、ざらつき、楕円の視野)。画面全体に次の5層を順に描く(定数は`NVG_*`):
@@ -133,7 +133,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 5.1 昏睡 (`coma`)
 - 移動速度 **-60%**(`MULTIPLY_TOTAL`)。攻撃力への影響なし。
-- 画面はバニラ`Blindness`を毎tick(`isDurationEffectTick`を常時trueに)再付与し続けることで暗闇状態を維持(専用の画面シェーダーは作っていない)。
+- 画面はバニラ`Blindness`を付け続けることで暗闇状態を維持(専用の画面シェーダーは作っていない)。毎tick確認し(`isDurationEffectTick`を常時true)、残り30tick未満になったときだけ40tickに延長(バニラの暗闇の霧は残り20tickから薄れ始めるので、その手前で延長)。昏睡が切れた後も最大2秒は暗闇が残る。
 - 効果アイコン: `textures/mob_effect/coma.png`(ユーザー提供、16x16)。
 
 ### 5.2 アイスティー (`iced_tea`)
@@ -214,7 +214,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 ### 9.2 ビークル無限弾薬箱 (`vehicle_ammo_box`)
 - 対象: 現在騎乗中のSuperbWarfare `VehicleEntity`が持つ**全武器スロット**+デコイ(スモーク/チャフ)。弾種選択UIは無し(無条件で全部補充)。
-- 武器: `VehicleEntity#getGunDataMap()`の全キーに対し`modifyGunData`で`GunData.ammo`(弾倉、`GunProp.MAGAZINE`が上限)と`GunData.backupAmmoCount`(予備弾、上限プロパティが無いため`999999`固定)の両方を補充。`VehicleEntity#getAmmo(GunData)`は弾倉が無い武器(`MAGAZINE<=0`)だと`backupAmmoCount`だけを表示/判定に使うため、両方触らないと「補充されない」ように見える(実際にハマった箇所)。
+- 武器: `VehicleEntity#getGunDataMap()`の全キーに対し`modifyGunData`で`GunData.ammo`(弾倉、`GunProp.MAGAZINE`が上限)と`GunData.backupAmmoCount`(予備弾、上限プロパティが無いため`999999`固定)の両方を補充。`VehicleEntity#getAmmo(GunData)`は弾倉が無い武器(`MAGAZINE<=0`)だと`backupAmmoCount`だけを表示/判定に使うため、両方触らないと「補充されない」ように見える(実際にハマった箇所)。`modifyGunData`は呼ぶたびに武器データ全体を保存し、強制フラグ付きで全員に同期するため、先に読み取りで確認して減っている武器にだけ呼ぶ(以前は毎tick全武器に呼んでいた)。
 - デコイ: `VehicleEntity#getDecoyCount()`/`setDecoyCount()`(乗り物本体の同期int値、GunDataとは別管理)を`DefaultVehicleData#getDecoyMagazineSize()`まで補充。デコイ非搭載の乗り物は上限0のため自動的に何もしない。
 
 ### 9.3 無限給電バッテリーパック (`vehicle_battery_pack`)
