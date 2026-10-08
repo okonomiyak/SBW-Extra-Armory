@@ -74,8 +74,8 @@ dependencies {
     // Hard dependency: SmokeClusterGrenadeEntity extends SuperbWarfare's GunGrenadeEntity directly.
     // Compiled against 0.8.9.1-hotfix; the same jar also runs on 0.8.9.0 (see SbwCompat).
     // Run the dev client/server on 0.8.9.0 with `-Psbw_runtime_file=8104849`.
-    // `gradlew compileJava -Psbw_file=8104849` should only fail in the version-guarded spots -
-    // ClientModEvents.ModernVehicleRenderers and VehicleAmmoBoxItem's decoy refill.
+    // `python tools/sbw_compat_check.py 8104849` (after compileJava) lists what 0.8.9.0 lacks; only the
+    // version-guarded spots should show - ClientModEvents.ModernVehicleRenderers and VehicleAmmoBoxItem's decoys.
     def sbwCompileFile = project.findProperty('sbw_file') ?: '8689629'
     modCompileOnly "curse.maven:superb-warfare-1218165:${sbwCompileFile}"
     modRuntimeOnly "curse.maven:superb-warfare-1218165:${project.findProperty('sbw_runtime_file') ?: sbwCompileFile}"

@@ -311,6 +311,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 - 0.8.9.0で劣る点: 機銃の発砲炎・ファン・舵が動かない、`Collision`を外すので地形傾きは簡易判定、デコイ補充なし。
 - 開発用: `gradlew runClient`/`runServer`に`-Psbw_runtime_file=8104849`を付けると0.8.9.0上で起動(コンパイルは常に0.8.9.1-hotfix)。`-Psbw_file=8104849`でのコンパイルは上記の隔離箇所でのみ失敗するのが正常。
+- 互換の照合ツール: `python tools/sbw_compat_check.py <CurseForgeファイルID or jar>`(`compileJava`後)。参照の欠落とオーバーライドの消失を検出する。0.8.9.0では隔離箇所の5件だけが出るのが正常。
 
 ---
 
