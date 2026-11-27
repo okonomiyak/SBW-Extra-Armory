@@ -212,6 +212,8 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で無限化する管理者/検証用アイテム群。SBW本体のCreative Ammo Boxと同じ「携帯するだけで効く」思想だが、対象を用途別に3アイテムへ分割してある。
 
+見た目: 弾薬箱2つ(9.1/9.2)はSBWのCreative Ammo Boxの立体モデル(`superbwarfare:item/creative_ammo_box`、0.8.9.0と0.8.9.1+で同一)を親にして、テクスチャのキー`2`だけ自前に差し替えている。テクスチャはSBWのものの紫(色相300°付近)だけを置き換えた色違いで、一種類無限弾薬箱がシアン、ビークル無限弾薬箱が緑。バッテリーパック(9.3)は平らなスプライトのまま。
+
 ### 9.1 一種類無限弾薬箱 (`infinite_ammo_box`)
 - 対象: プレイヤー自身の持ち弾プール(SBWの`Ammo`列挙型: `HANDGUN`/`RIFLE`/`SHOTGUN`/`SNIPER`/`HEAVY`のうち**選択した1種類のみ**)。
 - `inventoryTick`で毎tick、選択中の弾種が上限(`Ammo#getLimit()`)未満なら上限まで補充(`Ammo#set`)。手に持っていなくてもインベントリのどこかにあれば効く。

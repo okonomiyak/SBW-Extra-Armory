@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "superbwarfare:item/creative_ammo_box",
   "textures": {
-    "layer0": "sbwarmory:item/vehicle_ammo_box"
+    "2": "sbwarmory:item/vehicle_ammo_box",
+    "particle": "sbwarmory:item/vehicle_ammo_box"
   }
 }
