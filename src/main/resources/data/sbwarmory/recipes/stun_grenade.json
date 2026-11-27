@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "BCB",
+    "BDB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "B": {
+      "item": "minecraft:iron_nugget"
+    },
+    "C": {
+      "item": "superbwarfare:taser_electrode"
+    },
+    "D": {
+      "item": "superbwarfare:cell"
+    }
+  },
+  "result": {
+    "item": "sbwarmory:stun_grenade",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "sbwarmory:laser_designator"
+    },
+    {
+      "item": "sbwarmory:iced_tea"
+    }
+  ],
+  "result": {
+    "item": "sbwarmory:beast_missile_designator",
+    "count": 1
+  }
+}

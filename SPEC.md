@@ -195,10 +195,16 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 | `night_vision_goggles_red` | 無形: `helmet_red` + `superbwarfare:thermal_imaging_goggles` |
 | `concrete_block` | 形状(XXX/X_Y/YYY): `minecraft:sand`×4 + `minecraft:gravel`×4 |
 | `concrete_barrier` | 無形: `concrete_block` 単品 → **2個** |
+| `iced_tea` | 無形: `minecraft:glass_bottle` + `minecraft:ice` + `minecraft:sugar` + `minecraft:poppy`(ケシ=眠り薬のネタ) |
+| `coma_grenade` | 無形: `superbwarfare:m18_smoke_grenade` + `iced_tea` |
+| `flashbang_grenade` | 形状(\_A\_/BCB/BDB、SBWのM18発煙弾と同じ形): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`minecraft:glowstone_dust`, D=`minecraft:gunpowder` → **2個** |
+| `stun_grenade` | 形状(\_A\_/BCB/BDB): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`superbwarfare:taser_electrode`, D=`superbwarfare:cell` → **2個** |
+| `beast_missile_designator` | 無形: `laser_designator` + `iced_tea` |
+| `active_defense_system` | 形状(HSH/PCP/T\_T): H=`superbwarfare:hand_grenade`×2, S=`superbwarfare:seeker`, P=`superbwarfare:steel_ingot`×2, C=`superbwarfare:ancient_cpu`, T=`superbwarfare:steel_pipe`×2(グレネード・TNT・クリーパーを封じる強さなので、古代CPUを要求する高価なレシピ) |
 
 車両(10章)はSBWの車両組立台レシピ(`superbwarfare:vehicle_assembling`)。材料は10.1節の表を参照。
 
-未設定: `beast_missile_designator`, `active_defense_system`, `coma_grenade`, `flashbang_grenade`, `stun_grenade`, `iced_tea`, 各種設計図アイテム自体、9章の無限弾薬・給電アイテム3種(すべてクリエイティブのみ入手可)。
+未設定(クリエイティブのみ入手可): 9章の無限弾薬・給電アイテム3種(管理用)、`tab_icon`(タブのアイコン用)、設計図2種、`sraw_launcher`(2.2節のNPEが未解決のため保留)。SBWでは設計図は戦利品からしか出ない(SBWのレシピは設計図の複製だけ)が、本Modは設計図を戦利品テーブルに追加していないため、**サバイバルでは設計図が手に入らず、それを使う`grenade_carbine`と`sraw_missile`も事実上クリエイティブ専用**。
 
 ---
 
@@ -338,7 +344,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 ## 13. 既知の未解決事項
 
 - SRAWランチャーの`GeoModel.getAnimation`NPEクラッシュ(2.2節参照、調査中断中)。
-- `beast_missile_designator`/`active_defense_system`/`coma_grenade`/`flashbang_grenade`/`stun_grenade`/`iced_tea`/各種設計図アイテム/9章の無限系アイテム3種のクラフトレシピ未設定(現状クリエイティブのみ)。
+- 設計図2種が戦利品テーブルに入っていないので、`grenade_carbine`と`sraw_missile`はサバイバルで作れない(8章)。直すなら、SBWの設計図と同じく戦利品へ追加する(Forgeのloot modifierなど)。`sraw_launcher`にもレシピがない。
 - 車両まわりで実機未確認の点: バイクの傾く向きと深く傾いたときの車高(`Collision`箱も傾くので浮く可能性)、0.8.9.0での車両の描画・乗車(起動とデータ読込のみ確認済み)、乗用車4種の1.25倍拡大(10.7節)後の走行・段差越え・乗り降り・三人称カメラ、窓の透過(10.6節)で乗員や車内が窓越しに正しく見えるか(半透明の描画順で乗員が消えないか、0.8.9.0で透けるか)。
 - アサルトボートの実機未確認の点(10.1節): `AssaultBoatRenderer`はビルド未確認(SBW/Simple Bedrock Model 2.5.1のソースでAPI名は照合済み)。後部機銃のモデルが射手の向きに追従するか(左右・上下の向きが逆になっていないか)、プロペラ・舵・ズーム中のRWS非表示がSBWのスピードボートと同じに動くか、座席を下げた後の視界と乗員の見え方。
 - フラッシュバンに耳鳴り/聴覚低下の演出なし。
