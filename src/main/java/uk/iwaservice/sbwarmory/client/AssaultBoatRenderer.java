@@ -70,6 +70,9 @@ public class AssaultBoatRenderer extends BasicVehicleRenderer {
         // matching its name patterns (move_*, turret, barrel, ...) as movable; any other bone is
         // baked into the static mesh and getBone returns null. Signs follow SBW's turret/barrel:
         // turretYRot is boat yaw minus aim yaw (it decreases when aiming right), pitch is -xRot.
+        // Its muzzle bone is flareAft (SBW draws a flash on every ^flare.* bone, sized by the
+        // animation): animation.aft_machine_gun.fire in assault_boat.animation.json scales only
+        // flareAft, since SBW plays animation.<snake_case weapon name>.fire per weapon.
         Entity gunner = entity.getNthEntity(AFT_GUNNER_SEAT);
         if (gunner == null) {
             return;

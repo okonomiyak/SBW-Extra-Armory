@@ -1,5 +1,5 @@
 {
-  "Animation": "sbwarmory:animations/bedrock/vehicle/machine_gun_flare.animation.json",
+  "Animation": "sbwarmory:animations/bedrock/vehicle/assault_boat.animation.json",
   "Models": [
     {
       "Model": "sbwarmory:models/bedrock/vehicle/assault_boat.geo.json",
