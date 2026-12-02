@@ -1,4 +1,11 @@
 {
+  "item.sbwarmory.advanced_target_deployer": "高度な的",
+  "entity.sbwarmory.advanced_target": "高度な的",
+  "gui.sbwarmory.advanced_target.title": "高度な的の設定",
+  "gui.sbwarmory.advanced_target.max_health": "最大体力 (1-%s)",
+  "gui.sbwarmory.advanced_target.armor": "防御力 (0-%s)",
+  "gui.sbwarmory.advanced_target.toughness": "防具強度 (0-%s)",
+  "tips.sbwarmory.advanced_target.damage": "ダメージ %s → 防具後 %s | 体力 %s / %s",
   "item.sbwarmory.smoke_cluster_grenade": "スモーククラスター擲弾",
   "entity.sbwarmory.smoke_cluster_grenade": "スモーククラスター擲弾",
   "item.sbwarmory.cluster_grenade": "クラスター擲弾",
@@ -55,5 +62,14 @@
   "entity.sbwarmory.probox_mg": "商用ワゴン 7.62mm機銃搭載型",
   "entity.sbwarmory.hovercraft": "武装ホバークラフト",
   "entity.sbwarmory.assault_boat": "密閉式アサルトボート",
-  "entity.sbwarmory.motorcycle": "オフロードバイク"
+  "entity.sbwarmory.motorcycle": "オフロードバイク",
+  "entity.sbwarmory.aav7": "AAV7 水陸両用強襲車",
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm自動擲弾銃",
+  "skin.sbwarmory.aav7.vanilla": "緑と砂色の迷彩",
+  "skin.sbwarmory.aav7.od": "オリーブドラブ",
+  "skin.sbwarmory.aav7.usmc_woodland": "USMCウッドランド",
+  "skin.sbwarmory.aav7.desert": "砂漠",
+  "skin.sbwarmory.aav7.winter": "冬季迷彩",
+  "entity.sbwarmory.lav": "軽装甲機動車",
+  "entity.sbwarmory.lav_nogun": "軽装甲機動車(非武装)"
 }

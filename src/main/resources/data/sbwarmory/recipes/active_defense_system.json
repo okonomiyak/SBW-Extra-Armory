@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HSH",
+    "PCP",
+    "T T"
+  ],
+  "key": {
+    "H": {
+      "item": "superbwarfare:hand_grenade"
+    },
+    "S": {
+      "item": "superbwarfare:seeker"
+    },
+    "P": {
+      "item": "superbwarfare:steel_ingot"
+    },
+    "C": {
+      "item": "superbwarfare:ancient_cpu"
+    },
+    "T": {
+      "item": "superbwarfare:steel_pipe"
+    }
+  },
+  "result": {
+    "item": "sbwarmory:active_defense_system",
+    "count": 1
+  }
+}

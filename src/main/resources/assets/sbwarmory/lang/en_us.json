@@ -1,4 +1,11 @@
 {
+  "item.sbwarmory.advanced_target_deployer": "Advanced Target",
+  "entity.sbwarmory.advanced_target": "Advanced Target",
+  "gui.sbwarmory.advanced_target.title": "Advanced Target Settings",
+  "gui.sbwarmory.advanced_target.max_health": "Max Health (1-%s)",
+  "gui.sbwarmory.advanced_target.armor": "Armor (0-%s)",
+  "gui.sbwarmory.advanced_target.toughness": "Armor Toughness (0-%s)",
+  "tips.sbwarmory.advanced_target.damage": "Damage %s -> %s after armor | HP %s / %s",
   "item.sbwarmory.smoke_cluster_grenade": "Smoke Cluster Grenade",
   "entity.sbwarmory.smoke_cluster_grenade": "Smoke Cluster Grenade",
   "item.sbwarmory.cluster_grenade": "Cluster Grenade",
@@ -55,5 +62,14 @@
   "entity.sbwarmory.probox_mg": "Commercial Wagon Technical (7.62mm MG)",
   "entity.sbwarmory.hovercraft": "Armed Hovercraft",
   "entity.sbwarmory.assault_boat": "Assault Boat",
-  "entity.sbwarmory.motorcycle": "Off-road Motorcycle"
+  "entity.sbwarmory.motorcycle": "Off-road Motorcycle",
+  "entity.sbwarmory.aav7": "AAV7 Amphibious Assault Vehicle",
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm Grenade Launcher",
+  "skin.sbwarmory.aav7.vanilla": "Green and tan camouflage",
+  "skin.sbwarmory.aav7.od": "Olive drab",
+  "skin.sbwarmory.aav7.usmc_woodland": "US Marine Corps woodland camouflage",
+  "skin.sbwarmory.aav7.desert": "Desert tan",
+  "skin.sbwarmory.aav7.winter": "Winter camouflage",
+  "entity.sbwarmory.lav": "Light Armored Vehicle",
+  "entity.sbwarmory.lav_nogun": "Light Armored Vehicle (Unarmed)"
 }

@@ -1,0 +1,39 @@
+{
+  "Skins": [
+    {
+      "Id": "vanilla",
+      "Name": "Vanilla",
+      "Description": "Component#skin.sbwarmory.aav7.vanilla",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7.png",
+      "Priority": 1
+    },
+    {
+      "Id": "od",
+      "Name": "Olive Drab",
+      "Description": "Component#skin.sbwarmory.aav7.od",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7_od.png",
+      "Priority": 2
+    },
+    {
+      "Id": "usmc_woodland",
+      "Name": "USMC Woodland",
+      "Description": "Component#skin.sbwarmory.aav7.usmc_woodland",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7_usmc_woodland.png",
+      "Priority": 3
+    },
+    {
+      "Id": "desert",
+      "Name": "Desert",
+      "Description": "Component#skin.sbwarmory.aav7.desert",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7_desert.png",
+      "Priority": 4
+    },
+    {
+      "Id": "winter",
+      "Name": "Winter",
+      "Description": "Component#skin.sbwarmory.aav7.winter",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7_winter.png",
+      "Priority": 5
+    }
+  ]
+}

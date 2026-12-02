@@ -28,7 +28,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** A real helmet-slot item now, not a Curios accessory - equip it in the armor slot like any other helmet. */
 public class NightVisionGogglesItem extends ArmorItem implements GeoItem {
 
-    private static final int EFFECT_REFRESH_TICKS = 220; // reapplied every tick while worn and active
+    /**
+     * Vanilla night vision starts flickering at 200 ticks left, so it's topped up to this whenever it drops
+     * below REFRESH_BELOW_TICKS. Not every tick: each addEffect that extends the duration sends the player
+     * an effect-update packet. The 10-tick margin covers client/server latency.
+     */
+    private static final int EFFECT_DURATION_TICKS = 240;
+    private static final int REFRESH_BELOW_TICKS = 210;
     private static final String TAG_ACTIVE = "Active";
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -56,7 +62,10 @@ public class NightVisionGogglesItem extends ArmorItem implements GeoItem {
         if (player.getItemBySlot(EquipmentSlot.HEAD) != stack || !isActive(stack)) {
             return;
         }
-        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, EFFECT_REFRESH_TICKS, 0, true, false));
+        MobEffectInstance current = player.getEffect(MobEffects.NIGHT_VISION);
+        if (current == null || current.getDuration() < REFRESH_BELOW_TICKS) {
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, EFFECT_DURATION_TICKS, 0, true, false));
+        }
     }
 
     @Override

@@ -7,7 +7,7 @@
     "Animation": "sbwarmory:animations/grenade_carbine.animation.json",
     "Model": "sbwarmory:geo/grenade_carbine.geo.json",
     "Texture": "sbwarmory:textures/item/grenade_carbine.png",
-    "LODModel": "sbwarmory:geo/grenade_carbine.geo.json",
+    "LODModel": "sbwarmory:geo/lod/grenade_carbine.geo.json",
     "LODTexture": "sbwarmory:textures/item/grenade_carbine.png"
   },
   "FlarePosition": [

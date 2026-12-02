@@ -35,6 +35,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 1.6 実装上の注意: `HandGrenadeEntity`系のレンダリング
 `HandGrenadeEntity`は`getModel()`/`getModelInstance()`等を自前でオーバーライドしており、SBW汎用の`BasicProjectileRenderer`(エンティティ登録名からモデルパスを自動導出する仕組み)を使うと**SBWの素の手榴弾モデルが表示されてしまう**(`GunGrenadeEntity`系にはこの問題はない)。`HandGrenadeEntity`を継承する自作エンティティ(`spring_grenade`, `coma_grenade`, `flashbang_grenade`, `stun_grenade`)は、GeckoLib純正の`GeoEntityRenderer`+専用`GeoModel`を使うこと。
+- インベントリのアイコン: クラスター擲弾・スモーククラスター擲弾・スプリンググレネードと同じく、アイテムモデルは`forge:separate_transforms`で、手に持つと3Dモデル(`<id>_base`=`builtin/entity`のGeckoLib描画)、GUIでは128×128の立体風アイコン(`<id>_icon`)。昏睡・フラッシュバン・スタンのアイコンは、スモーククラスター擲弾のアイコンを各テクスチャの色に塗り替えて作った(テクスチャ同士がピクセル単位で同じ配置なので、色の対応表を作って置き換え)。
 
 ### 1.7 フラッシュバン (`flashbang_grenade`)
 - `HandGrenadeEntity`継承。構えて離すと投げる。跳ねて転がり、フューズ30tick(1.5秒)で起爆。ダメージ・ブロック破壊なし。
@@ -58,7 +59,9 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 2.1 グレネードランチャー (`grenade_carbine`)
 - データ駆動銃(`assets|data/sbwarmory/sbw/guns/grenade_carbine.json`)。
-- 通常ライフル弾 + アンダースラング「グレネード」枠(クラスター擲弾弾薬を発射)の2種装填。
+- 単発(`Magazine` 1)のグレネード専用。弾種は`AmmoType`の2つで、クラスター擲弾弾薬(`cluster_grenade_ammo`、爆発、枠`Explosive`)とスモーククラスター擲弾弾薬(`cluster_smoke_ammo`、煙、枠`Smoke`、ダメージ・爆発0)。ライフル弾は撃てない(以前の説明にあった「通常ライフル弾+アンダースラング枠」は古い記述)。
+- モデル(2026-12-02差し替え): ユーザー提供の単発ランチャー型(元ファイル名`smoke_launcher`、テクスチャ256×256)。`geo/grenade_carbine.geo.json`とLOD`geo/lod/grenade_carbine.geo.json`を置き換え、`sbw/guns/grenade_carbine.json`の`LODModel`をLODに向けた。`GrenadeCarbineItemModel`が反動を`fireRootNormal`骨に掛けるので(無いとNPE)、`bone`と`0`の間に空の`fireRootNormal`(ピボット=引き金)を追加。リロードアニメは旧モデルの動きを新しい部品に当てはめた仮のもの: 前部の筒`qian`が前へ3.5px滑って開き、弾`bullet`を下から込めて閉じる。モデルで右手`Righthand`が`qian`の子になっているので、右手は逆向きに動かしてグリップに残す。覗き込み(ADS)の位置合わせ定数(`ADS_X`等)は旧モデルの値のままなので、実機でずれていれば要調整。アイコン2枚(インベントリ・HUD)はモデルから描き直した。
+  - 2026-12-03: ユーザーが改良したLODモデル(立方体161個、テクスチャもLODの使う部分を描き直し)を本体モデルにも使うことにし、`geo/grenade_carbine.geo.json`をLODと同じ内容にした(識別子だけ`geometry.smoke_launcher`)。アイコンも描き直した。
 
 ### 2.2 SRAW / SRAWミサイル (`sraw_launcher` / `sraw_missile`)
 - `GunGrenadeEntity`継承、`GuidedMissile`マーカーインターフェース実装(3.4節参照)。
@@ -97,13 +100,22 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 3.5 アクティブ防御システム (`active_defense_system`)
 - 設置型(アイテムを地面に右クリック)。専用GeckoLibモデル(トライポッド+八角柱本体+迎撃弾クラスター6基)。
-- 毎tick、`radius`(既定5ブロック)以内の以下を索敵し、即座に`discard()`で無力化:
-  - `GunGrenadeEntity` / `HandGrenadeEntity` / `M18SmokeGrenadeEntity`(ただし`GuidedMissile`実装エンティティは除外)
-  - `PrimedTnt`(無条件)
-  - `Creeper`(**膨張中**、`getSwellDir() > 0`のみ。ただ近くにいるだけの個体は対象外)
+- 毎tick、`radius`(既定5ブロック)以内で**サーバー設定`activeDefenseSystem.targets`に載っているもの**を索敵し、即座に`discard()`で無力化(`ActiveDefenseTargets`)。リストの書き方:
+  - エンティティID(例`superbwarfare:rgo_grenade`)、エンティティタグ(`#mod:tag`)
+  - グループ(他アドオンの派生クラスもまとめて対象): `@gun_grenade`=SBWの40mm擲弾`GunGrenadeEntity`系(この MOD のクラスター擲弾も含む。`GuidedMissile`実装の自作誘導ミサイルは除外)、`@hand_grenade`=SBWの手榴弾`HandGrenadeEntity`系(スプリング/昏睡/閃光/スタンも含む)、`@lrtactical`=LesRaisinsの投擲物(下記)
+  - 既定値は従来と同じ動き: `@gun_grenade`, `@hand_grenade`, `@lrtactical`, `superbwarfare:m18_smoke_grenade`, `minecraft:tnt`, `minecraft:creeper`
+  - クリーパーはリストに入っていても**膨張中**(`getSwellDir() > 0`)のときだけ。プレイヤーは常に対象外。
+  - リストは設定値が変わるたびに読み直すので、ゲーム中に`sbwarmory-server.toml`を書き換えて保存すると(Forgeがファイルの変更を検知して読み直す)設置済みの装置にもすぐ効く(半径・クールダウン・耐久は設置時に読む)。不明な`@グループ`は警告ログを出して無視、存在しないID・タグは単に何にも一致しない。
+  - SBWの飛び道具で既定では対象外のもの(必要ならIDで追加): `rgo_grenade`(RGO手榴弾。SBWで`HandGrenadeEntity`を継承していないため`@hand_grenade`に入らない)、`mortar_shell`、`rpg_rocket_standard`/`rpg_rocket_tbg`、`small_rocket`、`cannon_shell`など(すべて`superbwarfare:`)。
 - 迎撃は`cooldownSeconds`(既定5秒)に1回まで。
 - 装置自体は`health`(既定1)で脆く、`isPickable`/`isAttackable`/`hurt`を実装して殴って壊せる。
 - **ソフト依存対応**: 「LesRaisins Tactical Equipments」(`me.xjqsh.lrtactical`)導入時、そのMod製の投擲グレネード全種(通常/スモーク/スティッキー/スタン/エフェクトクラウド)も迎撃対象になる。`Class.forName("me.xjqsh.lrtactical.entity.ThrowableItemEntity")`(共通基底クラス)をリフレクションで解決する形で、build.gradleに依存追加はしていない(未導入でもクラッシュしない)。爆発後に残るガス雲エンティティ(`SpEffectCloudEntity`、バニラ`AreaEffectCloud`継承)はこの基底を継承しないため、対象から自然に除外される。
+
+### 3.6 高度な的 (`advanced_target_deployer` / `advanced_target`)
+- SBWの的(`TargetEntity`)のサブクラス`AdvancedTargetEntity`。倒れ→復活、命中音、SBWのダメージ表示などはすべて`instanceof TargetEntity`で動くため継承で同じ挙動になる。見た目もSBWの`TargetRenderer`をそのまま流用。
+- 設置: 展開アイテム(`advanced_target_deployer`)をブロックに右クリック。プレイヤーの方を向いて置かれる。
+- 素手で右クリック: 的の向きをプレイヤーに合わせ、**設定画面**を開く(最大体力1〜1024 / 防御力0〜30 / 防具強度0〜20。バニラの属性上限)。「完了」でC2Sパケット`SetAdvancedTargetPacket`を送信、サーバーが距離8ブロック以内・的の種別を検証し、範囲にクランプして属性の基礎値へ設定、体力全快。属性はエンティティNBTに保存される。スニーク+素手右クリックで回収。
+- 命中時はアクションバーに「ダメージ(防具前) → 防具後 | 残り体力 / 最大体力」を表示(`LivingHurtEvent`のLOWESTで防具前の値を控え、`LivingDamageEvent`で表示)。SBWの表示は防具前のダメージのみ。
 
 ---
 
@@ -112,7 +124,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 ### 4.1 暗視ゴーグル (`night_vision_goggles` / `night_vision_goggles_red`)
 - **本物の`ArmorItem`(HEADスロット)**。素材はレザー相当(防御力1)を流用。
 - GeckoLibの`GeoArmorRenderer`+`armorHead`ボーン(`pivot=[0,24,0]`必須、プレイヤーモデルの頭座標系に合わせる)で専用3Dモデルを描画。5%大きめにスケール(`withScale(1.05F)`)してバニラの頭とのZファイティングを回避。
-- 装備中(頭スロットに入っている間)、`inventoryTick`でバニラ`NIGHT_VISION`効果を継続付与(220tickごとに再付与)。
+- 装備中(頭スロットに入っている間)、`inventoryTick`でバニラ`NIGHT_VISION`効果を継続付与。残り210tick未満になったときだけ240tickに延長する(バニラは残り200tickで点滅し始めるので、その手前で延長。延長のたびに効果更新パケットが飛ぶため、毎tickは延長しない)。
 - **Nキー**(`ModKeyMappings.TOGGLE_NIGHT_VISION`)でON/OFFトグル可能。NBTの`Active`フラグ(既定true)で管理、`ToggleNightVisionPacket`でサーバーに反映。
 - 緑エフェクトは**一人称視点かつ効果ON**の時だけ有効。当初はバニラPostChain(`GameRenderer#loadEffect`)を使う専用シェーダーJSONだったが、Rubidium/Oculus系の軽量化Modを併用する実機環境でPostChainがシェーダーパック未選択でも黙って無効化される事例が確認されたため、**HUDレイヤーへのブレンド描画方式に切り替え済み**(`ClientForgeEvents#drawNightVisionOverlay`)。Sodium系Modの影響を受けない。`ClientModEvents#onRegisterGuiOverlays`で`RegisterGuiOverlaysEvent#registerBelowAll`(ID `night_vision`)として登録し、HUDの一番下に描くので、ホットバー・体力・照準などはゴーグルの色・ノイズ・視野の影響を受けずに上に表示される(以前は`RenderGuiEvent.Post`でHUDごと緑になっていた)。バニラの画面端の暗がり(vignette)と同じく、描く間は深度テストと深度書き込みを切る。HUDごと描かれないので、F1でHUDを消すと暗視の見た目も消える。旧`shaders/post/night_vision.json`は削除済み。
 - 見た目はEscape from Tarkov風の暗視装置(明るい蛍光グリーン、ざらつき、楕円の視野)。画面全体に次の5層を順に描く(定数は`NVG_*`):
@@ -133,7 +145,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 5.1 昏睡 (`coma`)
 - 移動速度 **-60%**(`MULTIPLY_TOTAL`)。攻撃力への影響なし。
-- 画面はバニラ`Blindness`を毎tick(`isDurationEffectTick`を常時trueに)再付与し続けることで暗闇状態を維持(専用の画面シェーダーは作っていない)。
+- 画面はバニラ`Blindness`を付け続けることで暗闇状態を維持(専用の画面シェーダーは作っていない)。毎tick確認し(`isDurationEffectTick`を常時true)、残り30tick未満になったときだけ40tickに延長(バニラの暗闇の霧は残り20tickから薄れ始めるので、その手前で延長)。昏睡が切れた後も最大2秒は暗闇が残る。
 - 効果アイコン: `textures/mob_effect/coma.png`(ユーザー提供、16x16)。
 
 ### 5.2 アイスティー (`iced_tea`)
@@ -195,16 +207,25 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 | `night_vision_goggles_red` | 無形: `helmet_red` + `superbwarfare:thermal_imaging_goggles` |
 | `concrete_block` | 形状(XXX/X_Y/YYY): `minecraft:sand`×4 + `minecraft:gravel`×4 |
 | `concrete_barrier` | 無形: `concrete_block` 単品 → **2個** |
+| `iced_tea` | 無形: `minecraft:glass_bottle` + `minecraft:ice` + `minecraft:sugar` + `minecraft:poppy`(ケシ=眠り薬のネタ) |
+| `coma_grenade` | 無形: `superbwarfare:m18_smoke_grenade` + `iced_tea` |
+| `flashbang_grenade` | 形状(\_A\_/BCB/BDB、SBWのM18発煙弾と同じ形): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`minecraft:glowstone_dust`, D=`minecraft:gunpowder` → **2個** |
+| `stun_grenade` | 形状(\_A\_/BCB/BDB): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`superbwarfare:taser_electrode`, D=`superbwarfare:cell` → **2個** |
+| `beast_missile_designator` | 無形: `laser_designator` + `iced_tea` |
+| `active_defense_system` | 形状(HSH/PCP/T\_T): H=`superbwarfare:hand_grenade`×2, S=`superbwarfare:seeker`, P=`superbwarfare:steel_ingot`×2, C=`superbwarfare:ancient_cpu`, T=`superbwarfare:steel_pipe`×2(グレネード・TNT・クリーパーを封じる強さなので、古代CPUを要求する高価なレシピ) |
+| `advanced_target_deployer` | 無形: `superbwarfare:target_deployer` + `minecraft:comparator` + `minecraft:iron_ingot` |
 
 車両(10章)はSBWの車両組立台レシピ(`superbwarfare:vehicle_assembling`)。材料は10.1節の表を参照。
 
-未設定: `beast_missile_designator`, `active_defense_system`, `coma_grenade`, `flashbang_grenade`, `stun_grenade`, `iced_tea`, 各種設計図アイテム自体、9章の無限弾薬・給電アイテム3種(すべてクリエイティブのみ入手可)。
+未設定(クリエイティブのみ入手可): 9章の無限弾薬・給電アイテム3種(管理用)、`tab_icon`(タブのアイコン用)、設計図2種、`sraw_launcher`(2.2節のNPEが未解決のため保留)。SBWでは設計図は戦利品からしか出ない(SBWのレシピは設計図の複製だけ)が、本Modは設計図を戦利品テーブルに追加していないため、**サバイバルでは設計図が手に入らず、それを使う`grenade_carbine`と`sraw_missile`も事実上クリエイティブ専用**。
 
 ---
 
 ## 9. 無限弾薬・給電アイテム (すべてクリエイティブ専用、レシピ未設定)
 
 SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で無限化する管理者/検証用アイテム群。SBW本体のCreative Ammo Boxと同じ「携帯するだけで効く」思想だが、対象を用途別に3アイテムへ分割してある。
+
+見た目: 弾薬箱2つ(9.1/9.2)はSBWのCreative Ammo Boxの立体モデル(`superbwarfare:item/creative_ammo_box`、0.8.9.0と0.8.9.1+で同一)を親にして、テクスチャのキー`2`だけ自前に差し替えている。テクスチャはSBWのものの紫(色相300°付近)だけを置き換えた色違いで、一種類無限弾薬箱がシアン、ビークル無限弾薬箱が緑。バッテリーパック(9.3)は平らなスプライトのまま。
 
 ### 9.1 一種類無限弾薬箱 (`infinite_ammo_box`)
 - 対象: プレイヤー自身の持ち弾プール(SBWの`Ammo`列挙型: `HANDGUN`/`RIFLE`/`SHOTGUN`/`SNIPER`/`HEAVY`のうち**選択した1種類のみ**)。
@@ -214,7 +235,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 ### 9.2 ビークル無限弾薬箱 (`vehicle_ammo_box`)
 - 対象: 現在騎乗中のSuperbWarfare `VehicleEntity`が持つ**全武器スロット**+デコイ(スモーク/チャフ)。弾種選択UIは無し(無条件で全部補充)。
-- 武器: `VehicleEntity#getGunDataMap()`の全キーに対し`modifyGunData`で`GunData.ammo`(弾倉、`GunProp.MAGAZINE`が上限)と`GunData.backupAmmoCount`(予備弾、上限プロパティが無いため`999999`固定)の両方を補充。`VehicleEntity#getAmmo(GunData)`は弾倉が無い武器(`MAGAZINE<=0`)だと`backupAmmoCount`だけを表示/判定に使うため、両方触らないと「補充されない」ように見える(実際にハマった箇所)。
+- 武器: `VehicleEntity#getGunDataMap()`の全キーに対し`modifyGunData`で`GunData.ammo`(弾倉、`GunProp.MAGAZINE`が上限)と`GunData.backupAmmoCount`(予備弾、上限プロパティが無いため`999999`固定)の両方を補充。`VehicleEntity#getAmmo(GunData)`は弾倉が無い武器(`MAGAZINE<=0`)だと`backupAmmoCount`だけを表示/判定に使うため、両方触らないと「補充されない」ように見える(実際にハマった箇所)。`modifyGunData`は呼ぶたびに武器データ全体を保存し、強制フラグ付きで全員に同期するため、先に読み取りで確認して減っている武器にだけ呼ぶ(以前は毎tick全武器に呼んでいた)。
 - デコイ: `VehicleEntity#getDecoyCount()`/`setDecoyCount()`(乗り物本体の同期int値、GunDataとは別管理)を`DefaultVehicleData#getDecoyMagazineSize()`まで補充。デコイ非搭載の乗り物は上限0のため自動的に何もしない。
 
 ### 9.3 無限給電バッテリーパック (`vehicle_battery_pack`)
@@ -240,13 +261,34 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 | `motorcycle` | オフロードバイク | `MotorcycleEntity` | Wheel | 2 | なし | 鋼鉄ブロック/小型バッテリー/タイヤ2/モーター |
 | `hovercraft` | 武装ホバークラフト | `HovercraftEntity` | Ship(+陸上走行) | 5(席1=射手) | 7.62mm機銃 | SBWスピードボートと同じ |
 | `assault_boat` | 密閉式アサルトボート | `CivilianCarEntity` | Ship | 5 | 前部RWS重機関銃+後部機銃 | SBWスピードボートと同じ |
+| `aav7` | AAV7 水陸両用強襲車 | `ArmoredVehicleEntity` | Track(浮力あり) | 8(席0=操縦兼砲手、席1=車長、2〜7=兵員) | 40mm自動擲弾銃+12.7mm重機関銃(砲塔)、煙幕 | 鋼鉄ブロック8/中型武装モジュール/中型バッテリー/履帯2/大型モーター/大型プロペラ |
+| `lav` | 軽装甲機動車 | `ArmoredVehicleEntity` | Wheel | 5(席0=操縦(右ハンドル)、席1=助手席、席2=屋根の銃座の射手、3・4=後席) | 7.62mm機銃(屋根のリング銃座)、煙幕 | 鋼鉄ブロック3/中型バッテリー/タイヤ4/大型モーター/軽武装モジュール |
+| `lav_nogun` | 軽装甲機動車(非武装) | `ArmoredVehicleEntity` | Wheel | 4(席0=操縦(右ハンドル)、席1=助手席、2・3=後席) | なし(煙幕のみ) | 鋼鉄ブロック3/中型バッテリー/タイヤ4/大型モーター |
 
-- 共通: 全車`GeoVehicleEntity`継承(0.8.9.0のGeckoLib描画に必要、11章)。デコイキーでクラクション。登録は`ModRegistry#vehicle()`/`civilianCar()`(SBW自身の`ModEntities.vehicle()`と同じBuilder設定)。
+- 共通: 全車`GeoVehicleEntity`継承(0.8.9.0のGeckoLib描画に必要、11章)。民間車(`CivilianCarEntity`系)はデコイキーでクラクション、武装車両(`ArmoredVehicleEntity`、中身は空)はデコイキーで本物の煙幕を出す。登録は`ModRegistry#vehicle()`/`civilianCar()`(SBW自身の`ModEntities.vehicle()`と同じBuilder設定)。
 - 描画: 0.8.9.1+は車が`BasicVehicleRenderer`、ホバークラフト/アサルトボートは`SpeedBoatRenderer`(`move_propeller`/`move_rudder`ボーンを回す)。0.8.9.0は全車`LegacyVehicleRenderer`。
-- 機銃の発砲炎は自作の`animations/bedrock/vehicle/machine_gun_flare.animation.json`(`flare`ボーンのみ)。SBW本体のHMG/スピードボート用アニメを流用すると、存在しないボーン指定(`gun`/`action`/`m2hb`等)が別のボーンに当たり、撃つとタイヤが巨大化するバグがあった。
+- 発砲炎の仕組み(0.8.9.1+): SBWは名前が`^flare.*`の骨すべてに発砲炎のモデルを描き、大きさはアニメで付けた骨のscaleで決まる(idleで0、fireで一瞬大きくする)。撃つと`animation.<武器名をsnake_caseにしたもの>.fire`が武器ごとに再生され(`HeavyMachineGun`→`heavy_machine_gun`)、終わると同じ武器のidleに戻る。**アニメのキーは武器名と一致させる**こと(一致しないと黙って何も起きない)。
+- ホバークラフトと機銃搭載ワゴンは武器名が`MachineGun`なので、自作の`animations/bedrock/vehicle/machine_gun_flare.animation.json`(`animation.machine_gun.*`、`flare`ボーンのみ)を使う。アサルトボートは`animations/bedrock/vehicle/assault_boat.animation.json`で、前部RWS(`heavy_machine_gun`)が`flare`、後部機銃(`aft_machine_gun`)が`flareAft`(旧`aftFlare`、パターンに合わず畳み込まれていた)だけを動かすので、2つの発砲炎は別々に出る。以前は前部RWSも`machine_gun_flare`を流用していて、キーが合わず発砲炎が出ていなかった。SBW本体のHMG/スピードボート用アニメを流用すると、存在しないボーン指定(`gun`/`action`/`m2hb`等)が別のボーンに当たり、撃つとタイヤが巨大化するバグがあった。
 - アイコン: `textures/vehicle_icon/<id>_icon.png`(256x64、白線画)。コンテナ用は`assets/superbwarfare/textures/vehicle_icon/container/<id>.png`(SBWが`superbwarfare`名前空間からしか読まないため)。
 - アサルトボートの後部機銃: 専用レンダラ`client/AssaultBoatRenderer`(0.8.9.1+のみ、`BasicVehicleRenderer`継承)で、毎フレーム席2(後部機銃手)の視線から`move_aftYaw`/`move_aftPitch`を直接回す。**骨名は`move_`で始める必要がある**: SBW 0.8.9.1+のモデル読み込み(`VehicleModelReloadListener`)は名前が決まったパターン(`^move_.*`、`^w_.*`、`turret`、`barrel`、`^flare.*`、`passengerWeaponStationYaw`/`Pitch`など)に一致する骨とアニメが参照する骨だけを動かせる骨として残し、それ以外は静的メッシュに畳み込む(`getBone`がnullを返す)。最初は`aftYaw`/`aftPitch`という名前だったため、レンダラも`BoundBones`も実機で何も動かなかった。符号はSBWの砲塔と同じ(`turretYRot`は「船のヨー − 狙う向きのヨー」で、右を狙うと減る。これを`rotationY`。ピッチは`-xRot`で`rotationX`)。SBWの砲塔は1台に1つで前部RWSが使っているため、2つ目の機銃はこの方式にした(SBWの乗員用ウェポンステーションは砲塔に載る前提で、船尾には使えない)。銃の部品は前向きに作り、親の固定ボーン`aftFlip`(Y軸180°)で普段は後ろ向き。ピッチは席2の`MinPitch`/`MaxPitch`(-20/50)で制限。射手がいないときは後ろ向きで静止。先に試したデータ駆動の追従(武器データの`BoundBonesYaw`/`BoundBonesPitch`)は実機で動かなかったため削除した(上記の骨名の畳み込みが原因だった可能性が高い)。`SpeedBoatRenderer`はKotlinのfinalクラスで継承できないので、プロペラ・舵の回転とズーム中のRWS非表示はこのクラスで同じ処理を書き直している。0.8.9.0のGeckoLib描画(`LegacyVehicleRenderer`)では後部機銃は動かない。部品の型`BoneState`はSBWがjar-in-jarで同梱するSimple Bedrock Model(2.5.1)のものなので、`build.gradle`にJitPackの`com.github.mcmodderanchor:simplebedrockmodel:2.5.1-forge-mc1.20.1`を`modCompileOnly`で追加している(SBW自身と同じ座標。実行時はSBW同梱のものが使われる)。
 - アサルトボートの座席(機銃手以外の4席): 操縦室は床1.75・横窓2.27〜2.75・フロントガラス2.13〜2.89・天井下面2.82と高さが約1ブロックしかなく、以前の高さ1.52〜1.72では目線(座席+1.62)が天井より上、頭が屋根を突き抜けていた。防具を着けた頭(座席+1.95)が天井に収まる上限の0.87にそろえた(目線2.49=窓のほぼ中央)。その分、腰は座面より少し沈み、前に伸ばした脚は床下(船体内)に隠れる。後席2つは腕が側壁から出ていたので、座席とベンチ(`interior`の座面)を横位置±1.134→±0.86へ内側に寄せた。前部RWSの射手(席1)は`CameraPos`が銃身固定なので座席高さの影響なし。後部機銃手(席2)は立ち姿勢で甲板上のまま(変更なし)。
+
+- AAV7(`aav7`、2026-12-02追加): ユーザー提供のモデル(ボックスUV)・テクスチャ(1024×1024)・アニメのみで、READMEと車両データの下書きは無し。データはSBWのBMP-2(同じ水陸両用の装軌車両)を手本に作った。
+  - 骨名をSBWの決まりに合わせて変えた: 転輪`wheel_L1`〜`6`→`wheelL1`〜`6`、起動輪`sprocket_L`→`wheelL0`、誘導輪`idler_L`→`wheelL7`(右も同様。SBWが`^wheel[LR].*`を走行に合わせて回す)、`gun`→`barrel`(砲塔の上下)。銃口に発砲炎用の骨`flareGL`(擲弾銃)と`flareHMG`(重機関銃)を追加し、`aav7.animation.json`で武器ごとに出す。
+  - 提供アニメの`animation.aav7.drive`(車輪の回転)と`ramp_open`(後部ランプの開閉)はSBWが再生しないので使っていない。車輪はSBWが名前で回す。ランプは閉じたまま。履帯はモデルが一枚板なので流れない。
+  - 座標の対応(BMP-2の砲塔位置と左履帯の当たり判定で確認): データのx = モデルのx/16(左が+)、z = −モデルのz/16(前が+)、y = モデルのy/16。砲塔はモデルのx=−18にあるので車体の右寄り(`TurretPos` [−1.125, 3.625, 1.625])。
+  - 40mm擲弾銃はSBWに相当する車両武器が無いので、`small_cannon_shell`+`small_shell_he`(20〜30mm機関砲のHE弾)を遅い弾速8・爆発半径4・毎分300発で撃つ形にした。音はSBWのM79。重機関銃はアサルトボートの前部RWSと同じ。弾薬はどちらもSBWの既存品。
+  - 兵員席(2〜7)は車内の左右に3席ずつ、内向き。乗員は全員隠れる(`HidePassenger`)。降車は後部ランプの外。
+  - 兵員席(2〜7)の一人称視点は、BMP-2の乗員席と同じく屋根のすぐ上(y 3.75、各席のx/z)に固定した(`CameraPos`の`UseFixedCameraPos`)。SBWは車両の面を裏面カリング無しで描くので、車体の中にカメラがあると裏返った壁しか見えないため。BMP-2と同様、AAV7にも車内のモデルは無い。
+  - アイコン2枚はモデルからスクリプトで描いた(横向きの白いシルエット、斜め上からのテクスチャ付き)。
+  - スキン(SBWのスキンスプレーで切り替え): `data/sbwarmory/sbw/vehicle_skins/aav7.json`。標準(緑と砂色の迷彩)、オリーブドラブ(`od`)、USMCウッドランド(`usmc_woodland`)、砂漠(`desert`)、冬季迷彩(`winter`)の5種。テクスチャは`textures/bedrock/vehicle/aav7_<id>.png`で、標準と同じ配置(1024×1024)。SBWはエンティティの登録IDでスキンを引くので、他Modの名前空間でもこの置き場所で読まれる。説明文は`skin.sbwarmory.aav7.<id>`(en/ja)。
+
+- 軽装甲機動車(`lav`、2026-12-02追加): ユーザー提供のモデル(ボックスUV、22単位=1m)・テクスチャ(512×512、窓はアルファ120で最初から半透明)のみ。データは機銃搭載ワゴン(`probox_mg`)を手本に作った。
+  - 骨名をSBWの決まりに合わせて変えた: 前輪`wheel_FL`/`wheel_FR`→`wheelL0Turn`/`wheelR0Turn`(ハンドルで向きが変わる)、後輪`wheel_RL`/`wheel_RR`→`wheelL1`/`wheelR1`、屋根のリング`ring`→`turret`、機銃`gun`→`barrel`。銃口に発砲炎の骨`flare`を追加し、機銃搭載ワゴンと同じ`machine_gun_flare`アニメで光らせる。前輪の親`steer_FL`/`steer_FR`、`steering`(ハンドル)は動かない。
+  - 座席(乗員の足元)は0.395。最初は座面の上端に合わせて0.645にしたが、実機で目線(座席+1.62=2.27)がフロントガラス(ダッシュボード上端1.875〜屋根下面2.44)の上端近くで前が見えず、ヘルメット(座席+約2.08)が屋根の上面(2.56)から出たため、4px下げた。目線2.015(ダッシュボード上端から窓の約25%)、ヘルメット上端2.475(屋根板の中に収まる)。座席モデル(`interior`の土台・座面・背もたれ・ヘッドレスト14個)も同じ4px下げ、土台の下端は床の中に隠した(移動だけでサイズは変えていないのでボックスUVはずれない)。運転席はハンドルのある右側(データx −0.75)。射手(席2、`TurretControllerIndex`)はリングの真下に立ち姿勢(`MachineGunStand`)で、上半身がハッチから出る高さ。
+  - Zファイティング263組(車輪の22.5°刻みの複製が大半)を`fix`で0組に。ボックスUVのサイズ整数部分の変化なし。アイコン2枚はモデルから描いた。
+
+- 軽装甲機動車(非武装)(`lav_nogun`): ユーザーが`lav`から屋根の銃座を外して作ったモデル(`models/bedrock/vehicle/lav-nogun.geo.json`、テクスチャ`lav-nogun.png`。ファイル名はユーザーのまま、エンティティIDは`lav_nogun`)。骨名・座席の高さ・Zファイティング対策は`lav`と同じ。データは`lav`から射手席・武器・砲塔関係を除いたもの(4席)。
 
 ### 10.2 データ作成上の注意(実際にハマった点)
 - **`Collision`パーツのOBBは底面をタイヤ接地面(y=0)まで伸ばすこと。** SBW 0.8.9.1+の`VehicleEntity.move()`は車体をこの箱の底面で地面に載せるため、底を浮かせるとその分だけ車体ごと沈む(当初0.22〜0.29ブロック沈んでいた)。
@@ -261,7 +303,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 ### 10.4 クリエイティブタブ
 - 「SBW Extra Armory」(`itemGroup.sbwarmory`): 車両以外。以前はタイトルキーが`itemGroup.smokelauncher`で未翻訳だったのを修正。
-- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両7種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
+- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両10種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
 
 ### 10.5 バイクのモデル・テクスチャ差し替え
 - バイク(`motorcycle`)の見た目を作り直し、本番の`assets/sbwarmory/models/bedrock/vehicle/motorcycle.geo.json`と`textures/bedrock/vehicle/motorcycle.png`を新版に差し替えた。テクスチャは512×512→128×128(geo.jsonの`texture_width`/`texture_height`も128)。車体寸法・ボーン名・車輪/ハンドルのpivotは旧版と同じなので、データJSON(座席・`OBB`)は変更なし。作業用コピーは`wip/motorcycle/`(jarに含まれない)。
@@ -293,6 +335,9 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 - 直し方: 重なり合う面のまとまりごとに段数を割り振る(一番大きい面が0段、各面は重なる相手が使っていない最小の段)。L段の面は外側へ、まとまりの一番手前の面+0.04px×Lまでずらす。タイヤの棒は6本が中心で全部重なるので最大5段(約0.42px=0.026ブロック)、それ以外はほぼ0.04〜0.24px。UVは面ごと指定なので、サイズが変わってもテクスチャはずれない。
 - 一緒に動く部品どうしだけ比べる(車輪・ハンドル・砲塔など動くボーンはその中だけ)。`waterMask`は水を消すために奥行きだけ書き込む部品(色は塗らない)なので対象外。
 - ツール: `python3 tools/fix_zfighting.py scan <geo.json>`で検出、`fix`で修正(インデントは元の形式を保つ)。モデルを作り直したら(10.5節のバイク差し替えも)最後にこれを掛けること。
+- AAV7(`aav7`)にも`fix`を適用。重なり252組(履帯の回転セグメントの継ぎ目が左右24組ずつ、転輪の45°複製が12組×16輪、船首の傾斜板と車体側面7組、後部の箱2組、砲塔の小ブロック3組)→0組。
+- AAV7はボックスUV。SBW 0.8.9.1+(Simple Bedrock Model)もGeckoLibも、ボックスUVの展開には立方体サイズの切り捨て値を使うので、元が整数サイズなら0.04〜0.24px大きくしてもUVはずれない(テクスチャが3%未満伸びるだけ)。
+- ただし整数でないサイズの立方体を大きくして整数をまたぐと、切り捨て値が変わってボックスUVが1pxずれる(2026-12-02のAAV7銃身の作り直しで`bone`の奥行き0.8→1.04、`bone2`の13.59→14.0になった)。その立方体だけは、同じ量だけ面を内側へ引っ込めて離す(ちらつきは面が離れれば消えるので外でも内でもよい)。`fix`の後に、ボックスUVの立方体でサイズの整数部分が変わっていないか確かめること。
 
 ---
 
@@ -311,6 +356,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 - 0.8.9.0で劣る点: 機銃の発砲炎・ファン・舵が動かない、`Collision`を外すので地形傾きは簡易判定、デコイ補充なし。
 - 開発用: `gradlew runClient`/`runServer`に`-Psbw_runtime_file=8104849`を付けると0.8.9.0上で起動(コンパイルは常に0.8.9.1-hotfix)。`-Psbw_file=8104849`でのコンパイルは上記の隔離箇所でのみ失敗するのが正常。
+- 互換の照合ツール: `python tools/sbw_compat_check.py <CurseForgeファイルID or jar>`(`compileJava`後)。参照の欠落とオーバーライドの消失を検出する。0.8.9.0では隔離箇所の5件だけが出るのが正常。
 
 ---
 
@@ -328,6 +374,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 | `activeDefenseSystem` | `radius` | 5.0 | 索敵半径(m) |
 | | `cooldownSeconds` | 5 | 迎撃間隔(秒) |
 | | `health` | 1 | 装置自体のHP |
+| | `targets` | 下記 | 迎撃対象のリスト(ID・`#タグ`・`@gun_grenade`/`@hand_grenade`/`@lrtactical`)。既定は`@gun_grenade`,`@hand_grenade`,`@lrtactical`,`superbwarfare:m18_smoke_grenade`,`minecraft:tnt`,`minecraft:creeper`(3.5節) |
 | (直下) | `sirenVolume` | 1.0 | 空襲サイレン音量倍率(0でミュート) |
 
 `beast_missile_designator`は`cruiseMissile`の設定をそのまま継承する(`flightTimeScale`/サイレン内容だけ独自のJava定数)。
@@ -337,7 +384,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 ## 13. 既知の未解決事項
 
 - SRAWランチャーの`GeoModel.getAnimation`NPEクラッシュ(2.2節参照、調査中断中)。
-- `beast_missile_designator`/`active_defense_system`/`coma_grenade`/`flashbang_grenade`/`stun_grenade`/`iced_tea`/各種設計図アイテム/9章の無限系アイテム3種のクラフトレシピ未設定(現状クリエイティブのみ)。
+- 設計図2種が戦利品テーブルに入っていないので、`grenade_carbine`と`sraw_missile`はサバイバルで作れない(8章)。直すなら、SBWの設計図と同じく戦利品へ追加する(Forgeのloot modifierなど)。`sraw_launcher`にもレシピがない。
 - 車両まわりで実機未確認の点: バイクの傾く向きと深く傾いたときの車高(`Collision`箱も傾くので浮く可能性)、0.8.9.0での車両の描画・乗車(起動とデータ読込のみ確認済み)、乗用車4種の1.25倍拡大(10.7節)後の走行・段差越え・乗り降り・三人称カメラ、窓の透過(10.6節)で乗員や車内が窓越しに正しく見えるか(半透明の描画順で乗員が消えないか、0.8.9.0で透けるか)。
 - アサルトボートの実機未確認の点(10.1節): `AssaultBoatRenderer`はビルド未確認(SBW/Simple Bedrock Model 2.5.1のソースでAPI名は照合済み)。後部機銃のモデルが射手の向きに追従するか(左右・上下の向きが逆になっていないか)、プロペラ・舵・ズーム中のRWS非表示がSBWのスピードボートと同じに動くか、座席を下げた後の視界と乗員の見え方。
 - フラッシュバンに耳鳴り/聴覚低下の演出なし。

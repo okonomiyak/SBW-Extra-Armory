@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "superbwarfare:m18_smoke_grenade"
+    },
+    {
+      "item": "sbwarmory:iced_tea"
+    }
+  ],
+  "result": {
+    "item": "sbwarmory:coma_grenade",
+    "count": 1
+  }
+}

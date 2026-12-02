@@ -42,8 +42,14 @@ public class VehicleAmmoBoxItem extends Item {
             return;
         }
 
-        for (String weapon : vehicle.getGunDataMap().keySet()) {
-            vehicle.modifyGunData(weapon, gunData -> {
+        for (var weapon : vehicle.getGunDataMap().entrySet()) {
+            // modifyGunData re-saves and force-syncs the vehicle's whole gun data map to every tracking
+            // player, so only call it when this weapon is actually below a cap - not every tick.
+            var data = weapon.getValue();
+            if (data.ammo.get() >= data.get(GunProp.MAGAZINE) && data.backupAmmoCount.get() >= VEHICLE_BACKUP_AMMO) {
+                continue;
+            }
+            vehicle.modifyGunData(weapon.getKey(), gunData -> {
                 int magazine = gunData.get(GunProp.MAGAZINE);
                 if (gunData.ammo.get() < magazine) {
                     gunData.ammo.set(magazine);

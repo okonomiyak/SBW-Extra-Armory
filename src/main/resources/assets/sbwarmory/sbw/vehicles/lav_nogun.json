@@ -1,0 +1,12 @@
+{
+  "Models": [
+    {
+      "Model": "sbwarmory:models/bedrock/vehicle/lav-nogun.geo.json",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/lav-nogun.png"
+    }
+  ],
+  "Model": {
+    "Model": "sbwarmory:geo/vehicle/lav-nogun.geo.json",
+    "Texture": "sbwarmory:textures/bedrock/vehicle/lav-nogun.png"
+  }
+}

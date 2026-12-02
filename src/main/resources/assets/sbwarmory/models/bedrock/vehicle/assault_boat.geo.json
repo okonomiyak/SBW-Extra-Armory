@@ -16845,7 +16845,7 @@
 					]
 				},
 				{
-					"name": "aftFlare",
+					"name": "flareAft",
 					"parent": "move_aftPitch",
 					"pivot": [
 						0.0,

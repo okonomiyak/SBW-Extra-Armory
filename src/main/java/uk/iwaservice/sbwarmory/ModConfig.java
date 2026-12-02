@@ -1,6 +1,9 @@
 package uk.iwaservice.sbwarmory;
 
+import uk.iwaservice.sbwarmory.entity.ActiveDefenseTargets;
 import net.minecraftforge.common.ForgeConfigSpec;
+
+import java.util.List;
 
 /** Server-authoritative - all of this only ever gets read from server-side code. */
 public final class ModConfig {
@@ -19,6 +22,7 @@ public final class ModConfig {
     public static final ForgeConfigSpec.DoubleValue ACTIVE_DEFENSE_RADIUS;
     public static final ForgeConfigSpec.IntValue ACTIVE_DEFENSE_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.IntValue ACTIVE_DEFENSE_HEALTH;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ACTIVE_DEFENSE_TARGETS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -57,6 +61,18 @@ public final class ModConfig {
         ACTIVE_DEFENSE_HEALTH = builder
                 .comment("Hit points of the placed device itself - it's fragile by design.")
                 .defineInRange("health", 1, 1, 1000);
+        ACTIVE_DEFENSE_TARGETS = builder
+                .comment("What gets shot down. Entries: entity IDs (\"superbwarfare:rgo_grenade\"), entity type tags",
+                        "(\"#mod:tag\"), or groups that also cover subclasses from other addons:",
+                        "  @gun_grenade  - SuperbWarfare 40mm grenades (incl. this mod's cluster grenades; not its guided missiles)",
+                        "  @hand_grenade - SuperbWarfare hand grenades (incl. this mod's spring/coma/flashbang/stun grenades)",
+                        "  @lrtactical   - LesRaisins Tactical Equipments thrown grenades, if installed",
+                        "A creeper only counts while swelling; players are never targets.",
+                        "More SuperbWarfare IDs: superbwarfare:rgo_grenade, superbwarfare:mortar_shell,",
+                        "superbwarfare:rpg_rocket_standard, superbwarfare:rpg_rocket_tbg, superbwarfare:small_rocket, superbwarfare:cannon_shell")
+                .defineList("targets", List.of("@gun_grenade", "@hand_grenade", "@lrtactical",
+                                "superbwarfare:m18_smoke_grenade", "minecraft:tnt", "minecraft:creeper"),
+                        ActiveDefenseTargets::isValidEntry);
         builder.pop();
 
         SIREN_VOLUME = builder

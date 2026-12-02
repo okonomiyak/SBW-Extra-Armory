@@ -267,6 +267,19 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ACTIVE_DEFENSE_SYSTEM_ITEM = ITEMS.register("active_defense_system",
             () -> new uk.iwaservice.sbwarmory.item.ActiveDefenseSystemItem(new Item.Properties().stacksTo(1)));
 
+    // Same size/tracking as SBW's own target.
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>> ADVANCED_TARGET = ENTITY_TYPES.register(
+            "advanced_target",
+            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>of(
+                            uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity::new, MobCategory.MISC)
+                    .sized(0.875f, 2.0f)
+                    .setTrackingRange(64)
+                    .setUpdateInterval(3)
+                    .build("advanced_target"));
+
+    public static final RegistryObject<Item> ADVANCED_TARGET_DEPLOYER_ITEM = ITEMS.register("advanced_target_deployer",
+            () -> new uk.iwaservice.sbwarmory.item.AdvancedTargetDeployerItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> INFINITE_AMMO_BOX_ITEM = ITEMS.register("infinite_ammo_box",
             () -> new uk.iwaservice.sbwarmory.item.InfiniteAmmoBoxItem(new Item.Properties().stacksTo(1)));
 
@@ -305,6 +318,15 @@ public final class ModRegistry {
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.MotorcycleEntity>> MOTORCYCLE =
             vehicle("motorcycle", uk.iwaservice.sbwarmory.entity.MotorcycleEntity::new, 1.0f, 1.5f);
 
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity>> AAV7 =
+            vehicle("aav7", uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity::new, 4.0f, 3.5f);
+
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity>> LAV =
+            vehicle("lav", uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity::new, 2.75f, 2.75f);
+
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity>> LAV_NOGUN =
+            vehicle("lav_nogun", uk.iwaservice.sbwarmory.entity.ArmoredVehicleEntity::new, 2.75f, 2.75f);
+
     private static RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> civilianCar(
             String id, float width, float height) {
         return vehicle(id, uk.iwaservice.sbwarmory.entity.CivilianCarEntity::new, width, height);
@@ -340,6 +362,7 @@ public final class ModRegistry {
                 output.accept(LASER_DESIGNATOR_ITEM.get());
                 output.accept(BEAST_MISSILE_DESIGNATOR_ITEM.get());
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
+                output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
                 output.accept(ICED_TEA_ITEM.get());
                 output.accept(COMA_GRENADE_ITEM.get());
                 output.accept(FLASHBANG_GRENADE_ITEM.get());
@@ -360,7 +383,7 @@ public final class ModRegistry {
             .icon(() -> com.atsuishio.superbwarfare.item.container.ContainerBlockItem.createInstance(PROBOX_WAGON.get()))
             .withTabsBefore(TAB.getKey())
             .displayItems((params, output) -> {
-                for (var vehicle : java.util.List.of(PROBOX_WAGON, HIACE_VAN, LUXURY_SEDAN, PROBOX_MG, MOTORCYCLE, HOVERCRAFT, ASSAULT_BOAT)) {
+                for (var vehicle : java.util.List.of(PROBOX_WAGON, HIACE_VAN, LUXURY_SEDAN, PROBOX_MG, MOTORCYCLE, HOVERCRAFT, ASSAULT_BOAT, AAV7, LAV, LAV_NOGUN)) {
                     output.accept(com.atsuishio.superbwarfare.item.container.ContainerBlockItem.createInstance(vehicle.get()));
                 }
                 output.accept(VEHICLE_AMMO_BOX_ITEM.get());

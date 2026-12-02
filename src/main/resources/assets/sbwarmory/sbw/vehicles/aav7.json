@@ -1,0 +1,13 @@
+{
+  "Animation": "sbwarmory:animations/bedrock/vehicle/aav7.animation.json",
+  "Models": [
+    {
+      "Model": "sbwarmory:models/bedrock/vehicle/aav7.geo.json",
+      "Texture": "sbwarmory:textures/bedrock/vehicle/aav7.png"
+    }
+  ],
+  "Model": {
+    "Model": "sbwarmory:geo/vehicle/aav7.geo.json",
+    "Texture": "sbwarmory:textures/bedrock/vehicle/aav7.png"
+  }
+}

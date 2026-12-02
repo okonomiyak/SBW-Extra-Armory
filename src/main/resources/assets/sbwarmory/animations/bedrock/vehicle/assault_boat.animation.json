@@ -1,0 +1,51 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.heavy_machine_gun.idle": {
+			"animation_length": 0.1,
+			"bones": {
+				"flare": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.heavy_machine_gun.fire": {
+			"animation_length": 0.15,
+			"bones": {
+				"flare": {
+					"scale": {
+						"0.0": [0, 0, 0],
+						"0.0083": [8, 8, 8],
+						"0.05": [8, 8, 8],
+						"0.075": [1, 1, 1],
+						"0.0917": [0, 0, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.aft_machine_gun.idle": {
+			"animation_length": 0.1,
+			"bones": {
+				"flareAft": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.aft_machine_gun.fire": {
+			"animation_length": 0.15,
+			"bones": {
+				"flareAft": {
+					"scale": {
+						"0.0": [0, 0, 0],
+						"0.0083": [5, 5, 5],
+						"0.05": [5, 5, 5],
+						"0.075": [0.5, 0.5, 0.5],
+						"0.0917": [0, 0, 0],
+						"0.15": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}
