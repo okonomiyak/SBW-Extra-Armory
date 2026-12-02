@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "item": "superbwarfare:target_deployer" },
+    { "item": "minecraft:comparator" },
+    { "item": "minecraft:iron_ingot" }
+  ],
+  "result": {
+    "item": "sbwarmory:advanced_target_deployer",
+    "count": 1
+  }
+}

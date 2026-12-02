@@ -108,6 +108,12 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 - 装置自体は`health`(既定1)で脆く、`isPickable`/`isAttackable`/`hurt`を実装して殴って壊せる。
 - **ソフト依存対応**: 「LesRaisins Tactical Equipments」(`me.xjqsh.lrtactical`)導入時、そのMod製の投擲グレネード全種(通常/スモーク/スティッキー/スタン/エフェクトクラウド)も迎撃対象になる。`Class.forName("me.xjqsh.lrtactical.entity.ThrowableItemEntity")`(共通基底クラス)をリフレクションで解決する形で、build.gradleに依存追加はしていない(未導入でもクラッシュしない)。爆発後に残るガス雲エンティティ(`SpEffectCloudEntity`、バニラ`AreaEffectCloud`継承)はこの基底を継承しないため、対象から自然に除外される。
 
+### 3.6 高度な的 (`advanced_target_deployer` / `advanced_target`)
+- SBWの的(`TargetEntity`)のサブクラス`AdvancedTargetEntity`。倒れ→復活、命中音、SBWのダメージ表示などはすべて`instanceof TargetEntity`で動くため継承で同じ挙動になる。見た目もSBWの`TargetRenderer`をそのまま流用。
+- 設置: 展開アイテム(`advanced_target_deployer`)をブロックに右クリック。プレイヤーの方を向いて置かれる。
+- 素手で右クリック: 的の向きをプレイヤーに合わせ、**設定画面**を開く(最大体力1〜1024 / 防御力0〜30 / 防具強度0〜20。バニラの属性上限)。「完了」でC2Sパケット`SetAdvancedTargetPacket`を送信、サーバーが距離8ブロック以内・的の種別を検証し、範囲にクランプして属性の基礎値へ設定、体力全快。属性はエンティティNBTに保存される。スニーク+素手右クリックで回収。
+- 命中時はアクションバーに「ダメージ(防具前) → 防具後 | 残り体力 / 最大体力」を表示(`LivingHurtEvent`のLOWESTで防具前の値を控え、`LivingDamageEvent`で表示)。SBWの表示は防具前のダメージのみ。
+
 ---
 
 ## 4. 頭防具
@@ -204,6 +210,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 | `stun_grenade` | 形状(\_A\_/BCB/BDB): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`superbwarfare:taser_electrode`, D=`superbwarfare:cell` → **2個** |
 | `beast_missile_designator` | 無形: `laser_designator` + `iced_tea` |
 | `active_defense_system` | 形状(HSH/PCP/T\_T): H=`superbwarfare:hand_grenade`×2, S=`superbwarfare:seeker`, P=`superbwarfare:steel_ingot`×2, C=`superbwarfare:ancient_cpu`, T=`superbwarfare:steel_pipe`×2(グレネード・TNT・クリーパーを封じる強さなので、古代CPUを要求する高価なレシピ) |
+| `advanced_target_deployer` | 無形: `superbwarfare:target_deployer` + `minecraft:comparator` + `minecraft:iron_ingot` |
 
 車両(10章)はSBWの車両組立台レシピ(`superbwarfare:vehicle_assembling`)。材料は10.1節の表を参照。
 

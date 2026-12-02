@@ -1,4 +1,11 @@
 {
+  "item.sbwarmory.advanced_target_deployer": "Advanced Target",
+  "entity.sbwarmory.advanced_target": "Advanced Target",
+  "gui.sbwarmory.advanced_target.title": "Advanced Target Settings",
+  "gui.sbwarmory.advanced_target.max_health": "Max Health (1-%s)",
+  "gui.sbwarmory.advanced_target.armor": "Armor (0-%s)",
+  "gui.sbwarmory.advanced_target.toughness": "Armor Toughness (0-%s)",
+  "tips.sbwarmory.advanced_target.damage": "Damage %s -> %s after armor | HP %s / %s",
   "item.sbwarmory.smoke_cluster_grenade": "Smoke Cluster Grenade",
   "entity.sbwarmory.smoke_cluster_grenade": "Smoke Cluster Grenade",
   "item.sbwarmory.cluster_grenade": "Cluster Grenade",

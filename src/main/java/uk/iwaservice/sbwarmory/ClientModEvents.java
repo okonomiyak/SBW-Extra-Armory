@@ -33,6 +33,9 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModRegistry.BEAST_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.MUSHROOM_CLOUD.get(), MushroomCloudEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.ACTIVE_DEFENSE_SYSTEM.get(), ActiveDefenseSystemRenderer::new);
+        // Same look as SBW's target.
+        event.registerEntityRenderer((net.minecraft.world.entity.EntityType) ModRegistry.ADVANCED_TARGET.get(),
+                (net.minecraft.client.renderer.entity.EntityRendererProvider) com.atsuishio.superbwarfare.client.renderer.entity.TargetRenderer::new);
         SbwArmoryMod.LOGGER.info("Using {} SuperbWarfare vehicle renderers",
                 SbwCompat.LEGACY_VEHICLE_RENDERING ? "legacy (0.8.9.0, GeckoLib)" : "0.8.9.1+");
         if (SbwCompat.LEGACY_VEHICLE_RENDERING) {

@@ -30,7 +30,13 @@ public class SbwArmoryMod {
             e.add(ModRegistry.LAV);
             e.add(ModRegistry.LAV_NOGUN);
         });
+        modBus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent e) ->
+                e.put(ModRegistry.ADVANCED_TARGET.get(),
+                        com.atsuishio.superbwarfare.entity.living.TargetEntity.Companion.createAttributes().build()));
         ModNetworking.register();
+        var forgeBus = net.minecraftforge.common.MinecraftForge.EVENT_BUS;
+        forgeBus.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity::onHurt);
+        forgeBus.addListener(uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity::onDamage);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(SbwCompat::onLoadingJson);
         ModLoadingContext.get().registerConfig(Type.SERVER, uk.iwaservice.sbwarmory.ModConfig.SPEC);
     }

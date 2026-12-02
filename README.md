@@ -45,6 +45,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | Item | Description |
 |---|---|
 | **Active Defense System** | A placeable tripod that destroys incoming grenades, primed TNT and swelling creepers within 5 blocks, once every 5 seconds. Guided missiles are not intercepted. Also intercepts LesRaisins Tactical Equipments grenades if that mod is installed. Fragile - one hit breaks it. |
+| **Advanced Target** | Like SuperbWarfare's target, but right-click it with an empty hand to open a settings screen for max health, armor and armor toughness. Hits show damage before/after armor and remaining HP on the action bar. Sneak + empty hand to pick it up. Craft: SBW Target Deployer + comparator + iron ingot. |
 
 All cruise-missile and defense system balance (damage, footprint, timing, siren volume) is configurable server-side in `config/sbwarmory-server.toml`.
 

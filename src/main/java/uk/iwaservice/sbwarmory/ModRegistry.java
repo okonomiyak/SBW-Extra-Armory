@@ -267,6 +267,19 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ACTIVE_DEFENSE_SYSTEM_ITEM = ITEMS.register("active_defense_system",
             () -> new uk.iwaservice.sbwarmory.item.ActiveDefenseSystemItem(new Item.Properties().stacksTo(1)));
 
+    // Same size/tracking as SBW's own target.
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>> ADVANCED_TARGET = ENTITY_TYPES.register(
+            "advanced_target",
+            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>of(
+                            uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity::new, MobCategory.MISC)
+                    .sized(0.875f, 2.0f)
+                    .setTrackingRange(64)
+                    .setUpdateInterval(3)
+                    .build("advanced_target"));
+
+    public static final RegistryObject<Item> ADVANCED_TARGET_DEPLOYER_ITEM = ITEMS.register("advanced_target_deployer",
+            () -> new uk.iwaservice.sbwarmory.item.AdvancedTargetDeployerItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> INFINITE_AMMO_BOX_ITEM = ITEMS.register("infinite_ammo_box",
             () -> new uk.iwaservice.sbwarmory.item.InfiniteAmmoBoxItem(new Item.Properties().stacksTo(1)));
 
@@ -349,6 +362,7 @@ public final class ModRegistry {
                 output.accept(LASER_DESIGNATOR_ITEM.get());
                 output.accept(BEAST_MISSILE_DESIGNATOR_ITEM.get());
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
+                output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
                 output.accept(ICED_TEA_ITEM.get());
                 output.accept(COMA_GRENADE_ITEM.get());
                 output.accept(FLASHBANG_GRENADE_ITEM.get());

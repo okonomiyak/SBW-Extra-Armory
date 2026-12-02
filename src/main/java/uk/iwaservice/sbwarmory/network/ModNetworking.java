@@ -21,6 +21,8 @@ public final class ModNetworking {
                 FireCruiseMissilePacket::encode, FireCruiseMissilePacket::decode, FireCruiseMissilePacket::handle);
         CHANNEL.registerMessage(id++, ToggleNightVisionPacket.class,
                 ToggleNightVisionPacket::encode, ToggleNightVisionPacket::decode, ToggleNightVisionPacket::handle);
+        CHANNEL.registerMessage(id++, SetAdvancedTargetPacket.class,
+                SetAdvancedTargetPacket::encode, SetAdvancedTargetPacket::decode, SetAdvancedTargetPacket::handle);
     }
 
     private ModNetworking() {}
