@@ -253,6 +253,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 | `assault_boat` | 密閉式アサルトボート | `CivilianCarEntity` | Ship | 5 | 前部RWS重機関銃+後部機銃 | SBWスピードボートと同じ |
 | `aav7` | AAV7 水陸両用強襲車 | `ArmoredVehicleEntity` | Track(浮力あり) | 8(席0=操縦兼砲手、席1=車長、2〜7=兵員) | 40mm自動擲弾銃+12.7mm重機関銃(砲塔)、煙幕 | 鋼鉄ブロック8/中型武装モジュール/中型バッテリー/履帯2/大型モーター/大型プロペラ |
 | `lav` | 軽装甲機動車 | `ArmoredVehicleEntity` | Wheel | 5(席0=操縦(右ハンドル)、席1=助手席、席2=屋根の銃座の射手、3・4=後席) | 7.62mm機銃(屋根のリング銃座)、煙幕 | 鋼鉄ブロック3/中型バッテリー/タイヤ4/大型モーター/軽武装モジュール |
+| `lav_nogun` | 軽装甲機動車(非武装) | `ArmoredVehicleEntity` | Wheel | 4(席0=操縦(右ハンドル)、席1=助手席、2・3=後席) | なし(煙幕のみ) | 鋼鉄ブロック3/中型バッテリー/タイヤ4/大型モーター |
 
 - 共通: 全車`GeoVehicleEntity`継承(0.8.9.0のGeckoLib描画に必要、11章)。民間車(`CivilianCarEntity`系)はデコイキーでクラクション、武装車両(`ArmoredVehicleEntity`、中身は空)はデコイキーで本物の煙幕を出す。登録は`ModRegistry#vehicle()`/`civilianCar()`(SBW自身の`ModEntities.vehicle()`と同じBuilder設定)。
 - 描画: 0.8.9.1+は車が`BasicVehicleRenderer`、ホバークラフト/アサルトボートは`SpeedBoatRenderer`(`move_propeller`/`move_rudder`ボーンを回す)。0.8.9.0は全車`LegacyVehicleRenderer`。
@@ -277,6 +278,8 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
   - 座席(乗員の足元)は0.395。最初は座面の上端に合わせて0.645にしたが、実機で目線(座席+1.62=2.27)がフロントガラス(ダッシュボード上端1.875〜屋根下面2.44)の上端近くで前が見えず、ヘルメット(座席+約2.08)が屋根の上面(2.56)から出たため、4px下げた。目線2.015(ダッシュボード上端から窓の約25%)、ヘルメット上端2.475(屋根板の中に収まる)。座席モデル(`interior`の土台・座面・背もたれ・ヘッドレスト14個)も同じ4px下げ、土台の下端は床の中に隠した(移動だけでサイズは変えていないのでボックスUVはずれない)。運転席はハンドルのある右側(データx −0.75)。射手(席2、`TurretControllerIndex`)はリングの真下に立ち姿勢(`MachineGunStand`)で、上半身がハッチから出る高さ。
   - Zファイティング263組(車輪の22.5°刻みの複製が大半)を`fix`で0組に。ボックスUVのサイズ整数部分の変化なし。アイコン2枚はモデルから描いた。
 
+- 軽装甲機動車(非武装)(`lav_nogun`): ユーザーが`lav`から屋根の銃座を外して作ったモデル(`models/bedrock/vehicle/lav-nogun.geo.json`、テクスチャ`lav-nogun.png`。ファイル名はユーザーのまま、エンティティIDは`lav_nogun`)。骨名・座席の高さ・Zファイティング対策は`lav`と同じ。データは`lav`から射手席・武器・砲塔関係を除いたもの(4席)。
+
 ### 10.2 データ作成上の注意(実際にハマった点)
 - **`Collision`パーツのOBBは底面をタイヤ接地面(y=0)まで伸ばすこと。** SBW 0.8.9.1+の`VehicleEntity.move()`は車体をこの箱の底面で地面に載せるため、底を浮かせるとその分だけ車体ごと沈む(当初0.22〜0.29ブロック沈んでいた)。
 - 座席の高さ: 座面上端 − 0.73ブロック ≈ `Seats[].Position.y`(プロボックスで実機調整した値。SBWピックアップからの逆算値0.53だと視点が高すぎる)。
@@ -290,7 +293,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 ### 10.4 クリエイティブタブ
 - 「SBW Extra Armory」(`itemGroup.sbwarmory`): 車両以外。以前はタイトルキーが`itemGroup.smokelauncher`で未翻訳だったのを修正。
-- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両9種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
+- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両10種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
 
 ### 10.5 バイクのモデル・テクスチャ差し替え
 - バイク(`motorcycle`)の見た目を作り直し、本番の`assets/sbwarmory/models/bedrock/vehicle/motorcycle.geo.json`と`textures/bedrock/vehicle/motorcycle.png`を新版に差し替えた。テクスチャは512×512→128×128(geo.jsonの`texture_width`/`texture_height`も128)。車体寸法・ボーン名・車輪/ハンドルのpivotは旧版と同じなので、データJSON(座席・`OBB`)は変更なし。作業用コピーは`wip/motorcycle/`(jarに含まれない)。

@@ -28,6 +28,7 @@ public class SbwArmoryMod {
             e.add(ModRegistry.MOTORCYCLE);
             e.add(ModRegistry.AAV7);
             e.add(ModRegistry.LAV);
+            e.add(ModRegistry.LAV_NOGUN);
         });
         ModNetworking.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(SbwCompat::onLoadingJson);

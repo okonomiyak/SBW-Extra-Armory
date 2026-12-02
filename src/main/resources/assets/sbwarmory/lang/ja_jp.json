@@ -63,5 +63,6 @@
   "skin.sbwarmory.aav7.usmc_woodland": "USMCウッドランド",
   "skin.sbwarmory.aav7.desert": "砂漠",
   "skin.sbwarmory.aav7.winter": "冬季迷彩",
-  "entity.sbwarmory.lav": "軽装甲機動車"
+  "entity.sbwarmory.lav": "軽装甲機動車",
+  "entity.sbwarmory.lav_nogun": "軽装甲機動車(非武装)"
 }
