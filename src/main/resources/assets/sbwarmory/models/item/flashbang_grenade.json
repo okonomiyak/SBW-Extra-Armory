@@ -1,3 +1,15 @@
 {
-  "parent": "builtin/entity"
+  "base": {
+    "parent": "sbwarmory:item/flashbang_grenade_base"
+  },
+  "gui_light": "front",
+  "loader": "forge:separate_transforms",
+  "perspectives": {
+    "gui": {
+      "parent": "sbwarmory:item/flashbang_grenade_icon"
+    }
+  },
+  "textures": {
+    "particle": "sbwarmory:item/flashbang_grenade_icon"
+  }
 }

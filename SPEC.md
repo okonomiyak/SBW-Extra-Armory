@@ -35,6 +35,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 1.6 実装上の注意: `HandGrenadeEntity`系のレンダリング
 `HandGrenadeEntity`は`getModel()`/`getModelInstance()`等を自前でオーバーライドしており、SBW汎用の`BasicProjectileRenderer`(エンティティ登録名からモデルパスを自動導出する仕組み)を使うと**SBWの素の手榴弾モデルが表示されてしまう**(`GunGrenadeEntity`系にはこの問題はない)。`HandGrenadeEntity`を継承する自作エンティティ(`spring_grenade`, `coma_grenade`, `flashbang_grenade`, `stun_grenade`)は、GeckoLib純正の`GeoEntityRenderer`+専用`GeoModel`を使うこと。
+- インベントリのアイコン: クラスター擲弾・スモーククラスター擲弾・スプリンググレネードと同じく、アイテムモデルは`forge:separate_transforms`で、手に持つと3Dモデル(`<id>_base`=`builtin/entity`のGeckoLib描画)、GUIでは128×128の立体風アイコン(`<id>_icon`)。昏睡・フラッシュバン・スタンのアイコンは、スモーククラスター擲弾のアイコンを各テクスチャの色に塗り替えて作った(テクスチャ同士がピクセル単位で同じ配置なので、色の対応表を作って置き換え)。
 
 ### 1.7 フラッシュバン (`flashbang_grenade`)
 - `HandGrenadeEntity`継承。構えて離すと投げる。跳ねて転がり、フューズ30tick(1.5秒)で起爆。ダメージ・ブロック破壊なし。
