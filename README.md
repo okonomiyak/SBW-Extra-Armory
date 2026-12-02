@@ -30,7 +30,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 
 | Item | Description |
 |---|---|
-| **Grenade Launcher** | A rifle-shaped weapon carrying two ammo types: standard rifle rounds, and an underslung "Grenade" slot that fires the Cluster Grenade. |
+| **Grenade Launcher** | A single-shot 40mm launcher. Fires the Cluster Grenade round (explosive) or the Smoke Cluster round, switched like any SuperbWarfare ammo type. |
 | **SRAW** / **SRAW Missile** | A shoulder-fired launcher whose missile is *wire-guided*: every tick in flight it curves toward wherever the shooter is currently looking, not just its initial launch angle. |
 
 ### Call-in system
