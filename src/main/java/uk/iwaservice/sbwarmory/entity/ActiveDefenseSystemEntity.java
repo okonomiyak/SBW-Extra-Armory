@@ -1,9 +1,6 @@
 package uk.iwaservice.sbwarmory.entity;
 
 import uk.iwaservice.sbwarmory.ModConfig;
-import com.atsuishio.superbwarfare.entity.projectile.GunGrenadeEntity;
-import com.atsuishio.superbwarfare.entity.projectile.HandGrenadeEntity;
-import com.atsuishio.superbwarfare.entity.projectile.M18SmokeGrenadeEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -12,8 +9,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.item.PrimedTnt;
-import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
@@ -23,11 +18,10 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * A stationary defensive post: every tick, destroys any grenade, primed TNT, or actively-swelling
- * creeper that comes within range before it can detonate - including LesRaisins Tactical Equipments'
- * grenades, if that mod happens to be installed. Deliberately narrow-scoped - RPG/SRAW/Javelin and
- * our own cruise/beast missiles are all explicitly left alone (see {@link #isThreat}). Fragile by
- * design (low health, configurable) and rate-limited so it can't shrug off a spam attack for free.
+ * A stationary defensive post: every tick, destroys whatever the server config lists as a target
+ * (by default grenades, primed TNT and swelling creepers - see {@link ActiveDefenseTargets}) once it
+ * comes within range, before it can detonate. Fragile by design (low health, configurable) and
+ * rate-limited so it can't shrug off a spam attack for free.
  */
 public class ActiveDefenseSystemEntity extends Entity implements GeoEntity {
 
@@ -70,53 +64,11 @@ public class ActiveDefenseSystemEntity extends Entity implements GeoEntity {
         }
 
         AABB area = getBoundingBox().inflate(radius);
-        for (Entity target : level().getEntitiesOfClass(Entity.class, area, ActiveDefenseSystemEntity::isThreat)) {
+        for (Entity target : level().getEntitiesOfClass(Entity.class, area, ActiveDefenseTargets::matches)) {
             intercept(target);
             cooldownRemaining = cooldownTicks;
             break; // one interception per cooldown window
         }
-    }
-
-    // Soft dependency on "LesRaisins Tactical Equipments" (me.xjqsh.lrtactical) - resolved by name,
-    // not a compile/build.gradle dependency, so this mod works fine whether or not that one is
-    // installed. me.xjqsh.lrtactical.entity.ThrowableItemEntity is the shared base every one of their
-    // thrown grenades (frag/smoke/sticky/stun/effect-cloud) extends; their lingering gas cloud left
-    // behind after detonation (SpEffectCloudEntity) extends vanilla AreaEffectCloud instead, so it's
-    // correctly excluded without needing to name it.
-    private static final Class<?> LRTACTICAL_THROWABLE_CLASS = resolveOptionalClass("me.xjqsh.lrtactical.entity.ThrowableItemEntity");
-
-    private static Class<?> resolveOptionalClass(String className) {
-        try {
-            return Class.forName(className);
-        } catch (ClassNotFoundException e) {
-            return null;
-        }
-    }
-
-    /**
-     * Grenades, primed TNT, and swelling creepers - explicitly NOT RPG/SRAW/Javelin. Our own cluster/
-     * smoke-cluster grenades and vanilla 40mm rounds all extend {@link GunGrenadeEntity}, hand
-     * grenades/spring grenade extend {@link HandGrenadeEntity}, and smoke grenades are
-     * {@link M18SmokeGrenadeEntity}. Some of our own guided missiles (SRAW, cruise/beast missile) also
-     * happen to extend GunGrenadeEntity for convenience - excluding those by class name is fragile
-     * (silently breaks again the next time a new missile picks the same base class, as SRAW just
-     * did), so exclude by the shared {@link GuidedMissile} marker interface instead. RPG/Javelin/
-     * wire-guided missiles use entirely different SuperbWarfare base classes and were never going to
-     * match here regardless. A creeper only counts while actively swelling toward detonation
-     * ({@code getSwellDir() > 0}) - a calm one just standing nearby isn't a threat yet.
-     */
-    private static boolean isThreat(Entity entity) {
-        if (entity instanceof GuidedMissile) {
-            return false;
-        }
-        if (entity instanceof GunGrenadeEntity || entity instanceof HandGrenadeEntity
-                || entity instanceof M18SmokeGrenadeEntity || entity instanceof PrimedTnt) {
-            return true;
-        }
-        if (LRTACTICAL_THROWABLE_CLASS != null && LRTACTICAL_THROWABLE_CLASS.isInstance(entity)) {
-            return true;
-        }
-        return entity instanceof Creeper creeper && creeper.getSwellDir() > 0;
     }
 
     private void intercept(Entity target) {

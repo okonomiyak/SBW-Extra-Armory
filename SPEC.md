@@ -97,10 +97,13 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 
 ### 3.5 アクティブ防御システム (`active_defense_system`)
 - 設置型(アイテムを地面に右クリック)。専用GeckoLibモデル(トライポッド+八角柱本体+迎撃弾クラスター6基)。
-- 毎tick、`radius`(既定5ブロック)以内の以下を索敵し、即座に`discard()`で無力化:
-  - `GunGrenadeEntity` / `HandGrenadeEntity` / `M18SmokeGrenadeEntity`(ただし`GuidedMissile`実装エンティティは除外)
-  - `PrimedTnt`(無条件)
-  - `Creeper`(**膨張中**、`getSwellDir() > 0`のみ。ただ近くにいるだけの個体は対象外)
+- 毎tick、`radius`(既定5ブロック)以内で**サーバー設定`activeDefenseSystem.targets`に載っているもの**を索敵し、即座に`discard()`で無力化(`ActiveDefenseTargets`)。リストの書き方:
+  - エンティティID(例`superbwarfare:rgo_grenade`)、エンティティタグ(`#mod:tag`)
+  - グループ(他アドオンの派生クラスもまとめて対象): `@gun_grenade`=SBWの40mm擲弾`GunGrenadeEntity`系(この MOD のクラスター擲弾も含む。`GuidedMissile`実装の自作誘導ミサイルは除外)、`@hand_grenade`=SBWの手榴弾`HandGrenadeEntity`系(スプリング/昏睡/閃光/スタンも含む)、`@lrtactical`=LesRaisinsの投擲物(下記)
+  - 既定値は従来と同じ動き: `@gun_grenade`, `@hand_grenade`, `@lrtactical`, `superbwarfare:m18_smoke_grenade`, `minecraft:tnt`, `minecraft:creeper`
+  - クリーパーはリストに入っていても**膨張中**(`getSwellDir() > 0`)のときだけ。プレイヤーは常に対象外。
+  - リストは設定値が変わるたびに読み直すので、ゲーム中に`sbwarmory-server.toml`を書き換えて保存すると(Forgeがファイルの変更を検知して読み直す)設置済みの装置にもすぐ効く(半径・クールダウン・耐久は設置時に読む)。不明な`@グループ`は警告ログを出して無視、存在しないID・タグは単に何にも一致しない。
+  - SBWの飛び道具で既定では対象外のもの(必要ならIDで追加): `rgo_grenade`(RGO手榴弾。SBWで`HandGrenadeEntity`を継承していないため`@hand_grenade`に入らない)、`mortar_shell`、`rpg_rocket_standard`/`rpg_rocket_tbg`、`small_rocket`、`cannon_shell`など(すべて`superbwarfare:`)。
 - 迎撃は`cooldownSeconds`(既定5秒)に1回まで。
 - 装置自体は`health`(既定1)で脆く、`isPickable`/`isAttackable`/`hurt`を実装して殴って壊せる。
 - **ソフト依存対応**: 「LesRaisins Tactical Equipments」(`me.xjqsh.lrtactical`)導入時、そのMod製の投擲グレネード全種(通常/スモーク/スティッキー/スタン/エフェクトクラウド)も迎撃対象になる。`Class.forName("me.xjqsh.lrtactical.entity.ThrowableItemEntity")`(共通基底クラス)をリフレクションで解決する形で、build.gradleに依存追加はしていない(未導入でもクラッシュしない)。爆発後に残るガス雲エンティティ(`SpEffectCloudEntity`、バニラ`AreaEffectCloud`継承)はこの基底を継承しないため、対象から自然に除外される。
@@ -328,6 +331,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 | `activeDefenseSystem` | `radius` | 5.0 | 索敵半径(m) |
 | | `cooldownSeconds` | 5 | 迎撃間隔(秒) |
 | | `health` | 1 | 装置自体のHP |
+| | `targets` | 下記 | 迎撃対象のリスト(ID・`#タグ`・`@gun_grenade`/`@hand_grenade`/`@lrtactical`)。既定は`@gun_grenade`,`@hand_grenade`,`@lrtactical`,`superbwarfare:m18_smoke_grenade`,`minecraft:tnt`,`minecraft:creeper`(3.5節) |
 | (直下) | `sirenVolume` | 1.0 | 空襲サイレン音量倍率(0でミュート) |
 
 `beast_missile_designator`は`cruiseMissile`の設定をそのまま継承する(`flightTimeScale`/サイレン内容だけ独自のJava定数)。
