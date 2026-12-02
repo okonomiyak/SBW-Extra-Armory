@@ -45,7 +45,7 @@ public final class ClientModEvents {
     /** SBW 0.8.9.1+. Kept in its own class so 0.8.9.0 (which lacks these renderers) never links it. */
     private static final class ModernVehicleRenderers {
         static void register(EntityRenderersEvent.RegisterRenderers event) {
-            for (var car : java.util.List.of(ModRegistry.PROBOX_WAGON, ModRegistry.HIACE_VAN, ModRegistry.LUXURY_SEDAN, ModRegistry.PROBOX_MG)) {
+            for (var car : java.util.List.of(ModRegistry.PROBOX_WAGON, ModRegistry.HIACE_VAN, ModRegistry.LUXURY_SEDAN, ModRegistry.PROBOX_MG, ModRegistry.AAV7)) {
                 event.registerEntityRenderer(car.get(), com.atsuishio.superbwarfare.client.renderer.entity.BasicVehicleRenderer::new);
             }
             event.registerEntityRenderer(ModRegistry.MOTORCYCLE.get(), com.atsuishio.superbwarfare.client.renderer.entity.BasicVehicleRenderer::new);
@@ -59,7 +59,7 @@ public final class ClientModEvents {
     /** SBW 0.8.9.0: GeckoLib-based VehicleRenderer. Boat fans/rudders don't animate here. */
     private static final class LegacyVehicleRenderers {
         static void register(EntityRenderersEvent.RegisterRenderers event) {
-            for (var car : java.util.List.of(ModRegistry.PROBOX_WAGON, ModRegistry.HIACE_VAN, ModRegistry.LUXURY_SEDAN, ModRegistry.PROBOX_MG, ModRegistry.ASSAULT_BOAT)) {
+            for (var car : java.util.List.of(ModRegistry.PROBOX_WAGON, ModRegistry.HIACE_VAN, ModRegistry.LUXURY_SEDAN, ModRegistry.PROBOX_MG, ModRegistry.ASSAULT_BOAT, ModRegistry.AAV7)) {
                 event.registerEntityRenderer(car.get(), uk.iwaservice.sbwarmory.client.LegacyVehicleRenderer::new);
             }
             event.registerEntityRenderer(ModRegistry.MOTORCYCLE.get(), uk.iwaservice.sbwarmory.client.LegacyVehicleRenderer::new);

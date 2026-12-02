@@ -55,5 +55,7 @@
   "entity.sbwarmory.probox_mg": "Commercial Wagon Technical (7.62mm MG)",
   "entity.sbwarmory.hovercraft": "Armed Hovercraft",
   "entity.sbwarmory.assault_boat": "Assault Boat",
-  "entity.sbwarmory.motorcycle": "Off-road Motorcycle"
+  "entity.sbwarmory.motorcycle": "Off-road Motorcycle",
+  "entity.sbwarmory.aav7": "AAV7 Amphibious Assault Vehicle",
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm Grenade Launcher"
 }

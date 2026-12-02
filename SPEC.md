@@ -251,14 +251,23 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 | `motorcycle` | オフロードバイク | `MotorcycleEntity` | Wheel | 2 | なし | 鋼鉄ブロック/小型バッテリー/タイヤ2/モーター |
 | `hovercraft` | 武装ホバークラフト | `HovercraftEntity` | Ship(+陸上走行) | 5(席1=射手) | 7.62mm機銃 | SBWスピードボートと同じ |
 | `assault_boat` | 密閉式アサルトボート | `CivilianCarEntity` | Ship | 5 | 前部RWS重機関銃+後部機銃 | SBWスピードボートと同じ |
+| `aav7` | AAV7 水陸両用強襲車 | `ArmoredVehicleEntity` | Track(浮力あり) | 8(席0=操縦兼砲手、席1=車長、2〜7=兵員) | 40mm自動擲弾銃+12.7mm重機関銃(砲塔)、煙幕 | 鋼鉄ブロック8/中型武装モジュール/中型バッテリー/履帯2/大型モーター/大型プロペラ |
 
-- 共通: 全車`GeoVehicleEntity`継承(0.8.9.0のGeckoLib描画に必要、11章)。デコイキーでクラクション。登録は`ModRegistry#vehicle()`/`civilianCar()`(SBW自身の`ModEntities.vehicle()`と同じBuilder設定)。
+- 共通: 全車`GeoVehicleEntity`継承(0.8.9.0のGeckoLib描画に必要、11章)。民間車(`CivilianCarEntity`系)はデコイキーでクラクション、武装車両(`ArmoredVehicleEntity`、中身は空)はデコイキーで本物の煙幕を出す。登録は`ModRegistry#vehicle()`/`civilianCar()`(SBW自身の`ModEntities.vehicle()`と同じBuilder設定)。
 - 描画: 0.8.9.1+は車が`BasicVehicleRenderer`、ホバークラフト/アサルトボートは`SpeedBoatRenderer`(`move_propeller`/`move_rudder`ボーンを回す)。0.8.9.0は全車`LegacyVehicleRenderer`。
 - 発砲炎の仕組み(0.8.9.1+): SBWは名前が`^flare.*`の骨すべてに発砲炎のモデルを描き、大きさはアニメで付けた骨のscaleで決まる(idleで0、fireで一瞬大きくする)。撃つと`animation.<武器名をsnake_caseにしたもの>.fire`が武器ごとに再生され(`HeavyMachineGun`→`heavy_machine_gun`)、終わると同じ武器のidleに戻る。**アニメのキーは武器名と一致させる**こと(一致しないと黙って何も起きない)。
 - ホバークラフトと機銃搭載ワゴンは武器名が`MachineGun`なので、自作の`animations/bedrock/vehicle/machine_gun_flare.animation.json`(`animation.machine_gun.*`、`flare`ボーンのみ)を使う。アサルトボートは`animations/bedrock/vehicle/assault_boat.animation.json`で、前部RWS(`heavy_machine_gun`)が`flare`、後部機銃(`aft_machine_gun`)が`flareAft`(旧`aftFlare`、パターンに合わず畳み込まれていた)だけを動かすので、2つの発砲炎は別々に出る。以前は前部RWSも`machine_gun_flare`を流用していて、キーが合わず発砲炎が出ていなかった。SBW本体のHMG/スピードボート用アニメを流用すると、存在しないボーン指定(`gun`/`action`/`m2hb`等)が別のボーンに当たり、撃つとタイヤが巨大化するバグがあった。
 - アイコン: `textures/vehicle_icon/<id>_icon.png`(256x64、白線画)。コンテナ用は`assets/superbwarfare/textures/vehicle_icon/container/<id>.png`(SBWが`superbwarfare`名前空間からしか読まないため)。
 - アサルトボートの後部機銃: 専用レンダラ`client/AssaultBoatRenderer`(0.8.9.1+のみ、`BasicVehicleRenderer`継承)で、毎フレーム席2(後部機銃手)の視線から`move_aftYaw`/`move_aftPitch`を直接回す。**骨名は`move_`で始める必要がある**: SBW 0.8.9.1+のモデル読み込み(`VehicleModelReloadListener`)は名前が決まったパターン(`^move_.*`、`^w_.*`、`turret`、`barrel`、`^flare.*`、`passengerWeaponStationYaw`/`Pitch`など)に一致する骨とアニメが参照する骨だけを動かせる骨として残し、それ以外は静的メッシュに畳み込む(`getBone`がnullを返す)。最初は`aftYaw`/`aftPitch`という名前だったため、レンダラも`BoundBones`も実機で何も動かなかった。符号はSBWの砲塔と同じ(`turretYRot`は「船のヨー − 狙う向きのヨー」で、右を狙うと減る。これを`rotationY`。ピッチは`-xRot`で`rotationX`)。SBWの砲塔は1台に1つで前部RWSが使っているため、2つ目の機銃はこの方式にした(SBWの乗員用ウェポンステーションは砲塔に載る前提で、船尾には使えない)。銃の部品は前向きに作り、親の固定ボーン`aftFlip`(Y軸180°)で普段は後ろ向き。ピッチは席2の`MinPitch`/`MaxPitch`(-20/50)で制限。射手がいないときは後ろ向きで静止。先に試したデータ駆動の追従(武器データの`BoundBonesYaw`/`BoundBonesPitch`)は実機で動かなかったため削除した(上記の骨名の畳み込みが原因だった可能性が高い)。`SpeedBoatRenderer`はKotlinのfinalクラスで継承できないので、プロペラ・舵の回転とズーム中のRWS非表示はこのクラスで同じ処理を書き直している。0.8.9.0のGeckoLib描画(`LegacyVehicleRenderer`)では後部機銃は動かない。部品の型`BoneState`はSBWがjar-in-jarで同梱するSimple Bedrock Model(2.5.1)のものなので、`build.gradle`にJitPackの`com.github.mcmodderanchor:simplebedrockmodel:2.5.1-forge-mc1.20.1`を`modCompileOnly`で追加している(SBW自身と同じ座標。実行時はSBW同梱のものが使われる)。
 - アサルトボートの座席(機銃手以外の4席): 操縦室は床1.75・横窓2.27〜2.75・フロントガラス2.13〜2.89・天井下面2.82と高さが約1ブロックしかなく、以前の高さ1.52〜1.72では目線(座席+1.62)が天井より上、頭が屋根を突き抜けていた。防具を着けた頭(座席+1.95)が天井に収まる上限の0.87にそろえた(目線2.49=窓のほぼ中央)。その分、腰は座面より少し沈み、前に伸ばした脚は床下(船体内)に隠れる。後席2つは腕が側壁から出ていたので、座席とベンチ(`interior`の座面)を横位置±1.134→±0.86へ内側に寄せた。前部RWSの射手(席1)は`CameraPos`が銃身固定なので座席高さの影響なし。後部機銃手(席2)は立ち姿勢で甲板上のまま(変更なし)。
+
+- AAV7(`aav7`、2026-12-02追加): ユーザー提供のモデル・テクスチャ(512×512)・アニメのみで、READMEと車両データの下書きは無し。データはSBWのBMP-2(同じ水陸両用の装軌車両)を手本に作った。
+  - 骨名をSBWの決まりに合わせて変えた: 転輪`wheel_L1`〜`6`→`wheelL1`〜`6`、起動輪`sprocket_L`→`wheelL0`、誘導輪`idler_L`→`wheelL7`(右も同様。SBWが`^wheel[LR].*`を走行に合わせて回す)、`gun`→`barrel`(砲塔の上下)。銃口に発砲炎用の骨`flareGL`(擲弾銃)と`flareHMG`(重機関銃)を追加し、`aav7.animation.json`で武器ごとに出す。
+  - 提供アニメの`animation.aav7.drive`(車輪の回転)と`ramp_open`(後部ランプの開閉)はSBWが再生しないので使っていない。車輪はSBWが名前で回す。ランプは閉じたまま。履帯はモデルが一枚板なので流れない。
+  - 座標の対応(BMP-2の砲塔位置と左履帯の当たり判定で確認): データのx = モデルのx/16(左が+)、z = −モデルのz/16(前が+)、y = モデルのy/16。砲塔はモデルのx=−18にあるので車体の右寄り(`TurretPos` [−1.125, 3.625, 1.625])。
+  - 40mm擲弾銃はSBWに相当する車両武器が無いので、`small_cannon_shell`+`small_shell_he`(20〜30mm機関砲のHE弾)を遅い弾速8・爆発半径4・毎分300発で撃つ形にした。音はSBWのM79。重機関銃はアサルトボートの前部RWSと同じ。弾薬はどちらもSBWの既存品。
+  - 兵員席(2〜7)は車内の左右に3席ずつ、内向き。乗員は全員隠れる(`HidePassenger`)。降車は後部ランプの外。
+  - アイコン2枚はモデルからスクリプトで描いた(横向きの白いシルエット、斜め上からのテクスチャ付き)。
 
 ### 10.2 データ作成上の注意(実際にハマった点)
 - **`Collision`パーツのOBBは底面をタイヤ接地面(y=0)まで伸ばすこと。** SBW 0.8.9.1+の`VehicleEntity.move()`は車体をこの箱の底面で地面に載せるため、底を浮かせるとその分だけ車体ごと沈む(当初0.22〜0.29ブロック沈んでいた)。
@@ -273,7 +282,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 
 ### 10.4 クリエイティブタブ
 - 「SBW Extra Armory」(`itemGroup.sbwarmory`): 車両以外。以前はタイトルキーが`itemGroup.smokelauncher`で未翻訳だったのを修正。
-- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両7種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
+- 「SBW Extra Armory: 車両」(`itemGroup.sbwarmory.vehicles`): 車両8種のコンテナ+`vehicle_ammo_box`+`vehicle_battery_pack`。アイコンはプロボックスのコンテナ。
 
 ### 10.5 バイクのモデル・テクスチャ差し替え
 - バイク(`motorcycle`)の見た目を作り直し、本番の`assets/sbwarmory/models/bedrock/vehicle/motorcycle.geo.json`と`textures/bedrock/vehicle/motorcycle.png`を新版に差し替えた。テクスチャは512×512→128×128(geo.jsonの`texture_width`/`texture_height`も128)。車体寸法・ボーン名・車輪/ハンドルのpivotは旧版と同じなので、データJSON(座席・`OBB`)は変更なし。作業用コピーは`wip/motorcycle/`(jarに含まれない)。

@@ -55,5 +55,7 @@
   "entity.sbwarmory.probox_mg": "商用ワゴン 7.62mm機銃搭載型",
   "entity.sbwarmory.hovercraft": "武装ホバークラフト",
   "entity.sbwarmory.assault_boat": "密閉式アサルトボート",
-  "entity.sbwarmory.motorcycle": "オフロードバイク"
+  "entity.sbwarmory.motorcycle": "オフロードバイク",
+  "entity.sbwarmory.aav7": "AAV7 水陸両用強襲車",
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm自動擲弾銃"
 }

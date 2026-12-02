@@ -26,6 +26,7 @@ public class SbwArmoryMod {
             e.add(ModRegistry.HOVERCRAFT);
             e.add(ModRegistry.ASSAULT_BOAT);
             e.add(ModRegistry.MOTORCYCLE);
+            e.add(ModRegistry.AAV7);
         });
         ModNetworking.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(SbwCompat::onLoadingJson);
