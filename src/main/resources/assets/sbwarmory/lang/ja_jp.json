@@ -57,5 +57,10 @@
   "entity.sbwarmory.assault_boat": "密閉式アサルトボート",
   "entity.sbwarmory.motorcycle": "オフロードバイク",
   "entity.sbwarmory.aav7": "AAV7 水陸両用強襲車",
-  "weapon.sbwarmory.40mm_grenade_launcher": "40mm自動擲弾銃"
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm自動擲弾銃",
+  "skin.sbwarmory.aav7.vanilla": "緑と砂色の迷彩",
+  "skin.sbwarmory.aav7.od": "オリーブドラブ",
+  "skin.sbwarmory.aav7.usmc_woodland": "USMCウッドランド",
+  "skin.sbwarmory.aav7.desert": "砂漠",
+  "skin.sbwarmory.aav7.winter": "冬季迷彩"
 }

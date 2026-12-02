@@ -57,5 +57,10 @@
   "entity.sbwarmory.assault_boat": "Assault Boat",
   "entity.sbwarmory.motorcycle": "Off-road Motorcycle",
   "entity.sbwarmory.aav7": "AAV7 Amphibious Assault Vehicle",
-  "weapon.sbwarmory.40mm_grenade_launcher": "40mm Grenade Launcher"
+  "weapon.sbwarmory.40mm_grenade_launcher": "40mm Grenade Launcher",
+  "skin.sbwarmory.aav7.vanilla": "Green and tan camouflage",
+  "skin.sbwarmory.aav7.od": "Olive drab",
+  "skin.sbwarmory.aav7.usmc_woodland": "US Marine Corps woodland camouflage",
+  "skin.sbwarmory.aav7.desert": "Desert tan",
+  "skin.sbwarmory.aav7.winter": "Winter camouflage"
 }
