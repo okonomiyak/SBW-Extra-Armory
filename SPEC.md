@@ -60,6 +60,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 ### 2.1 グレネードランチャー (`grenade_carbine`)
 - データ駆動銃(`assets|data/sbwarmory/sbw/guns/grenade_carbine.json`)。
 - 通常ライフル弾 + アンダースラング「グレネード」枠(クラスター擲弾弾薬を発射)の2種装填。
+- モデル(2026-12-02差し替え): ユーザー提供の単発ランチャー型(元ファイル名`smoke_launcher`、テクスチャ256×256)。`geo/grenade_carbine.geo.json`とLOD`geo/lod/grenade_carbine.geo.json`を置き換え、`sbw/guns/grenade_carbine.json`の`LODModel`をLODに向けた。`GrenadeCarbineItemModel`が反動を`fireRootNormal`骨に掛けるので(無いとNPE)、`bone`と`0`の間に空の`fireRootNormal`(ピボット=引き金)を追加。リロードアニメは旧モデルの動きを新しい部品に当てはめた仮のもの: 前部の筒`qian`が前へ3.5px滑って開き、弾`bullet`を下から込めて閉じる。モデルで右手`Righthand`が`qian`の子になっているので、右手は逆向きに動かしてグリップに残す。覗き込み(ADS)の位置合わせ定数(`ADS_X`等)は旧モデルの値のままなので、実機でずれていれば要調整。アイコン2枚(インベントリ・HUD)はモデルから描き直した。
 
 ### 2.2 SRAW / SRAWミサイル (`sraw_launcher` / `sraw_missile`)
 - `GunGrenadeEntity`継承、`GuidedMissile`マーカーインターフェース実装(3.4節参照)。
