@@ -2,7 +2,7 @@
 
 [日本語 README](README.ja.md)
 
-A [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) addon for Minecraft 1.20.1 / Forge 47.x. Adds extra weapons and equipment on top of the base mod - grenades with unusual behavior, a grenade-launching rifle, a throwing knife, a shoulder-fired guided missile launcher, a cruise-missile call-in system, an active defense system, night vision headgear, building blocks, and eight data-driven vehicles.
+A [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) addon for Minecraft 1.20.1 / Forge 47.x. Adds extra weapons and equipment on top of the base mod - grenades with unusual behavior, a grenade-launching rifle, a throwing knife, a shoulder-fired guided missile launcher, a cruise-missile call-in system, an active defense system, night vision headgear, building blocks, and nine data-driven vehicles.
 
 ## Requirements
 
@@ -89,6 +89,7 @@ SuperbWarfare data-driven vehicles, assembled at SuperbWarfare's vehicle assembl
 | **Off-road Motorcycle** | 2 | - (leans into turns) |
 | **Armed Hovercraft** | 5 | 7.62mm MG; also drives on land |
 | **Assault Boat** | 5 | Enclosed cabin; front remote weapon station (12.7mm HMG) and a crewed aft 7.62mm MG |
+| **Light Armored Vehicle** | 5 | Right-hand drive; roof ring with a crewed 7.62mm MG; smoke decoys |
 | **AAV7 Amphibious Assault Vehicle** | 8 | Tracked and swims; turret with a 40mm grenade launcher and a 12.7mm HMG; smoke decoys |
 
 Press the decoy key in the cars to honk. On SuperbWarfare 0.8.9.0 the vehicles use the older GeckoLib renderer: propellers, rudders and the assault boat's aft MG don't animate there.

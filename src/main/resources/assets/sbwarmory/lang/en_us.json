@@ -62,5 +62,6 @@
   "skin.sbwarmory.aav7.od": "Olive drab",
   "skin.sbwarmory.aav7.usmc_woodland": "US Marine Corps woodland camouflage",
   "skin.sbwarmory.aav7.desert": "Desert tan",
-  "skin.sbwarmory.aav7.winter": "Winter camouflage"
+  "skin.sbwarmory.aav7.winter": "Winter camouflage",
+  "entity.sbwarmory.lav": "Light Armored Vehicle"
 }
