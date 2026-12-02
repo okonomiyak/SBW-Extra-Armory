@@ -102,7 +102,7 @@
       "Transform": "Vehicle",
       "Position": [
         -0.75,
-        0.645,
+        0.395,
         0.47
       ],
       "RotateWithVehicle": true,
@@ -124,7 +124,7 @@
       "Transform": "Vehicle",
       "Position": [
         0.75,
-        0.645,
+        0.395,
         0.47
       ],
       "RotateWithVehicle": true,
@@ -183,7 +183,7 @@
       "Transform": "Vehicle",
       "Position": [
         -0.5625,
-        0.645,
+        0.395,
         -1.656
       ],
       "RotateWithVehicle": true,
@@ -205,7 +205,7 @@
       "Transform": "Vehicle",
       "Position": [
         0.5625,
-        0.645,
+        0.395,
         -1.656
       ],
       "RotateWithVehicle": true,
