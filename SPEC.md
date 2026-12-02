@@ -61,6 +61,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 - データ駆動銃(`assets|data/sbwarmory/sbw/guns/grenade_carbine.json`)。
 - 単発(`Magazine` 1)のグレネード専用。弾種は`AmmoType`の2つで、クラスター擲弾弾薬(`cluster_grenade_ammo`、爆発、枠`Explosive`)とスモーククラスター擲弾弾薬(`cluster_smoke_ammo`、煙、枠`Smoke`、ダメージ・爆発0)。ライフル弾は撃てない(以前の説明にあった「通常ライフル弾+アンダースラング枠」は古い記述)。
 - モデル(2026-12-02差し替え): ユーザー提供の単発ランチャー型(元ファイル名`smoke_launcher`、テクスチャ256×256)。`geo/grenade_carbine.geo.json`とLOD`geo/lod/grenade_carbine.geo.json`を置き換え、`sbw/guns/grenade_carbine.json`の`LODModel`をLODに向けた。`GrenadeCarbineItemModel`が反動を`fireRootNormal`骨に掛けるので(無いとNPE)、`bone`と`0`の間に空の`fireRootNormal`(ピボット=引き金)を追加。リロードアニメは旧モデルの動きを新しい部品に当てはめた仮のもの: 前部の筒`qian`が前へ3.5px滑って開き、弾`bullet`を下から込めて閉じる。モデルで右手`Righthand`が`qian`の子になっているので、右手は逆向きに動かしてグリップに残す。覗き込み(ADS)の位置合わせ定数(`ADS_X`等)は旧モデルの値のままなので、実機でずれていれば要調整。アイコン2枚(インベントリ・HUD)はモデルから描き直した。
+  - 2026-12-03: ユーザーが改良したLODモデル(立方体161個、テクスチャもLODの使う部分を描き直し)を本体モデルにも使うことにし、`geo/grenade_carbine.geo.json`をLODと同じ内容にした(識別子だけ`geometry.smoke_launcher`)。アイコンも描き直した。
 
 ### 2.2 SRAW / SRAWミサイル (`sraw_launcher` / `sraw_missile`)
 - `GunGrenadeEntity`継承、`GuidedMissile`マーカーインターフェース実装(3.4節参照)。
