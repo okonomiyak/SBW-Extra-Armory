@@ -1,0 +1,102 @@
+# Uploads the jar attached to a GitHub release (sbwarmory-<version>.jar) to CurseForge.
+# Nothing is built here: the exact jar from the release is uploaded.
+#
+# Needs, under Settings > Secrets and variables > Actions:
+#  - secret   CURSEFORGE_TOKEN: a CurseForge API token
+#  - variable CURSEFORGE_ID: the number shown as "Project ID" on the CurseForge page
+#
+# Double-upload guard (CurseForge flags duplicate files):
+#  - skipped if an earlier non-dry run for the same tag already finished successfully
+#  - no automatic retry (retry-attempts: 1): a failed upload may still have reached CurseForge,
+#    so check the project's Files tab before re-running
+#  - releases uploaded by hand before this workflow existed (v0.2.4 and older) have no run history:
+#    never start a non-dry run for those tags
+name: Publish to CurseForge
+run-name: CurseForge ${{ github.event.release.tag_name || inputs.tag }}${{ inputs.dry_run && ' (dry run)' || '' }}
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v0.2.5)
+        required: true
+      dry_run:
+        description: Only download and check the jar, do not upload
+        type: boolean
+        default: true
+
+concurrency:
+  group: curseforge-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID }}
+
+jobs:
+  publish:
+    name: 1.20.1-forge
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the settings
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          ok=true
+          [[ "$CURSEFORGE_ID" =~ ^[0-9]+$ ]] || { echo "::error::Set the repository variable CURSEFORGE_ID to the project's number"; ok=false; }
+          [ -n "$CURSEFORGE_TOKEN" ] || { echo "::error::Set the repository secret CURSEFORGE_TOKEN"; ok=false; }
+          $ok
+
+      - name: Download the jar and notes from the release
+        id: release
+        run: |
+          version="${TAG#v}"
+          jar="sbwarmory-${version}.jar"
+          # Fails if the jar isn't attached, so that such a run never counts as an upload below.
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$jar" -D dist
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json body -q .body > changelog.md
+          prerelease=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease -q .isPrerelease)
+          type=release; [ "$prerelease" = true ] && type=beta
+          echo "jar=$jar" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          echo "$jar as $type for CurseForge project $CURSEFORGE_ID (1.20.1, forge, Java 17)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Skip if this tag was already uploaded
+        id: guard
+        run: |
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/curseforge.yml/runs?per_page=100" \
+            --jq ".workflow_runs[] | select(.display_title == \"CurseForge $TAG\" and .conclusion == \"success\") | .id")
+          if [ -n "$runs" ]; then
+            echo "::warning::$TAG was already uploaded by run $(echo $runs), skipping"
+            echo "Skipped: already uploaded" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload to CurseForge
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/${{ steps.release.outputs.jar }}
+          name: ${{ steps.release.outputs.jar }}
+          version: ${{ steps.release.outputs.version }}
+          version-type: ${{ steps.release.outputs.type }}
+          changelog-file: changelog.md
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
+          # SuperbWarfare and GeckoLib
+          curseforge-dependencies: |
+            1218165(required)
+            388172(required)
+          retry-attempts: 1
