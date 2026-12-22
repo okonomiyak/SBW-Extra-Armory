@@ -2,9 +2,10 @@ package uk.iwaservice.sbwarmory.client;
 
 import uk.iwaservice.sbwarmory.SbwArmoryMod;
 import uk.iwaservice.sbwarmory.entity.EodRobotEntity;
-import uk.iwaservice.sbwarmory.item.EodRobotRemoteItem;
+import uk.iwaservice.sbwarmory.item.EodRobotMonitor;
 import uk.iwaservice.sbwarmory.network.ControlEodRobotPacket;
 import uk.iwaservice.sbwarmory.network.ModNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -19,6 +20,7 @@ import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -54,8 +56,8 @@ public final class EodRobotControl {
         }
 
         EodRobotEntity found = null;
-        if (robot != null || player.getMainHandItem().getItem() instanceof EodRobotRemoteItem
-                || player.getOffhandItem().getItem() instanceof EodRobotRemoteItem) {
+        if (robot != null || EodRobotMonitor.isLinked(player.getMainHandItem())
+                || EodRobotMonitor.isLinked(player.getOffhandItem())) {
             for (Entity entity : mc.level.entitiesForRendering()) {
                 if (entity instanceof EodRobotEntity candidate && candidate.getOperatorId() == player.getId()) {
                     found = candidate;
@@ -170,6 +172,14 @@ public final class EodRobotControl {
                 options.keyUp.getTranslatedKeyMessage(), options.keyLeft.getTranslatedKeyMessage(),
                 options.keyDown.getTranslatedKeyMessage(), options.keyRight.getTranslatedKeyMessage(),
                 options.keyUse.getTranslatedKeyMessage(), options.keyShift.getTranslatedKeyMessage()), 8, 20, 0xFFFFFF);
+    }
+
+    @SubscribeEvent
+    public static void onTooltip(ItemTooltipEvent event) {
+        if (EodRobotMonitor.isLinked(event.getItemStack())) {
+            event.getToolTip().add(Component.translatable("tooltip.sbwarmory.eod_robot_monitor.linked")
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 
     private EodRobotControl() {}

@@ -294,9 +294,6 @@ public final class ModRegistry {
     public static final RegistryObject<Item> EOD_ROBOT_ITEM = ITEMS.register("eod_robot",
             () -> new uk.iwaservice.sbwarmory.item.EodRobotItem(new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> EOD_ROBOT_REMOTE_ITEM = ITEMS.register("eod_robot_remote",
-            () -> new uk.iwaservice.sbwarmory.item.EodRobotRemoteItem(new Item.Properties().stacksTo(1)));
-
     // Same size/tracking as SBW's own target.
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>> ADVANCED_TARGET = ENTITY_TYPES.register(
             "advanced_target",
@@ -394,7 +391,6 @@ public final class ModRegistry {
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
                 output.accept(GAS_TORCH_ITEM.get());
                 output.accept(EOD_ROBOT_ITEM.get());
-                output.accept(EOD_ROBOT_REMOTE_ITEM.get());
                 output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
                 output.accept(ICED_TEA_ITEM.get());
                 output.accept(COMA_GRENADE_ITEM.get());

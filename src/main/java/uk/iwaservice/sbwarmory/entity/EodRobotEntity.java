@@ -1,11 +1,10 @@
 package uk.iwaservice.sbwarmory.entity;
 
 import uk.iwaservice.sbwarmory.ModRegistry;
-import uk.iwaservice.sbwarmory.item.EodRobotRemoteItem;
+import uk.iwaservice.sbwarmory.item.EodRobotMonitor;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,7 +34,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** A small tracked robot, driven by remote through its own camera, whose one job is repairing vehicles. */
+/** A small tracked robot, driven from SuperbWarfare's monitor through its own camera, whose one job is repairing vehicles. */
 public class EodRobotEntity extends Entity implements GeoEntity {
 
     public static final double MAX_CONTROL_DISTANCE = 64.0;
@@ -124,8 +123,8 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private boolean canBeOperatedBy(ServerPlayer player) {
         return !player.isRemoved() && player.isAlive() && player.level() == level() && !player.isPassenger()
                 && distanceToSqr(player) <= MAX_CONTROL_DISTANCE * MAX_CONTROL_DISTANCE
-                && (player.getMainHandItem().getItem() instanceof EodRobotRemoteItem
-                || player.getOffhandItem().getItem() instanceof EodRobotRemoteItem);
+                && (EodRobotMonitor.isLinked(player.getMainHandItem())
+                || EodRobotMonitor.isLinked(player.getOffhandItem()));
     }
 
     @Override
@@ -221,10 +220,9 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (stack.getItem() instanceof EodRobotRemoteItem) {
-            if (!level().isClientSide) {
-                EodRobotRemoteItem.link(stack, this);
-                player.displayClientMessage(Component.translatable("message.sbwarmory.eod_robot.linked"), true);
+        if (EodRobotMonitor.isMonitor(stack)) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                EodRobotMonitor.link(serverPlayer, stack, this);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
