@@ -24,6 +24,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | **Coma Grenade** | Non-lethal. Puts every living entity within 5 blocks into a 1-second coma (slowed and blinded). |
 | **Flashbang Grenade** | Bounces, then goes off after 1.5 s. Anyone within 12 blocks with line of sight is blinded white for up to 7 s (shorter if far away or facing away); mobs lose their target. |
 | **Stun Grenade** | Same throw and fuse. Applies SuperbWarfare's taser shock to everything within 6 blocks that isn't behind cover - including the thrower. |
+| **RKG-3 Anti-Tank Grenade** | Opens a small chute, falls head first and explodes on impact. A direct hit matches SuperbWarfare's anti-tank RPG rocket; the blast itself is very weak. |
 | **Throwing Knife** | A thrown blade using SuperbWarfare's generic bullet entity, so headshots get its native damage multiplier. Flies dead straight (zero gravity). |
 
 ### Guns

@@ -179,6 +179,18 @@ public final class ModRegistry {
     public static final RegistryObject<Item> STUN_GRENADE_ITEM = ITEMS.register("stun_grenade",
             () -> new uk.iwaservice.sbwarmory.item.StunGrenadeItem(new Item.Properties().stacksTo(16)));
 
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity>> RKG_3 = ENTITY_TYPES.register(
+            "rkg_3",
+            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity>of(
+                            uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f)
+                    .clientTrackingRange(6)
+                    .updateInterval(1)
+                    .build("rkg_3"));
+
+    public static final RegistryObject<Item> RKG_3_ITEM = ITEMS.register("rkg_3",
+            () -> new uk.iwaservice.sbwarmory.item.Rkg3GrenadeItem(new Item.Properties().stacksTo(8)));
+
     public static final RegistryObject<Item> SRAW_LAUNCHER_ITEM = ITEMS.register("sraw_launcher",
             SrawLauncherItem::new);
 
@@ -367,6 +379,7 @@ public final class ModRegistry {
                 output.accept(COMA_GRENADE_ITEM.get());
                 output.accept(FLASHBANG_GRENADE_ITEM.get());
                 output.accept(STUN_GRENADE_ITEM.get());
+                output.accept(RKG_3_ITEM.get());
                 output.accept(NIGHT_VISION_GOGGLES_ITEM.get());
                 output.accept(NIGHT_VISION_GOGGLES_RED_ITEM.get());
                 output.accept(HELMET_BLUE_ITEM.get());

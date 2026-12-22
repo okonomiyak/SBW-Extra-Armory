@@ -50,6 +50,12 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 - 効果時間は中心80tick(4秒)〜端20tick。投げた本人を効果の発生源として渡すので、ダメージは投擲者のものとして扱われる。**投げた本人も範囲内なら被弾する**(仕様)。
 - 演出: `ELECTRIC_SPARK`/`FLASH`パーティクル、SBWの`ELECTRIC`音+破裂音。テクスチャは黄色系。
 
+### 1.8.1 RKG-3 対戦車手榴弾 (`rkg_3`)
+- 構えて離すと投げる(初速1.2、他の手榴弾は1.5)。10tick後に傘が開き、水平速度を毎tick0.85倍、落下速度を最大0.6ブロック/tickに抑えて頭から落ちる。時限信管はなく、当たった瞬間に起爆。
+- 威力は直撃に集中: 直撃450(SBWのRPG対戦車弾と同じ)、爆発は10・半径2だけ。至近弾ではほぼ効かない。直撃が乗り物に効く発数の目安は10.1.1節のRPG対戦車弾と同じ(AAV7は側面3発)で、最後の運転者が投げても直撃が通る(`OwnVehicleRpgDamage`)。
+- `GunGrenadeEntity`を継承するので、アクティブ防御の`@gun_grenade`(既定)で迎撃される。同クラスの射手付きコンストラクタは種類が`superbwarfare:gun_grenade`に固定されるため使わず、自前の種類で作る。
+- 描画はGeckoLibの`GeoEntityRenderer`(`geo/rkg_3.geo.json`、`animations/rkg_3.animation.json`)。向きは実際の移動方向から計算する(SBWの弾のヨー/ピッチは0.8.9.0と0.8.9.1で符号が逆のため)。傘は開くまで`chute`ボーンを隠す。手持ちはJavaモデル`models/item/rkg_3.json`。素材は`rkg-3-grenade-model`ブランチの`wip/rkg_3/`から。
+
 ### 1.9 実装上の注意: 閃光・電撃の遮蔽判定
 地面に止まったグレネードは床ブロックの表面か、わずかに内側にある。バニラの`VoxelShape.clip`は光線の始点がブロック形状の内側にあると即「命中」を返すため、グレネード座標をそのまま使うと全員が遮蔽扱いになる。1.7/1.8は判定点を0.25ブロック持ち上げている(`CLEARANCE`)。
 
@@ -211,6 +217,7 @@ HANDOVER.md(開発経緯・詰まった箇所のメモ)、README.md(利用者向
 | `coma_grenade` | 無形: `superbwarfare:m18_smoke_grenade` + `iced_tea` |
 | `flashbang_grenade` | 形状(\_A\_/BCB/BDB、SBWのM18発煙弾と同じ形): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`minecraft:glowstone_dust`, D=`minecraft:gunpowder` → **2個** |
 | `stun_grenade` | 形状(\_A\_/BCB/BDB): A=`minecraft:tripwire_hook`, B=`minecraft:iron_nugget`×4, C=`superbwarfare:taser_electrode`, D=`superbwarfare:cell` → **2個** |
+| `rkg_3` | 形状(ACA/ACA/WTW): A=鉄インゴット×4, C=`superbwarfare:high_energy_explosives`×2, W=`minecraft:white_wool`×2, T=`minecraft:tripwire_hook` → **2個** |
 | `beast_missile_designator` | 無形: `laser_designator` + `iced_tea` |
 | `active_defense_system` | 形状(HSH/PCP/T\_T): H=`superbwarfare:hand_grenade`×2, S=`superbwarfare:seeker`, P=`superbwarfare:steel_ingot`×2, C=`superbwarfare:ancient_cpu`, T=`superbwarfare:steel_pipe`×2(グレネード・TNT・クリーパーを封じる強さなので、古代CPUを要求する高価なレシピ) |
 | `advanced_target_deployer` | 無形: `superbwarfare:target_deployer` + `minecraft:comparator` + `minecraft:iron_ingot` |
@@ -393,6 +400,7 @@ SuperbWarfareの弾薬/乗り物系リソースを「持っているだけ」で
 - 車両まわりで実機未確認の点: バイクの傾く向きと深く傾いたときの車高(`Collision`箱も傾くので浮く可能性)、0.8.9.0での車両の描画・乗車(起動とデータ読込のみ確認済み)、乗用車4種の1.25倍拡大(10.7節)後の走行・段差越え・乗り降り・三人称カメラ、窓の透過(10.6節)で乗員や車内が窓越しに正しく見えるか(半透明の描画順で乗員が消えないか、0.8.9.0で透けるか)。
 - アサルトボートの実機未確認の点(10.1節): `AssaultBoatRenderer`はビルド未確認(SBW/Simple Bedrock Model 2.5.1のソースでAPI名は照合済み)。後部機銃のモデルが射手の向きに追従するか(左右・上下の向きが逆になっていないか)、プロペラ・舵・ズーム中のRWS非表示がSBWのスピードボートと同じに動くか、座席を下げた後の視界と乗員の見え方。
 - RPGの直撃を最後の運転者にも通す変更(10.1.1節)は、ビルド・実機とも未確認。
+- `rkg_3`(1.8.1節)はビルド・実機とも未確認。見る点: 飛んでいる間の向き、傘が開く動き、投げられる距離、乗り物への直撃。
 - フラッシュバンに耳鳴り/聴覚低下の演出なし。
 - `coma_grenade`のダメージ0仕様は意図的(スタン専用武器として設計)。ダメージも欲しい場合は要相談。
 - ADSのLesRaisins Tactical Equipments対応(3.5節)は実装済みだがMDG(このプロジェクトのdevビルド環境)側で動作未確認 — TACZ+LesRaisinsをMDGのdevクライアント(`gradlew runClient`)に入れるとLesRaisins自身のmixin(`LivingEntityMixin`の`getUseItem`シャドウ)がMDGのrefmap再マッピングと噛み合わずクラッシュするため、実機(パッケージ済みjar+通常のForgeランチャー環境)での確認待ち。
