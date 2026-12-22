@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " PF",
+    "IBT",
+    "I  "
+  ],
+  "key": {
+    "P": {
+      "item": "superbwarfare:steel_pipe"
+    },
+    "F": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "T": {
+      "item": "superbwarfare:steel_trigger"
+    }
+  },
+  "result": {
+    "item": "sbwarmory:gas_torch",
+    "count": 1
+  }
+}

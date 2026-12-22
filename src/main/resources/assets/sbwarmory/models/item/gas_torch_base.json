@@ -1,0 +1,6 @@
+{
+  "parent": "sbwarmory:displaysettings/gas_torch.item",
+  "textures": {
+    "layer0": "sbwarmory:item/gas_torch"
+  }
+}

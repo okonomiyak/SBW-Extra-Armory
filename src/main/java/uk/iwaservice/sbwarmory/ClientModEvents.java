@@ -34,6 +34,7 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModRegistry.BEAST_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.MUSHROOM_CLOUD.get(), MushroomCloudEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.ACTIVE_DEFENSE_SYSTEM.get(), ActiveDefenseSystemRenderer::new);
+        event.registerEntityRenderer(ModRegistry.EOD_ROBOT.get(), uk.iwaservice.sbwarmory.client.EodRobotRenderer::new);
         // Same look as SBW's target.
         event.registerEntityRenderer((net.minecraft.world.entity.EntityType) ModRegistry.ADVANCED_TARGET.get(),
                 (net.minecraft.client.renderer.entity.EntityRendererProvider) com.atsuishio.superbwarfare.client.renderer.entity.TargetRenderer::new);
