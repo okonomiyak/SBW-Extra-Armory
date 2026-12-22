@@ -25,7 +25,7 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** Thrown like a normal hand grenade (hold, release to throw). Reuses the smoke cluster grenade's shape, recolored pale gray. */
+/** Thrown like a normal hand grenade (hold, release to throw). */
 public class FlashbangGrenadeItem extends Item implements GeoItem {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
