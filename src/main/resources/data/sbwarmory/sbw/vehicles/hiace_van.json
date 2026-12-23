@@ -396,5 +396,6 @@
     ]
   ],
   "TerrainCompatRotateRate": 1.5,
-  "InertiaRotateRate": 0.6
+  "InertiaRotateRate": 0.6,
+  "PassengerRenderScale": 0.85
 }
