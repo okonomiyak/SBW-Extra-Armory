@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "sbwarmory:item/soflam_icon"
+    "layer0": "sbwarmory:item/soflam_missile_icon"
   }
 }

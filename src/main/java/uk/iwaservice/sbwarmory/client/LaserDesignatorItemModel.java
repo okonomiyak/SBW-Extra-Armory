@@ -1,6 +1,7 @@
 package uk.iwaservice.sbwarmory.client;
 
 import uk.iwaservice.sbwarmory.SbwArmoryMod;
+import uk.iwaservice.sbwarmory.item.BeastMissileDesignatorItem;
 import uk.iwaservice.sbwarmory.item.LaserDesignatorItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
@@ -8,7 +9,9 @@ import software.bernie.geckolib.model.GeoModel;
 public class LaserDesignatorItemModel extends GeoModel<LaserDesignatorItem> {
 
     private static final ResourceLocation MODEL = new ResourceLocation(SbwArmoryMod.MODID, "geo/soflam.geo.json");
-    private static final ResourceLocation TEXTURE = new ResourceLocation(SbwArmoryMod.MODID, "textures/item/soflam.png");
+    // Same model and UV layout for every variant, only the texture differs.
+    private static final ResourceLocation MISSILE_TEXTURE = new ResourceLocation(SbwArmoryMod.MODID, "textures/item/soflam_missile.png");
+    private static final ResourceLocation BEAST_TEXTURE = new ResourceLocation(SbwArmoryMod.MODID, "textures/item/soflam_beast.png");
     private static final ResourceLocation ANIMATION = new ResourceLocation(SbwArmoryMod.MODID, "animations/soflam.animation.json");
 
     @Override
@@ -18,7 +21,7 @@ public class LaserDesignatorItemModel extends GeoModel<LaserDesignatorItem> {
 
     @Override
     public ResourceLocation getTextureResource(LaserDesignatorItem animatable) {
-        return TEXTURE;
+        return animatable instanceof BeastMissileDesignatorItem ? BEAST_TEXTURE : MISSILE_TEXTURE;
     }
 
     @Override

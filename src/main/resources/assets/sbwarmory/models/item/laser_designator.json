@@ -10,6 +10,6 @@
     }
   },
   "textures": {
-    "particle": "sbwarmory:item/laser_designator_icon"
+    "particle": "sbwarmory:item/soflam_missile_icon"
   }
 }

@@ -2,9 +2,11 @@
   "parent": "builtin/entity",
   "display": {
     "firstperson_righthand": {
+      "rotation": [0, 180, 0],
       "scale": [0.3, 0.3, 0.3]
     },
     "firstperson_lefthand": {
+      "rotation": [0, 180, 0],
       "scale": [0.3, 0.3, 0.3]
     },
     "thirdperson_righthand": {
