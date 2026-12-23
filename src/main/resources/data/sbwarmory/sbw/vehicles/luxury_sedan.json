@@ -5,90 +5,90 @@
     {
       "Part": "Collision",
       "Size": [
-        1.65625,
-        0.859375,
-        4.59
+        1.2422,
+        0.6445,
+        3.4425
       ],
       "Position": [
-        0.0,
-        0.859375,
-        -0.24625
+        0,
+        0.6445,
+        -0.1847
       ]
     },
     {
       "Size": [
-        0.2125,
-        0.605,
-        0.605
+        0.1594,
+        0.4538,
+        0.4538
       ],
       "Position": [
-        1.3875,
-        0.605,
-        2.655
+        1.0406,
+        0.4538,
+        1.9913
       ],
       "Part": "WheelLeft"
     },
     {
       "Size": [
-        0.2125,
-        0.605,
-        0.605
+        0.1594,
+        0.4538,
+        0.4538
       ],
       "Position": [
-        -1.3875,
-        0.605,
-        2.655
+        -1.0406,
+        0.4538,
+        1.9913
       ],
       "Part": "WheelRight"
     },
     {
       "Size": [
-        0.2125,
-        0.605,
-        0.605
+        0.1594,
+        0.4538,
+        0.4538
       ],
       "Position": [
-        1.3875,
-        0.605,
-        -2.655
+        1.0406,
+        0.4538,
+        -1.9912
       ],
       "Part": "WheelLeft"
     },
     {
       "Size": [
-        0.2125,
-        0.605,
-        0.605
+        0.1594,
+        0.4538,
+        0.4538
       ],
       "Position": [
-        -1.3875,
-        0.605,
-        -2.655
+        -1.0406,
+        0.4538,
+        -1.9912
       ],
       "Part": "WheelRight"
     },
     {
       "Size": [
-        1.65625,
-        0.703125,
-        4.59
+        1.2422,
+        0.5273,
+        3.4425
       ],
       "Position": [
-        0.0,
-        1.015625,
-        -0.24625
+        0,
+        0.7617,
+        -0.1847
       ]
     },
     {
       "Size": [
-        1.475,
-        0.71875,
-        2.325
+        1.1063,
+        0.5391,
+        1.7438
       ],
       "Position": [
-        0.0,
-        2.4375,
-        -0.9875
+        0,
+        1.8281,
+        -0.7406
       ]
     }
   ],
@@ -97,9 +97,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.775,
-        0.4625,
-        -0.45
+        -0.5812,
+        -0.05,
+        -0.3375
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -109,9 +109,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -2.375,
+          -1.81,
           0.1375,
-          0.0
+          0
         ]
       }
     },
@@ -119,9 +119,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.775,
-        0.4625,
-        -0.45
+        0.5813,
+        -0.05,
+        -0.3375
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -131,9 +131,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          2.375,
+          1.81,
           0.1375,
-          0.0
+          0
         ]
       }
     },
@@ -141,9 +141,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.675,
-        0.4875,
-        -1.5125
+        -0.5063,
+        -0.05,
+        -1.1344
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -153,9 +153,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -2.375,
+          -1.81,
           0.1375,
-          -1.5125
+          -1.1344
         ]
       }
     },
@@ -163,9 +163,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.675,
-        0.4875,
-        -1.5125
+        0.5063,
+        -0.05,
+        -1.1344
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -175,9 +175,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          2.375,
+          1.81,
           0.1375,
-          -1.5125
+          -1.1344
         ]
       }
     }
@@ -186,7 +186,7 @@
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 28,
-    "WheelRotSpeed": 1.4,
+    "WheelRotSpeed": 1.8667,
     "WheelDifferential": 0.5,
     "MaxForwardSpeedRate": 1.48,
     "MaxBackwardSpeedRate": 1.1,
@@ -196,8 +196,8 @@
     "EngineSoundVolume": 0.6
   },
   "UpStep": 1.1,
-  "Mass": 3.0,
-  "RotateOffsetHeight": 2.5,
+  "Mass": 3,
+  "RotateOffsetHeight": 1.875,
   "DamageModifiers": [
     "All - 2",
     "minecraft:lava + 2",
@@ -235,7 +235,7 @@
     "ExplosionRadius": 5
   },
   "ThirdPersonCameraPos": [
-    0.0,
+    0,
     0.625,
     3.75
   ],
@@ -261,24 +261,24 @@
   "HornSound": "superbwarfare:car_horn",
   "TerrainCompat": [
     [
-      1.3875,
-      0.0,
-      2.655
+      1.0406,
+      0,
+      1.9913
     ],
     [
-      -1.3875,
-      0.0,
-      2.655
+      -1.0406,
+      0,
+      1.9913
     ],
     [
-      1.3875,
-      0.0,
-      -2.655
+      1.0406,
+      0,
+      -1.9912
     ],
     [
-      -1.3875,
-      0.0,
-      -2.655
+      -1.0406,
+      0,
+      -1.9912
     ]
   ],
   "TerrainCompatRotateRate": 1.5,

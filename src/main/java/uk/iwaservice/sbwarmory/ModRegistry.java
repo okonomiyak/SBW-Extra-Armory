@@ -340,16 +340,16 @@ public final class ModRegistry {
                     .build("mushroom_cloud"));
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> PROBOX_WAGON =
-            civilianCar("probox_wagon", 3.0f, 2.625f);
+            civilianCar("probox_wagon", 2.25f, 1.95f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> HIACE_VAN =
-            civilianCar("hiace_van", 3.0f, 3.625f);
+            civilianCar("hiace_van", 2.25f, 2.6f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> LUXURY_SEDAN =
-            civilianCar("luxury_sedan", 3.375f, 3.25f);
+            civilianCar("luxury_sedan", 2.5f, 2.0f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> PROBOX_MG =
-            civilianCar("probox_mg", 3.0f, 2.625f);
+            civilianCar("probox_mg", 2.25f, 1.95f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.HovercraftEntity>> HOVERCRAFT =
             vehicle("hovercraft", uk.iwaservice.sbwarmory.entity.HovercraftEntity::new, 3.0f, 2.0f);
