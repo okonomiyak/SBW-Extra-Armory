@@ -62,6 +62,7 @@ All cruise-missile and defense system balance (damage, footprint, timing, siren 
 | Item | Description |
 |---|---|
 | **Iced Tea** | Drinks fast. Guaranteed 10-second coma. |
+| **Wok / Fried Rice** | Fill the wok with 2 wheat, an egg, a raw porkchop and wheat seeds, then hold use to toss it 3 times. Letting go early starts over. You keep the empty wok. Eating the rice gives 30 seconds of Fire Resistance. |
 
 ### Creative-only utilities
 
