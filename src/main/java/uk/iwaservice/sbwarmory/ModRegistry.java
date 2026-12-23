@@ -202,6 +202,9 @@ public final class ModRegistry {
     public static final RegistryObject<Item> BEAST_MISSILE_DESIGNATOR_ITEM = ITEMS.register("beast_missile_designator",
             () -> new uk.iwaservice.sbwarmory.item.BeastMissileDesignatorItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> ARTILLERY_DESIGNATOR_ITEM = ITEMS.register("artillery_designator",
+            () -> new uk.iwaservice.sbwarmory.item.ArtilleryDesignatorItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> NIGHT_VISION_GOGGLES_ITEM = ITEMS.register("night_vision_goggles",
             () -> new uk.iwaservice.sbwarmory.item.NightVisionGogglesItem(new Item.Properties().stacksTo(1)));
 
@@ -360,6 +363,7 @@ public final class ModRegistry {
                 output.accept(SRAW_MISSILE_ITEM.get());
                 output.accept(SRAW_MISSILE_BLUEPRINT_ITEM.get());
                 output.accept(LASER_DESIGNATOR_ITEM.get());
+                output.accept(ARTILLERY_DESIGNATOR_ITEM.get());
                 output.accept(BEAST_MISSILE_DESIGNATOR_ITEM.get());
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
                 output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
