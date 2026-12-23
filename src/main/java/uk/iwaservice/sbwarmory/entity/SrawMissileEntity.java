@@ -10,8 +10,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Wire-guided: every tick it curves its flight path toward wherever the shooter is currently looking.
- * Renders with SuperbWarfare's own default {@code BasicProjectileRenderer} appearance in flight (no
- * custom mesh/orientation tuning) - the custom sraw_missile model is only used for the held ammo item.
+ * Drawn in flight with the ammo item's model, see {@code SrawMissileEntityRenderer}.
  */
 public class SrawMissileEntity extends GunGrenadeEntity implements GuidedMissile {
 

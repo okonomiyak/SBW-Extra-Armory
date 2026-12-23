@@ -29,7 +29,7 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModRegistry.STUN_GRENADE.get(), uk.iwaservice.sbwarmory.client.StunGrenadeEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.RKG_3.get(), uk.iwaservice.sbwarmory.client.Rkg3GrenadeEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.THROWING_KNIFE.get(), ThrowingKnifeEntityRenderer::new);
-        event.registerEntityRenderer(ModRegistry.SRAW_MISSILE.get(), BasicProjectileRenderer::new);
+        event.registerEntityRenderer(ModRegistry.SRAW_MISSILE.get(), uk.iwaservice.sbwarmory.client.SrawMissileEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.CRUISE_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.BEAST_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.MUSHROOM_CLOUD.get(), MushroomCloudEntityRenderer::new);

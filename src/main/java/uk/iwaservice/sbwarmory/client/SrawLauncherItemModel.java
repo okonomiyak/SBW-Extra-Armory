@@ -15,9 +15,10 @@ import software.bernie.geckolib.core.animation.AnimationState;
 /** Same ADS/recoil/reload-shake wiring as {@link GrenadeCarbineItemModel} - the rigged sraw.geo.json has the same bone set. */
 public class SrawLauncherItemModel extends CustomGunModel<SrawLauncherItem> {
 
-    // ADS(覗き込み)時のオフセット。仮値、実機で照準がずれる場合はここを調整してください。
-    private static final float ADS_X = 3.3055f;
-    private static final float ADS_Y = 1.04f;
+    // ADS(覗き込み)時のオフセット。照準器ののぞき窓の中心が画面中央に来る値。
+    // モデル側の照準器の位置 (右+ で x = -2.7, y = 0.5) と対なので、照準器を動かしたらここも同じだけずらすこと。
+    private static final float ADS_X = 6.26f;
+    private static final float ADS_Y = 7.6f;
     private static final float ADS_Z = 3.0f;
     private static final float ADS_SCALE_Z = 0.2f;
 

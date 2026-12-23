@@ -10,6 +10,6 @@
     }
   },
   "textures": {
-    "particle": "sbwarmory:item/sraw_launcher_icon"
+    "particle": "sbwarmory:item/sraw_icon"
   }
 }
