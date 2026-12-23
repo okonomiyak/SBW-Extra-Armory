@@ -7,6 +7,6 @@
   "superbwarfare:sodayo_pick_up_engine": "superbwarfare:truck_engine",
   "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_40mm_he.png": "superbwarfare:textures/screens/vehicle_weapon/cannon_30mm.png",
   "superbwarfare:textures/overlay/vehicle/weapon/icons/": "superbwarfare:textures/screens/vehicle_weapon/",
-  "\"HudType\"": "\"MainWeaponHudType\"",
+  "\"HudType\": \"@Land\"": "\"HudType\": \"@Land\", \"MainWeaponHudType\": \"@Land\"",
   "\"superbwarfare:battle_of_wits\"": "\"!superbwarfare:ap_bullet\""
 }

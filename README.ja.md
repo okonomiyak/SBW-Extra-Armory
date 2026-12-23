@@ -8,7 +8,7 @@ Minecraft 1.20.1 / Forge 47.x 向けの[SuperbWarfare](https://www.curseforge.co
 
 - Minecraft 1.20.1, Forge 47.x
 - [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0以上は`sbwarmory-<version>.jar`(1つのjarで0.8.9.0と0.8.9.1以降の両方に対応)、0.8.8は`sbwarmory-<version>-sbw0.8.8.jar`(動く的(Advanced Target)なし)
-- [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4以上(SuperbWarfare自体が要求するので別途入れる必要はほぼない)
+- [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4〜4.8.4(SuperbWarfare自体が要求するので別途入れる必要はほぼない)。4.8.5以降を入れると、このアドオンの有無に関係なくSuperbWarfare 0.8.8〜0.8.9.1が起動時にクラッシュする
 
 ## アイテム一覧
 

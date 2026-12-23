@@ -14,10 +14,12 @@ group = mod_group_id
 // - sharedExcludes: files/folders of src/main/resources that this version's jar leaves out.
 // - src/<version dir>/id_map.json (optional, a flat {"0.8.9 id": "that version's id"} object): replaced as
 //   literal text, in file order, in every data/sbwarmory/**/*.json of this version's jar.
+// - geckolibRange: GeckoLib 4.8.5 removed GeoModel.animTime, which SBW's GeoModelAccessor mixin needs, so SBW
+//   itself crashes at startup. Capped for 0.8.8 only: a later 0.8.9.x may support it.
 def sbwTargets = [
     '0.8.9': [dir: 'sbw089', file: '8689629', classifier: '', sbwRange: '[0.8.9,)', geckolibRange: '[4.4.0,)',
               sharedExcludes: [], legacyData: false],
-    '0.8.8': [dir: 'sbw088', file: '7270841', classifier: 'sbw0.8.8', sbwRange: '[0.8.8,0.8.9)', geckolibRange: '[4.4.6,)',
+    '0.8.8': [dir: 'sbw088', file: '7270841', classifier: 'sbw0.8.8', sbwRange: '[0.8.8,0.8.9)', geckolibRange: '[4.4.6,4.8.5)',
               sharedExcludes: ['data/sbwarmory/sbw/loot', 'data/sbwarmory/sbw/vehicle_skins'], legacyData: true],
 ]
 def sbwVersion = (findProperty('sbw') ?: '0.8.9').toString()

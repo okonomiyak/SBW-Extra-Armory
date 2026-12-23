@@ -8,7 +8,7 @@ A [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) a
 
 - Minecraft 1.20.1, Forge 47.x
 - [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0+ with `sbwarmory-<version>.jar` (one jar runs on both 0.8.9.0 and 0.8.9.1+), or 0.8.8 with `sbwarmory-<version>-sbw0.8.8.jar` (no Advanced Target)
-- [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4+ (SuperbWarfare already requires this)
+- [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4 to 4.8.4 (SuperbWarfare already requires this). GeckoLib 4.8.5 and newer crash SuperbWarfare 0.8.8 to 0.8.9.1 at startup, with or without this addon
 
 ## Items
 
