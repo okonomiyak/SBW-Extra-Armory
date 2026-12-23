@@ -39,6 +39,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | Item | Description |
 |---|---|
 | **Cruise Missile Designator** | Right-click to aim down the sight (spyglass-style scope overlay, scroll to zoom), then hold left-click to call in a cruise missile at the marked point. The missile hovers out of sight for a few seconds (with an air-raid siren warning everyone nearby), then falls and hits a wide configurable area. Consumed on use. |
+| **Artillery Designator** | Same call-in system, but for an artillery barrage: a single ranging round lands on the marked point, then a dozen of SuperbWarfare's HE shells come down scattered around it. Shell count, spread and damage are configurable. Consumed on use. |
 | **Beast Missile Designator** | Same call-in system, played for laughs - the "siren" is SuperbWarfare's own senpai mob growl, the missile takes twice as long to arrive, and impact scatters rock debris with a comedic voice line instead of a mushroom cloud. |
 
 ### Defense

@@ -19,6 +19,14 @@ public final class ModConfig {
     public static final ForgeConfigSpec.IntValue CRUISE_MISSILE_WARMUP_SECONDS;
     public static final ForgeConfigSpec.DoubleValue CRUISE_MISSILE_FALL_SPEED;
 
+    public static final ForgeConfigSpec.IntValue ARTILLERY_SHELLS;
+    public static final ForgeConfigSpec.DoubleValue ARTILLERY_SPREAD;
+    public static final ForgeConfigSpec.IntValue ARTILLERY_INTERVAL_TICKS;
+    public static final ForgeConfigSpec.IntValue ARTILLERY_WARMUP_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue ARTILLERY_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue ARTILLERY_EXPLOSION_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue ARTILLERY_EXPLOSION_RADIUS;
+
     public static final ForgeConfigSpec.DoubleValue ACTIVE_DEFENSE_RADIUS;
     public static final ForgeConfigSpec.IntValue ACTIVE_DEFENSE_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.IntValue ACTIVE_DEFENSE_HEALTH;
@@ -49,6 +57,30 @@ public final class ModConfig {
         CRUISE_MISSILE_FALL_SPEED = builder
                 .comment("Fall speed in blocks/tick once the warmup ends.")
                 .defineInRange("fallSpeed", 4.0, 0.1, 100.0);
+        builder.pop();
+
+        builder.push("artilleryBarrage");
+        ARTILLERY_SHELLS = builder
+                .comment("Shells per call-in, not counting the single ranging round that lands first.")
+                .defineInRange("shells", 12, 0, 200);
+        ARTILLERY_SPREAD = builder
+                .comment("Radius in blocks around the marked point that the shells are scattered over.")
+                .defineInRange("spreadRadius", 12.0, 0.0, 100.0);
+        ARTILLERY_INTERVAL_TICKS = builder
+                .comment("Ticks between shells (20 = one second).")
+                .defineInRange("intervalTicks", 8, 1, 200);
+        ARTILLERY_WARMUP_SECONDS = builder
+                .comment("Seconds between the call-in and the ranging round being fired.")
+                .defineInRange("warmupSeconds", 3, 0, 600);
+        ARTILLERY_DAMAGE = builder
+                .comment("Damage of a direct hit by one shell. Same default as SuperbWarfare's Mk-42 HE shell.")
+                .defineInRange("damage", 250.0, 0.0, 1000000.0);
+        ARTILLERY_EXPLOSION_DAMAGE = builder
+                .comment("Explosion damage of one shell. Same default as SuperbWarfare's Mk-42 HE shell.")
+                .defineInRange("explosionDamage", 120.0, 0.0, 1000000.0);
+        ARTILLERY_EXPLOSION_RADIUS = builder
+                .comment("Explosion radius of one shell. Whether blocks break follows SuperbWarfare's own settings.")
+                .defineInRange("explosionRadius", 7.0, 0.0, 100.0);
         builder.pop();
 
         builder.push("activeDefenseSystem");
