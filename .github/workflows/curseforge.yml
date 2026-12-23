@@ -1,9 +1,8 @@
 # Uploads the jar attached to a GitHub release (sbwarmory-<version>.jar) to CurseForge.
 # Nothing is built here: the exact jar from the release is uploaded.
 #
-# Needs, under Settings > Secrets and variables > Actions:
-#  - secret   CURSEFORGE_TOKEN: a CurseForge API token
-#  - variable CURSEFORGE_ID: the number shown as "Project ID" on the CurseForge page
+# Needs the secret CURSEFORGE_TOKEN (a CurseForge API token), under
+# Settings > Secrets and variables > Actions.
 #
 # Double-upload guard (CurseForge flags duplicate files):
 #  - skipped if an earlier non-dry run for the same tag already finished successfully
@@ -37,7 +36,7 @@ permissions:
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
-  CURSEFORGE_ID: ${{ vars.CURSEFORGE_ID }}
+  CURSEFORGE_ID: 1702967
 
 jobs:
   publish:
@@ -51,7 +50,6 @@ jobs:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
           ok=true
-          [[ "$CURSEFORGE_ID" =~ ^[0-9]+$ ]] || { echo "::error::Set the repository variable CURSEFORGE_ID to the project's number"; ok=false; }
           [ -n "$CURSEFORGE_TOKEN" ] || { echo "::error::Set the repository secret CURSEFORGE_TOKEN"; ok=false; }
           $ok
 
