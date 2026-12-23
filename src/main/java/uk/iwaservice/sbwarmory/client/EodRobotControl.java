@@ -2,6 +2,7 @@ package uk.iwaservice.sbwarmory.client;
 
 import uk.iwaservice.sbwarmory.SbwArmoryMod;
 import uk.iwaservice.sbwarmory.entity.EodRobotEntity;
+import uk.iwaservice.sbwarmory.entity.ExplosiveDefusal;
 import uk.iwaservice.sbwarmory.item.EodRobotMonitor;
 import uk.iwaservice.sbwarmory.network.ControlEodRobotPacket;
 import uk.iwaservice.sbwarmory.network.ModNetworking;
@@ -173,6 +174,14 @@ public final class EodRobotControl {
                 options.keyUp.getTranslatedKeyMessage(), options.keyLeft.getTranslatedKeyMessage(),
                 options.keyDown.getTranslatedKeyMessage(), options.keyRight.getTranslatedKeyMessage(),
                 options.keyUse.getTranslatedKeyMessage(), options.keyShift.getTranslatedKeyMessage()), 8, 20, 0xFFFFFF);
+
+        int progress = robot.getDefuseProgress();
+        if (progress > 0) {
+            graphics.drawString(mc.font, Component.translatable("hud.sbwarmory.eod_robot.defusing",
+                    progress * 100 / ExplosiveDefusal.TICKS), 8, 32, 0xFFAA00);
+            graphics.fill(8, 43, 108, 47, 0x80000000);
+            graphics.fill(8, 43, 8 + progress * 100 / ExplosiveDefusal.TICKS, 47, 0xFFFFAA00);
+        }
     }
 
     @SubscribeEvent

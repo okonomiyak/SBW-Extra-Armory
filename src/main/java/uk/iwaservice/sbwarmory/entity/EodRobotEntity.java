@@ -37,7 +37,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * A small tracked robot, driven from SuperbWarfare's monitor through its own camera. Like SBW's repair
- * tool, its arm repairs vehicles and burns the players and mobs it touches.
+ * tool, its arm repairs vehicles and burns the players and mobs it touches; it also defuses SBW's
+ * placed explosives, which comes before either.
  */
 public class EodRobotEntity extends Entity implements GeoEntity {
 
@@ -59,6 +60,7 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private static final float BURN_DAMAGE = 1.0F;
     /** Separate from the repair rate, so the burn stays far weaker than SBW's repair tool. */
     private static final int BURN_INTERVAL = 2;
+    private static final int CLICK_INTERVAL = 10;
 
     private static final EntityDataAccessor<Integer> OPERATOR_ID =
             SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.INT);
@@ -69,10 +71,14 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     /** Arm yaw relative to the body. */
     private static final EntityDataAccessor<Float> AIM_YAW =
             SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.FLOAT);
+    /** Ticks spent on the explosive being defused, 0 when not defusing. */
+    private static final EntityDataAccessor<Integer> DEFUSE_PROGRESS =
+            SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.INT);
 
     private static final RawAnimation DRIVE_ANIM = RawAnimation.begin().thenLoop("animation.eod_robot.drive");
     private static final RawAnimation DRIVE_BACK_ANIM = RawAnimation.begin().thenLoop("animation.eod_robot.drive_back");
     private static final RawAnimation REACH_ANIM = RawAnimation.begin().thenPlayAndHold("animation.eod_robot.reach");
+    private static final RawAnimation GRAB_ANIM = RawAnimation.begin().thenPlayAndHold("animation.eod_robot.grab");
     private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.eod_robot.idle");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -86,6 +92,8 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private boolean inputRepair;
     private int inputAge;
     private float inputYaw;
+    private Entity defuseTarget;
+    private int defuseTicks;
 
     // Client only: AIM_YAW smoothed over ticks.
     private float aimYaw;
@@ -105,6 +113,10 @@ public class EodRobotEntity extends Entity implements GeoEntity {
 
     public int getOperatorId() {
         return entityData.get(OPERATOR_ID);
+    }
+
+    public int getDefuseProgress() {
+        return entityData.get(DEFUSE_PROGRESS);
     }
 
     public boolean isOperatedBy(Player player) {
@@ -178,7 +190,10 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         entityData.set(DRIVE, (byte) drive);
         entityData.set(REPAIRING, repairing);
         entityData.set(AIM_YAW, live ? Mth.wrapDegrees(inputYaw - getYRot()) : 0.0F);
-        if (repairing && tickCount % VehicleRepair.INTERVAL == 0) {
+        // An explosive in reach takes the arm: nothing is burned or repaired meanwhile.
+        Entity explosive = repairing ? ExplosiveDefusal.findNearest(level(), armPoint(), ARM_REACH) : null;
+        defuse(explosive);
+        if (repairing && explosive == null && tickCount % VehicleRepair.INTERVAL == 0) {
             useArm();
         }
     }
@@ -194,6 +209,30 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private Vec3 armPoint() {
         Vec3 direction = Vec3.directionFromRotation(0, getYRot() + entityData.get(AIM_YAW));
         return position().add(direction.scale(ARM_FORWARD)).add(0, ARM_HEIGHT, 0);
+    }
+
+    /** One tick of work on the explosive in reach; null, or a different one, starts over. */
+    private void defuse(Entity explosive) {
+        if (explosive != defuseTarget) {
+            defuseTarget = explosive;
+            defuseTicks = 0;
+        }
+        if (explosive != null) {
+            defuseTicks++;
+            if (defuseTicks >= ExplosiveDefusal.TICKS) {
+                Vec3 at = explosive.position();
+                if (ExplosiveDefusal.defuse(explosive)) {
+                    level().playSound(null, at.x, at.y, at.z, SoundEvents.EXPERIENCE_ORB_PICKUP,
+                            SoundSource.NEUTRAL, 0.8F, 0.8F);
+                }
+                defuseTarget = null;
+                defuseTicks = 0;
+            } else if (defuseTicks % CLICK_INTERVAL == 1) {
+                level().playSound(null, explosive.getX(), explosive.getY(), explosive.getZ(),
+                        SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.NEUTRAL, 0.5F, 1.4F);
+            }
+        }
+        entityData.set(DEFUSE_PROGRESS, defuseTicks);
     }
 
     /** One tick at the arm point: burns a living thing there, otherwise repairs a vehicle. */
@@ -351,6 +390,7 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         entityData.define(DRIVE, (byte) DRIVE_STOP);
         entityData.define(REPAIRING, false);
         entityData.define(AIM_YAW, 0.0F);
+        entityData.define(DEFUSE_PROGRESS, 0);
     }
 
     @Override
@@ -381,6 +421,13 @@ public class EodRobotEntity extends Entity implements GeoEntity {
                 return PlayState.STOP;
             }
             return state.setAndContinue(REACH_ANIM);
+        }));
+        controllers.add(new AnimationController<>(this, "claw", 5, state -> {
+            if (getDefuseProgress() == 0) {
+                state.getController().forceAnimationReset();
+                return PlayState.STOP;
+            }
+            return state.setAndContinue(GRAB_ANIM);
         }));
         controllers.add(new AnimationController<>(this, "camera", 5,
                 state -> getOperatorId() == -1 ? state.setAndContinue(IDLE_ANIM) : PlayState.STOP));
