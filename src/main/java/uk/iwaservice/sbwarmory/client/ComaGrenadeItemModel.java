@@ -5,10 +5,10 @@ import uk.iwaservice.sbwarmory.item.ComaGrenadeItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-/** Reuses the smoke cluster grenade's shape (same geo file) - only the texture (blue) differs. */
+/** A blue vial in a metal frame. Static, so the (empty) smoke cluster animation file is reused. */
 public class ComaGrenadeItemModel extends GeoModel<ComaGrenadeItem> {
 
-    private static final ResourceLocation MODEL = new ResourceLocation(SbwArmoryMod.MODID, "geo/smoke_cluster_grenade.geo.json");
+    private static final ResourceLocation MODEL = new ResourceLocation(SbwArmoryMod.MODID, "geo/coma_grenade.geo.json");
     private static final ResourceLocation TEXTURE = new ResourceLocation(SbwArmoryMod.MODID, "textures/item/coma_grenade.png");
     private static final ResourceLocation ANIMATION = new ResourceLocation(SbwArmoryMod.MODID, "animations/smoke_cluster_grenade.animation.json");
 

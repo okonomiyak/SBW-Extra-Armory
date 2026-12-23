@@ -5,10 +5,10 @@ import uk.iwaservice.sbwarmory.entity.StunGrenadeEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
-/** Reuses the smoke cluster grenade's shape (same geo file) - only the texture (hazard yellow) differs. */
+/** A drum wound with copper coils. In flight: no pin or lever. Static, so the (empty) smoke cluster animation file is reused. */
 public class StunGrenadeEntityModel extends GeoModel<StunGrenadeEntity> {
 
-    private static final ResourceLocation MODEL = new ResourceLocation(SbwArmoryMod.MODID, "geo/smoke_cluster_grenade.geo.json");
+    private static final ResourceLocation MODEL = new ResourceLocation(SbwArmoryMod.MODID, "geo/stun_grenade_thrown.geo.json");
     private static final ResourceLocation TEXTURE = new ResourceLocation(SbwArmoryMod.MODID, "textures/item/stun_grenade.png");
     private static final ResourceLocation ANIMATION = new ResourceLocation(SbwArmoryMod.MODID, "animations/smoke_cluster_grenade.animation.json");
 
