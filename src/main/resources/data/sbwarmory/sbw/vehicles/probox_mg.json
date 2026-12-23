@@ -160,7 +160,7 @@
       "Transform": "Turret",
       "Position": [
         0,
-        -1.9,
+        -1.62,
         -0.7969
       ],
       "MinPitch": -20,
@@ -382,5 +382,6 @@
     ]
   ],
   "TerrainCompatRotateRate": 1.5,
-  "InertiaRotateRate": 0.6
+  "InertiaRotateRate": 0.6,
+  "PassengerRenderScale": 0.85
 }
