@@ -19,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +35,10 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** A small tracked robot, driven from SuperbWarfare's monitor through its own camera, whose one job is repairing vehicles. */
+/**
+ * A small tracked robot, driven from SuperbWarfare's monitor through its own camera. Like SBW's repair
+ * tool, its arm repairs vehicles and burns the players and mobs it touches.
+ */
 public class EodRobotEntity extends Entity implements GeoEntity {
 
     public static final double MAX_CONTROL_DISTANCE = 64.0;
@@ -51,6 +55,10 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private static final double ARM_FORWARD = 1.3;
     private static final double ARM_HEIGHT = 0.6;
     private static final double ARM_REACH = 1.2;
+    private static final double BURN_REACH = 0.6;
+    private static final float BURN_DAMAGE = 1.0F;
+    /** Separate from the repair rate, so the burn stays far weaker than SBW's repair tool. */
+    private static final int BURN_INTERVAL = 2;
 
     private static final EntityDataAccessor<Integer> OPERATOR_ID =
             SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.INT);
@@ -58,6 +66,9 @@ public class EodRobotEntity extends Entity implements GeoEntity {
             SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> REPAIRING =
             SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Arm yaw relative to the body. */
+    private static final EntityDataAccessor<Float> AIM_YAW =
+            SynchedEntityData.defineId(EodRobotEntity.class, EntityDataSerializers.FLOAT);
 
     private static final RawAnimation DRIVE_ANIM = RawAnimation.begin().thenLoop("animation.eod_robot.drive");
     private static final RawAnimation DRIVE_BACK_ANIM = RawAnimation.begin().thenLoop("animation.eod_robot.drive_back");
@@ -74,6 +85,11 @@ public class EodRobotEntity extends Entity implements GeoEntity {
     private int inputTurn;
     private boolean inputRepair;
     private int inputAge;
+    private float inputYaw;
+
+    // Client only: AIM_YAW smoothed over ticks.
+    private float aimYaw;
+    private float aimYawO;
 
     // Client only: interpolation target, as a plain Entity would snap to every packet.
     private int lerpSteps;
@@ -113,10 +129,12 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         entityData.set(OPERATOR_ID, -1);
     }
 
-    public void setInput(int forward, int turn, boolean repair) {
+    /** Yaw is the operator's view in world degrees. */
+    public void setInput(int forward, int turn, boolean repair, float yaw) {
         inputForward = forward;
         inputTurn = turn;
         inputRepair = repair;
+        inputYaw = yaw;
         inputAge = 0;
     }
 
@@ -132,6 +150,8 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         super.tick();
         if (level().isClientSide) {
             tickLerp();
+            aimYawO = aimYaw;
+            aimYaw += Mth.wrapDegrees(entityData.get(AIM_YAW) - aimYaw) * 0.5F;
             return;
         }
 
@@ -157,37 +177,94 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         int drive = forward < 0 ? DRIVE_REVERSE : forward > 0 || turn != 0 ? DRIVE_FORWARD : DRIVE_STOP;
         entityData.set(DRIVE, (byte) drive);
         entityData.set(REPAIRING, repairing);
+        entityData.set(AIM_YAW, live ? Mth.wrapDegrees(inputYaw - getYRot()) : 0.0F);
         if (repairing && tickCount % VehicleRepair.INTERVAL == 0) {
-            repairNearby();
+            useArm();
         }
     }
 
-    private Vec3 facing() {
-        float yaw = getYRot() * Mth.DEG_TO_RAD;
-        return new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+    public float getAimYaw(float partialTick) {
+        return Mth.rotLerp(partialTick, aimYawO, aimYaw);
     }
 
-    private void repairNearby() {
-        Vec3 arm = position().add(facing().scale(ARM_FORWARD)).add(0, ARM_HEIGHT, 0);
+    private Vec3 facing() {
+        return Vec3.directionFromRotation(0, getYRot());
+    }
+
+    private Vec3 armPoint() {
+        Vec3 direction = Vec3.directionFromRotation(0, getYRot() + entityData.get(AIM_YAW));
+        return position().add(direction.scale(ARM_FORWARD)).add(0, ARM_HEIGHT, 0);
+    }
+
+    /** One tick at the arm point: burns a living thing there, otherwise repairs a vehicle. */
+    private void useArm() {
+        if (!(level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        Vec3 arm = armPoint();
+        LivingEntity victim = findVictim(arm);
+        boolean worked;
+        if (victim != null) {
+            worked = tickCount % BURN_INTERVAL == 0 && burn(victim);
+        } else {
+            VehicleEntity vehicle = findVehicle(arm);
+            worked = vehicle != null && VehicleRepair.repair(vehicle);
+        }
+        if (worked) {
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, arm.x, arm.y, arm.z, 2, 0.05, 0.05, 0.05, 0.1);
+            if (tickCount % 10 == 0) {
+                serverLevel.playSound(null, arm.x, arm.y, arm.z, SoundEvents.FIRE_AMBIENT, SoundSource.NEUTRAL, 1.0F, 1.6F);
+            }
+        }
+    }
+
+    /** Riders are left alone: the arm is on their vehicle. */
+    private LivingEntity findVictim(Vec3 arm) {
+        LivingEntity victim = null;
+        double best = BURN_REACH * BURN_REACH;
+        for (LivingEntity living : level().getEntitiesOfClass(LivingEntity.class, new AABB(arm, arm).inflate(BURN_REACH),
+                entity -> entity != operator && entity.isAlive() && entity.isPickable() && !entity.isSpectator()
+                        && !(entity.getVehicle() instanceof VehicleEntity))) {
+            double distance = distanceToSqr(living.getBoundingBox(), arm);
+            if (distance <= best) {
+                best = distance;
+                victim = living;
+            }
+        }
+        return victim;
+    }
+
+    private VehicleEntity findVehicle(Vec3 arm) {
         VehicleEntity target = null;
         double best = ARM_REACH * ARM_REACH;
         for (VehicleEntity vehicle : level().getEntitiesOfClass(VehicleEntity.class, new AABB(arm, arm).inflate(8.0))) {
             double slack = vehicle.getBbWidth() * 0.5;
-            AABB box = vehicle.getBoundingBox().inflate(slack, 0, slack);
-            Vec3 closest = new Vec3(Mth.clamp(arm.x, box.minX, box.maxX), Mth.clamp(arm.y, box.minY, box.maxY),
-                    Mth.clamp(arm.z, box.minZ, box.maxZ));
-            double distance = arm.distanceToSqr(closest);
+            double distance = distanceToSqr(vehicle.getBoundingBox().inflate(slack, 0, slack), arm);
             if (distance <= best) {
                 best = distance;
                 target = vehicle;
             }
         }
-        if (target != null && VehicleRepair.repair(target) && level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, arm.x, arm.y, arm.z, 4, 0.05, 0.05, 0.05, 0.1);
-            if (tickCount % 10 == 0) {
-                serverLevel.playSound(null, arm.x, arm.y, arm.z, SoundEvents.FIRE_AMBIENT, SoundSource.NEUTRAL, 1.0F, 1.6F);
-            }
+        return target;
+    }
+
+    private static double distanceToSqr(AABB box, Vec3 point) {
+        return point.distanceToSqr(Mth.clamp(point.x, box.minX, box.maxX), Mth.clamp(point.y, box.minY, box.maxY),
+                Mth.clamp(point.z, box.minZ, box.maxZ));
+    }
+
+    /** Credited to the operator, so PvP and team rules apply. Every hit counts and none knocks back. */
+    private boolean burn(LivingEntity victim) {
+        Vec3 motion = victim.getDeltaMovement();
+        boolean marked = victim.hurtMarked;
+        if (!victim.hurt(damageSources().thrown(this, operator), BURN_DAMAGE)) {
+            return false;
         }
+        victim.invulnerableTime = 0;
+        victim.setDeltaMovement(motion);
+        // Otherwise a player is sent the server's stale velocity on every hit.
+        victim.hurtMarked = marked;
+        return true;
     }
 
     @Override
@@ -273,6 +350,7 @@ public class EodRobotEntity extends Entity implements GeoEntity {
         entityData.define(OPERATOR_ID, -1);
         entityData.define(DRIVE, (byte) DRIVE_STOP);
         entityData.define(REPAIRING, false);
+        entityData.define(AIM_YAW, 0.0F);
     }
 
     @Override

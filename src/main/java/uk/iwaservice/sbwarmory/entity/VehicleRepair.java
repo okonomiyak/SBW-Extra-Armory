@@ -5,8 +5,8 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 /** Vehicle repair shared by the gas torch and the EOD robot. Only uses API that SBW 0.8.9.0 also has. */
 public final class VehicleRepair {
 
-    /** Ticks between two repair hits. */
-    public static final int INTERVAL = 2;
+    /** Ticks between two repair hits: SBW's repair tool hits every tick. */
+    public static final int INTERVAL = 1;
 
     /** One hit, the same amount as SBW's repair tool. False for wrecks and undamaged vehicles. */
     public static boolean repair(VehicleEntity vehicle) {

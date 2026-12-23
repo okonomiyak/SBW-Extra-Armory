@@ -90,7 +90,8 @@ public final class EodRobotControl {
         int forward = active ? (options.keyUp.isDown() ? 1 : 0) - (options.keyDown.isDown() ? 1 : 0) : 0;
         int turn = active ? (options.keyRight.isDown() ? 1 : 0) - (options.keyLeft.isDown() ? 1 : 0) : 0;
         ModNetworking.CHANNEL.sendToServer(new ControlEodRobotPacket(robot.getId(), (byte) forward, (byte) turn,
-                active && options.keyUse.isDown(), active && options.keyShift.isDown()));
+                active && options.keyUse.isDown(), active && options.keyShift.isDown(),
+                player.getYRot()));
     }
 
     private static void start(Minecraft mc, LocalPlayer player, EodRobotEntity target) {

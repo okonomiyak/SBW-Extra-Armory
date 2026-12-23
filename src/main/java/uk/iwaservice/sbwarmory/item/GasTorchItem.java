@@ -123,7 +123,7 @@ public class GasTorchItem extends Item implements GeoItem {
         if (target.getHealth() <= 0) {
             player.displayClientMessage(Component.translatable("message.sbwarmory.gas_torch.wreck"), true);
         } else if (VehicleRepair.repair(target)) {
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, hit.x, hit.y, hit.z, 4, 0.05, 0.05, 0.05, 0.1);
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, hit.x, hit.y, hit.z, 2, 0.05, 0.05, 0.05, 0.1);
             serverLevel.sendParticles(ParticleTypes.SMOKE, hit.x, hit.y, hit.z, 1, 0.05, 0.05, 0.05, 0.01);
             InteractionHand hand = player.getUsedItemHand();
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));

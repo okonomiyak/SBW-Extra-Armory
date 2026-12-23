@@ -280,7 +280,7 @@ public final class ModRegistry {
             () -> new uk.iwaservice.sbwarmory.item.ActiveDefenseSystemItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> GAS_TORCH_ITEM = ITEMS.register("gas_torch",
-            () -> new uk.iwaservice.sbwarmory.item.GasTorchItem(new Item.Properties().durability(600)));
+            () -> new uk.iwaservice.sbwarmory.item.GasTorchItem(new Item.Properties().durability(1200)));
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.EodRobotEntity>> EOD_ROBOT = ENTITY_TYPES.register(
             "eod_robot",
