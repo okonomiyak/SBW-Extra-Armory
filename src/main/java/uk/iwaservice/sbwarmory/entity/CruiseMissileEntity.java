@@ -19,7 +19,7 @@ import net.minecraft.world.phys.HitResult;
  * point, hovers out of sight for a few seconds, then falls straight down and hits a wide area with
  * damage (falling off with distance) rather than actually destroying blocks of terrain.
  */
-public class CruiseMissileEntity extends GunGrenadeEntity implements GuidedMissile {
+public class CruiseMissileEntity extends SbwGunGrenade implements GuidedMissile {
 
     private static final int SIREN_DELAY_TICKS = 30; // starts 1.5s after launch
 
@@ -54,11 +54,12 @@ public class CruiseMissileEntity extends GunGrenadeEntity implements GuidedMissi
         // FastThrowableProjectile has its own internal fuse (life) that silently self-destructs
         // (with zero power) once it runs out - our warmup + fall time can easily outlast the
         // default fuse, killing the missile a few ticks (blocks) short of the target. Disable it.
-        setLife(Integer.MAX_VALUE);
+        keepFlyingFromLaunch();
     }
 
     @Override
     public void tick() {
+        keepFlyingTick();
         if (level().isClientSide || detonated) {
             super.tick();
             return;

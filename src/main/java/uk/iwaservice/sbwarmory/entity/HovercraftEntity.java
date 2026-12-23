@@ -1,5 +1,6 @@
 package uk.iwaservice.sbwarmory.entity;
 
+import uk.iwaservice.sbwarmory.SbwApi;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -26,14 +27,14 @@ public class HovercraftEntity extends CivilianCarEntity {
         super.travel();
         // Only on the ground: airborne, SBW damps motion by just 0.99/tick, so thrust there piles up
         // into runaway speed (about 25x the land top speed).
-        if (isInFluidType() || isUnderWater() || isWreck() || !onGround()) return;
+        if (isInFluidType() || isUnderWater() || SbwApi.isWreck(this) || !onGround()) return;
 
         float power = getPower();
         Vec3 motion = getDeltaMovement();
         // Same as shipEngine: yaw -= 20 * horizontalSpeed * deltaRot * sign(power)
-        setYRot((float) (getYRot() - 20 * motion.horizontalDistance() * getDeltaRot() * (power > 0 ? 1 : -1)));
+        setYRot((float) (getYRot() - 20 * motion.horizontalDistance() * SbwApi.deltaRot(this) * (power > 0 ? 1 : -1)));
         // Same as shipEngine: motion += view * 0.11 * targetSpeed * power * min(|power|, 1)
-        double thrust = LAND_THRUST_SCALE * 0.11 * getTargetSpeed() * power * Math.min(Math.abs(power), 1f);
+        double thrust = LAND_THRUST_SCALE * 0.11 * SbwApi.targetSpeed(this) * power * Math.min(Math.abs(power), 1f);
         setDeltaMovement(motion.add(getViewVector(1f).scale(thrust)));
     }
 }

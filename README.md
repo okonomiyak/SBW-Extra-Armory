@@ -7,7 +7,7 @@ A [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) a
 ## Requirements
 
 - Minecraft 1.20.1, Forge 47.x
-- [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0+ (one jar runs on both 0.8.9.0 and 0.8.9.1+)
+- [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0+ with `sbwarmory-<version>.jar` (one jar runs on both 0.8.9.0 and 0.8.9.1+), or 0.8.8 with `sbwarmory-<version>-sbw0.8.8.jar` (no Advanced Target)
 - [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4+ (SuperbWarfare already requires this)
 
 ## Items
@@ -107,13 +107,30 @@ Press the decoy key in the cars to honk. On SuperbWarfare 0.8.9.0 the vehicles u
 ./gradlew build
 ```
 
-Requires JDK 21 available to the toolchain. Run configs: `./gradlew runClient` / `./gradlew runServer`. Add `-Psbw_runtime_file=8104849` to run on SuperbWarfare 0.8.9.0 (compilation always targets 0.8.9.1).
+Requires JDK 21 available to the toolchain. Run configs: `./gradlew runClient` / `./gradlew runServer`. Add `-Psbw_runtime_file=8104849` to run on SuperbWarfare 0.8.9.0 (that build still compiles against 0.8.9.1).
 
 Use the jar in `build/libs/` for real installs. The one in `build/devlibs/` keeps Mojang names and only works in `runClient`.
 
 After a SuperbWarfare update, run `python tools/sbw_compat_check.py <CurseForge file ID or jar path>` after `./gradlew compileJava` to check that every SuperbWarfare class and member the mod uses still exists.
 
 **Resource-only changes** (JSON/textures, no Java) need `./gradlew processResources` explicitly - `compileJava` alone does not re-copy them into `build/resources`.
+
+### The two SuperbWarfare versions
+
+One source tree builds one jar per SuperbWarfare line. Both jars end up in `build/libs/`.
+
+```
+./gradlew build               # SBW 0.8.9.x -> sbwarmory-<version>.jar
+./gradlew build -Psbw=0.8.8   # SBW 0.8.8   -> sbwarmory-<version>-sbw0.8.8.jar
+```
+
+`-Psbw=0.8.8` also works with `runClient` / `runServer` / `compileJava`, and with the compatibility check (`compileJava -Psbw=0.8.8`, then pass file ID `7270841`).
+
+- `src/main/` - everything shared.
+- `src/sbw089/`, `src/sbw088/` - `java` and `resources` for one version only. A class both versions need under one name (`SbwApi`, `SbwVersionHooks`, `SbwHandGrenade`, `SbwGunGrenade`) is in both.
+- A file in a version's `resources` replaces the shared file of the same path.
+- `src/sbw088/id_map.json` renames ids that differ in 0.8.8 (literal text replacement in `data/sbwarmory` while building).
+- `build.gradle` (`sbwTargets`) lists what the 0.8.8 jar leaves out; it also adds the vehicle/gun `ID` keys and drops the `Collision` hit boxes there.
 
 ## License
 

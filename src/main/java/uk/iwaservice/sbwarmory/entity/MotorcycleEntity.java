@@ -1,5 +1,6 @@
 package uk.iwaservice.sbwarmory.entity;
 
+import uk.iwaservice.sbwarmory.SbwApi;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -39,7 +40,7 @@ public class MotorcycleEntity extends CivilianCarEntity {
                 -MAX_LEAN_DEGREES, MAX_LEAN_DEGREES);
         lean += (target - lean) * LEAN_SMOOTHING;
 
-        setPrevRoll(getPrevRoll() + shownLean); // keep render interpolation continuous across the strip/re-add
+        SbwApi.setPrevRoll(this, SbwApi.prevRoll(this) + shownLean); // keep render interpolation continuous across the strip/re-add
         setZRot(getRoll() + lean);
     }
 }

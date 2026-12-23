@@ -1,7 +1,7 @@
 package uk.iwaservice.sbwarmory.item;
 
+import uk.iwaservice.sbwarmory.SbwApi;
 import com.atsuishio.superbwarfare.data.gun.Ammo;
-import com.atsuishio.superbwarfare.item.ammo.AmmoSupplierItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -52,11 +52,10 @@ public class InfiniteAmmoBoxItem extends Item {
      */
     @Override
     public boolean overrideStackedOnOther(ItemStack stack, Slot slot, ClickAction action, Player player) {
-        if (action != ClickAction.SECONDARY || !player.getAbilities().instabuild
-                || !(slot.getItem().getItem() instanceof AmmoSupplierItem supplier)) {
+        Ammo type = SbwApi.ammoOf(slot.getItem().getItem());
+        if (action != ClickAction.SECONDARY || !player.getAbilities().instabuild || type == null) {
             return false;
         }
-        Ammo type = supplier.getType();
         stack.getOrCreateTag().putString(TAG_TYPE, type.name());
         player.displayClientMessage(Component.translatable(type.translationKey).withStyle(type.color), true);
         return true;
@@ -73,8 +72,8 @@ public class InfiniteAmmoBoxItem extends Item {
             return;
         }
         Ammo type = typeOf(stack);
-        if (type.get(player) < type.getLimit()) {
-            type.set(player, type.getLimit());
+        if (type.get(player) < SbwApi.ammoLimit(type)) {
+            type.set(player, SbwApi.ammoLimit(type));
         }
     }
 

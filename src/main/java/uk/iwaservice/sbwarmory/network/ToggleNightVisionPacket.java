@@ -1,7 +1,6 @@
 package uk.iwaservice.sbwarmory.network;
 
 import uk.iwaservice.sbwarmory.item.NightVisionGogglesItem;
-import com.atsuishio.superbwarfare.init.ModSounds;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -34,7 +33,7 @@ public final class ToggleNightVisionPacket {
             NightVisionGogglesItem.toggleActive(head);
             boolean active = NightVisionGogglesItem.isActive(head);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    ModSounds.NIGHT_VISION_ACTIVATE.get(), SoundSource.PLAYERS, 0.6F, active ? 1.0F : 0.8F);
+                    uk.iwaservice.sbwarmory.SbwApi.nightVisionSound(), SoundSource.PLAYERS, 0.6F, active ? 1.0F : 0.8F);
         });
         ctx.setPacketHandled(true);
     }

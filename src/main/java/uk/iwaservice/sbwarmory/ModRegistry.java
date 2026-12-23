@@ -312,18 +312,10 @@ public final class ModRegistry {
     public static final RegistryObject<Item> EOD_ROBOT_ITEM = ITEMS.register("eod_robot",
             () -> new uk.iwaservice.sbwarmory.item.EodRobotItem(new Item.Properties().stacksTo(1)));
 
-    // Same size/tracking as SBW's own target.
-    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>> ADVANCED_TARGET = ENTITY_TYPES.register(
-            "advanced_target",
-            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>of(
-                            uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity::new, MobCategory.MISC)
-                    .sized(0.875f, 2.0f)
-                    .setTrackingRange(64)
-                    .setUpdateInterval(3)
-                    .build("advanced_target"));
-
-    public static final RegistryObject<Item> ADVANCED_TARGET_DEPLOYER_ITEM = ITEMS.register("advanced_target_deployer",
-            () -> new uk.iwaservice.sbwarmory.item.AdvancedTargetDeployerItem(new Item.Properties().stacksTo(1)));
+    // What only one SuperbWarfare version has; here so that the registration order stays put.
+    static {
+        SbwVersionHooks.register(ENTITY_TYPES, ITEMS);
+    }
 
     public static final RegistryObject<Item> INFINITE_AMMO_BOX_ITEM = ITEMS.register("infinite_ammo_box",
             () -> new uk.iwaservice.sbwarmory.item.InfiniteAmmoBoxItem(new Item.Properties().stacksTo(1)));
@@ -410,7 +402,7 @@ public final class ModRegistry {
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
                 output.accept(GAS_TORCH_ITEM.get());
                 output.accept(EOD_ROBOT_ITEM.get());
-                output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
+                SbwVersionHooks.addToTab(output);
                 output.accept(ICED_TEA_ITEM.get());
                 output.accept(WOK_ITEM.get());
                 output.accept(WOK_FRIED_RICE_ITEM.get());
@@ -432,11 +424,11 @@ public final class ModRegistry {
     /** Our vehicles, each as an SBW container (place it to deploy the vehicle), plus the vehicle refill items. */
     public static final RegistryObject<CreativeModeTab> VEHICLE_TAB = TABS.register("vehicles", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.sbwarmory.vehicles"))
-            .icon(() -> com.atsuishio.superbwarfare.item.container.ContainerBlockItem.createInstance(PROBOX_WAGON.get()))
+            .icon(() -> SbwApi.vehicleContainer(PROBOX_WAGON.get()))
             .withTabsBefore(TAB.getKey())
             .displayItems((params, output) -> {
                 for (var vehicle : java.util.List.of(PROBOX_WAGON, HIACE_VAN, LUXURY_SEDAN, PROBOX_MG, MOTORCYCLE, HOVERCRAFT, ASSAULT_BOAT, AAV7, LAV, LAV_NOGUN)) {
-                    output.accept(com.atsuishio.superbwarfare.item.container.ContainerBlockItem.createInstance(vehicle.get()));
+                    output.accept(SbwApi.vehicleContainer(vehicle.get()));
                 }
                 output.accept(VEHICLE_AMMO_BOX_ITEM.get());
                 output.accept(VEHICLE_BATTERY_PACK_ITEM.get());

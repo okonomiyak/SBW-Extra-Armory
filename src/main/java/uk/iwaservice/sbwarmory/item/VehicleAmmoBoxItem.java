@@ -1,5 +1,6 @@
 package uk.iwaservice.sbwarmory.item;
 
+import uk.iwaservice.sbwarmory.SbwApi;
 import com.atsuishio.superbwarfare.data.gun.GunProp;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import net.minecraft.network.chat.Component;
@@ -60,17 +61,8 @@ public class VehicleAmmoBoxItem extends Item {
             });
         }
 
-        // Smoke/chaff decoy launchers are tracked entirely separately from GunData - a plain
-        // synced int on the vehicle itself, capped by DefaultVehicleData's configured magazine size
-        // (0 for vehicles with no decoy hardware, so this is a no-op for those).
-        try {
-            int decoyMax = vehicle.computed().getDecoyMagazineSize();
-            if (vehicle.getDecoyCount() < decoyMax) {
-                vehicle.setDecoyCount(decoyMax);
-            }
-        } catch (NoSuchMethodError e) {
-            // SBW 0.8.9.0 has no decoy count (just a cooldown-driven ready flag) - nothing to refill.
-        }
+        // Smoke/chaff decoy launchers are tracked entirely separately from GunData, differently per SBW version.
+        SbwApi.refillDecoys(vehicle);
     }
 
     @Override

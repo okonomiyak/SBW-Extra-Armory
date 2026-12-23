@@ -1,0 +1,12 @@
+{
+  "superbwarfare:large_shell_he": "superbwarfare:he_5_inches",
+  "superbwarfare:small_shell_he": "superbwarfare:small_shell",
+  "superbwarfare:thermal_imaging_goggles": "superbwarfare:laser_unit",
+  "@#superbwarfare:aa_missile": "@superbwarfare:igla_9k38_missile",
+  "superbwarfare:car_horn": "superbwarfare:truck_horn",
+  "superbwarfare:sodayo_pick_up_engine": "superbwarfare:truck_engine",
+  "superbwarfare:textures/overlay/vehicle/weapon/icons/cannon_40mm_he.png": "superbwarfare:textures/screens/vehicle_weapon/cannon_30mm.png",
+  "superbwarfare:textures/overlay/vehicle/weapon/icons/": "superbwarfare:textures/screens/vehicle_weapon/",
+  "\"HudType\"": "\"MainWeaponHudType\"",
+  "\"superbwarfare:battle_of_wits\"": "\"!superbwarfare:ap_bullet\""
+}

@@ -12,7 +12,7 @@ import net.minecraft.world.phys.HitResult;
 import java.util.Random;
 
 /** Same split-before-impact behaviour as {@link SmokeClusterGrenadeEntity}, but the submunitions are live explosive grenades instead of smoke. */
-public class ClusterGrenadeEntity extends GunGrenadeEntity {
+public class ClusterGrenadeEntity extends SbwGunGrenade {
 
     private static final int SPREAD_AMOUNT = 3;
     private static final float SPREAD_ANGLE = 25f;
@@ -58,7 +58,7 @@ public class ClusterGrenadeEntity extends GunGrenadeEntity {
         serverLevel.sendParticles(ParticleTypes.POOF, getX(), getY(), getZ(), 10, 0.2, 0.2, 0.2, 0.02);
 
         for (int i = 0; i < SPREAD_AMOUNT; i++) {
-            GunGrenadeEntity bomblet = new GunGrenadeEntity(shooter, level, getDamageValue(), getExplosionDamageValue(), getExplosionRadiusValue());
+            GunGrenadeEntity bomblet = new GunGrenadeEntity(shooter, level, hitDamage(), blastDamage(), blastRadius());
             bomblet.setPos(getX(), getY(), getZ());
             bomblet.shoot(
                     getDeltaMovement().x,

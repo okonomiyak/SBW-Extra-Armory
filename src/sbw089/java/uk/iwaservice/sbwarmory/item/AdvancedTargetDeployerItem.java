@@ -25,7 +25,7 @@ public class AdvancedTargetDeployerItem extends Item {
         Player player = context.getPlayer();
 
         if (!level.isClientSide) {
-            AdvancedTargetEntity target = new AdvancedTargetEntity(ModRegistry.ADVANCED_TARGET.get(), level);
+            AdvancedTargetEntity target = new AdvancedTargetEntity(uk.iwaservice.sbwarmory.SbwVersionHooks.ADVANCED_TARGET.get(), level);
             float yaw = player != null ? player.getYRot() + 180f : 0f;
             target.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0f);
             target.setYHeadRot(yaw);

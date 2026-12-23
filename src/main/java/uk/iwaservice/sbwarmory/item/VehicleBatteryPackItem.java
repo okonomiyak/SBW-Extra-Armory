@@ -1,5 +1,6 @@
 package uk.iwaservice.sbwarmory.item;
 
+import uk.iwaservice.sbwarmory.SbwApi;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -31,7 +32,7 @@ public class VehicleBatteryPackItem extends Item {
             return;
         }
         if (vehicle.getEnergy() < vehicle.getMaxEnergy()) {
-            vehicle.setEnergy(vehicle.getMaxEnergy());
+            SbwApi.refillEnergy(vehicle);
         }
     }
 

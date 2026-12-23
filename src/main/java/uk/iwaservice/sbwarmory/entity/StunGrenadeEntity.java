@@ -25,7 +25,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * (the taser one: rooted in place + small electric damage) on everyone in range with line of sight.
  * The thrower is passed as the effect source, so SBW credits the shock damage to them.
  */
-public class StunGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
+public class StunGrenadeEntity extends SbwHandGrenade implements GeoEntity {
 
     private static final int FUSE_TICKS = 30;
     private static final double CLEARANCE = 0.25;
@@ -40,10 +40,9 @@ public class StunGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
     }
 
     public StunGrenadeEntity(LivingEntity shooter, Level level) {
-        super(shooter, level);
-        setLife(FUSE_TICKS);
-        setDamageValue(0f);
-        setExplosionDamageValue(0f);
+        super(shooter, level, FUSE_TICKS);
+        setHitDamage(0f);
+        setBlastDamage(0f);
     }
 
     @Override
@@ -57,6 +56,11 @@ public class StunGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
     }
 
     /** Called by SBW's FastThrowableProjectile when the fuse runs out (it discards us right after). */
+    @Override
+    protected boolean customBurst() {
+        return true;
+    }
+
     @Override
     public void causeExplode(Vec3 grenadePos) {
         if (!(level() instanceof ServerLevel serverLevel)) return;

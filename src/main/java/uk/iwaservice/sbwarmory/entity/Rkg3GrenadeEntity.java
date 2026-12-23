@@ -21,7 +21,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * first, and it goes off on impact. The direct hit matches SuperbWarfare's anti-tank RPG rocket; the
  * blast is token, so a near miss does next to nothing. GunGrenadeEntity supplies "hit, then explode".
  */
-public class Rkg3GrenadeEntity extends GunGrenadeEntity implements GeoEntity {
+public class Rkg3GrenadeEntity extends SbwGunGrenade implements GeoEntity {
 
     private static final float DAMAGE = 450f; // SBW's rpg.json, rpg_rocket_standard
     private static final float EXPLOSION_DAMAGE = 10f;
@@ -52,9 +52,9 @@ public class Rkg3GrenadeEntity extends GunGrenadeEntity implements GeoEntity {
         super(type, level);
         setOwner(shooter);
         setPos(shooter.getX(), shooter.getEyeY() - 0.1, shooter.getZ());
-        setDamageValue(DAMAGE);
-        setExplosionDamageValue(EXPLOSION_DAMAGE);
-        setExplosionRadiusValue(EXPLOSION_RADIUS);
+        setHitDamage(DAMAGE);
+        setBlastDamage(EXPLOSION_DAMAGE);
+        setBlastRadius(EXPLOSION_RADIUS);
     }
 
     public boolean isChuteOpen() {

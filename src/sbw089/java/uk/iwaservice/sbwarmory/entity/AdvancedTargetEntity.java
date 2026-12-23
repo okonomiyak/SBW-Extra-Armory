@@ -45,7 +45,7 @@ public class AdvancedTargetEntity extends TargetEntity {
             if (!level().isClientSide) {
                 discard();
                 if (!player.getAbilities().instabuild) {
-                    player.getInventory().placeItemBackInInventory(new ItemStack(ModRegistry.ADVANCED_TARGET_DEPLOYER_ITEM.get()));
+                    player.getInventory().placeItemBackInInventory(new ItemStack(uk.iwaservice.sbwarmory.SbwVersionHooks.ADVANCED_TARGET_DEPLOYER_ITEM.get()));
                 }
             }
         } else {
@@ -77,14 +77,14 @@ public class AdvancedTargetEntity extends TargetEntity {
     protected void tickDeath() {
         deathTime++;
         if (deathTime >= 100) {
-            spawnAtLocation(new ItemStack(ModRegistry.ADVANCED_TARGET_DEPLOYER_ITEM.get()));
+            spawnAtLocation(new ItemStack(uk.iwaservice.sbwarmory.SbwVersionHooks.ADVANCED_TARGET_DEPLOYER_ITEM.get()));
             remove(RemovalReason.KILLED);
         }
     }
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(ModRegistry.ADVANCED_TARGET_DEPLOYER_ITEM.get());
+        return new ItemStack(uk.iwaservice.sbwarmory.SbwVersionHooks.ADVANCED_TARGET_DEPLOYER_ITEM.get());
     }
 
     // SBW's own tip shows only the damage before armor; ours adds the post-armor damage and remaining HP.

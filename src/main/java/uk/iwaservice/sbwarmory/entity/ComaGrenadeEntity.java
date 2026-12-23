@@ -1,7 +1,7 @@
 package uk.iwaservice.sbwarmory.entity;
 
-import uk.iwaservice.sbwarmory.ModRegistry;
 import com.atsuishio.superbwarfare.entity.projectile.HandGrenadeEntity;
+import uk.iwaservice.sbwarmory.ModRegistry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +22,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * on impact, briefly slowing and blinding everyone caught nearby. Rendered via
  * {@link uk.iwaservice.sbwarmory.client.ComaGrenadeEntityRenderer}.
  */
-public class ComaGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
+public class ComaGrenadeEntity extends SbwHandGrenade implements GeoEntity {
 
     private static final double EFFECT_RADIUS = 5.0;
     private static final int EFFECT_DURATION_TICKS = 20; // 1s
@@ -35,9 +35,9 @@ public class ComaGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
     }
 
     public ComaGrenadeEntity(LivingEntity shooter, Level level) {
-        super(shooter, level);
-        setDamageValue(0f);
-        setExplosionDamageValue(0f);
+        super(shooter, level, 0);
+        setHitDamage(0f);
+        setBlastDamage(0f);
     }
 
     @Override

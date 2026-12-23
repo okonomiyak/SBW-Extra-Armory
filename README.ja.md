@@ -7,7 +7,7 @@ Minecraft 1.20.1 / Forge 47.x 向けの[SuperbWarfare](https://www.curseforge.co
 ## 必要な環境
 
 - Minecraft 1.20.1, Forge 47.x
-- [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0以上(1つのjarで0.8.9.0と0.8.9.1以降の両方に対応)
+- [SuperbWarfare](https://www.curseforge.com/minecraft/mc-mods/superb-warfare) 0.8.9.0以上は`sbwarmory-<version>.jar`(1つのjarで0.8.9.0と0.8.9.1以降の両方に対応)、0.8.8は`sbwarmory-<version>-sbw0.8.8.jar`(動く的(Advanced Target)なし)
 - [GeckoLib](https://www.curseforge.com/minecraft/mc-mods/geckolib) 4.4以上(SuperbWarfare自体が要求するので別途入れる必要はほぼない)
 
 ## アイテム一覧
@@ -107,13 +107,24 @@ SuperbWarfareのデータ駆動車両。SuperbWarfareの車両組立台で組み
 ./gradlew build
 ```
 
-JDK 21がツールチェーンから使える必要がある。実行構成: `./gradlew runClient` / `./gradlew runServer`。`-Psbw_runtime_file=8104849`を付けるとSuperbWarfare 0.8.9.0上で起動する(コンパイルは常に0.8.9.1が対象)。
+JDK 21がツールチェーンから使える必要がある。実行構成: `./gradlew runClient` / `./gradlew runServer`。`-Psbw_runtime_file=8104849`を付けるとSuperbWarfare 0.8.9.0上で起動する(このビルドのコンパイル対象は0.8.9.1のまま)。
 
 実際の環境に入れるのは`build/libs/`のjar。`build/devlibs/`のjarはMojang名のままで、`runClient`でしか動かない。
 
 SuperbWarfareが更新されたら、`./gradlew compileJava`のあとに`python tools/sbw_compat_check.py <CurseForgeのファイルIDかjarのパス>`を実行し、このModが使うSuperbWarfareのクラスとメンバーが残っているか確認する。
 
 **リソースだけの変更**(Java抜きのJSON/テクスチャ)は`./gradlew processResources`を明示的に実行すること — `compileJava`だけでは`build/resources`へ再コピーされない。
+
+### SuperbWarfareの2バージョン対応
+
+1つのソースからSuperbWarfareの系統ごとに1つずつjarをビルドする(どちらも`build/libs/`に出力)。
+
+```
+./gradlew build               # SBW 0.8.9.x -> sbwarmory-<version>.jar
+./gradlew build -Psbw=0.8.8   # SBW 0.8.8   -> sbwarmory-<version>-sbw0.8.8.jar
+```
+
+`src/main/`が共通、`src/sbw089/`と`src/sbw088/`がそのバージョン専用の`java`/`resources`(同じパスの共通ファイルは専用側が優先)。0.8.8で名前が違うIDは`src/sbw088/id_map.json`で置き換える。
 
 ## ライセンス
 

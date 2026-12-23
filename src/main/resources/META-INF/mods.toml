@@ -25,13 +25,13 @@ description='''SuperbWarfare addon adding extra weapons: cluster/smoke/spring gr
 [[dependencies.sbwarmory]]
     modId="superbwarfare"
     mandatory=true
-    versionRange="[0.8.9,)" # 0.8.9.0 reports itself as "0.8.9"; see SbwCompat
+    versionRange="@sbwRange@" # 0.8.9.0 reports itself as "0.8.9"; see SbwCompat
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.sbwarmory]]
     modId="geckolib"
     mandatory=true
-    versionRange="[4.4.0,)"
+    versionRange="@geckolibRange@"
     ordering="NONE"
     side="BOTH"

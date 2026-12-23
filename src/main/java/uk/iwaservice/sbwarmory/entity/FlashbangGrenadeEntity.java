@@ -1,7 +1,7 @@
 package uk.iwaservice.sbwarmory.entity;
 
-import uk.iwaservice.sbwarmory.ModRegistry;
 import com.atsuishio.superbwarfare.entity.projectile.HandGrenadeEntity;
+import uk.iwaservice.sbwarmory.ModRegistry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +24,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * instead of an explosion, applying {@link ModRegistry#FLASHBANG} to everyone with line of sight.
  * Duration scales with distance and with whether the target was looking toward the flash.
  */
-public class FlashbangGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
+public class FlashbangGrenadeEntity extends SbwHandGrenade implements GeoEntity {
 
     private static final int FUSE_TICKS = 30;
     private static final double CLEARANCE = 0.25;
@@ -41,10 +41,9 @@ public class FlashbangGrenadeEntity extends HandGrenadeEntity implements GeoEnti
     }
 
     public FlashbangGrenadeEntity(LivingEntity shooter, Level level) {
-        super(shooter, level);
-        setLife(FUSE_TICKS);
-        setDamageValue(0f);
-        setExplosionDamageValue(0f);
+        super(shooter, level, FUSE_TICKS);
+        setHitDamage(0f);
+        setBlastDamage(0f);
     }
 
     @Override
@@ -58,6 +57,11 @@ public class FlashbangGrenadeEntity extends HandGrenadeEntity implements GeoEnti
     }
 
     /** Called by SBW's FastThrowableProjectile when the fuse runs out (it discards us right after). */
+    @Override
+    protected boolean customBurst() {
+        return true;
+    }
+
     @Override
     public void causeExplode(Vec3 grenadePos) {
         if (!(level() instanceof ServerLevel serverLevel)) return;

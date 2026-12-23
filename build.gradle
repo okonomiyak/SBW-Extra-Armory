@@ -7,12 +7,43 @@ plugins {
 version = mod_version
 group = mod_group_id
 
+// One source tree, one jar per SuperbWarfare line: `-Psbw=0.8.8` selects SBW 0.8.8, the default is 0.8.9.x.
+// src/main is shared; src/sbw089 or src/sbw088 is added on top. Classes both versions need under the same
+// name (SbwApi, SbwVersionHooks) live in both of those and not in src/main.
+// - A resource in the version dir replaces the file of the same path in src/main.
+// - sharedExcludes: files/folders of src/main/resources that this version's jar leaves out.
+// - src/<version dir>/id_map.json (optional, a flat {"0.8.9 id": "that version's id"} object): replaced as
+//   literal text, in file order, in every data/sbwarmory/**/*.json of this version's jar.
+def sbwTargets = [
+    '0.8.9': [dir: 'sbw089', file: '8689629', classifier: '', sbwRange: '[0.8.9,)', geckolibRange: '[4.4.0,)',
+              sharedExcludes: [], legacyData: false],
+    '0.8.8': [dir: 'sbw088', file: '7270841', classifier: 'sbw0.8.8', sbwRange: '[0.8.8,0.8.9)', geckolibRange: '[4.4.6,)',
+              sharedExcludes: ['data/sbwarmory/sbw/loot', 'data/sbwarmory/sbw/vehicle_skins'], legacyData: true],
+]
+def sbwVersion = (findProperty('sbw') ?: '0.8.9').toString()
+def sbwTarget = sbwTargets[sbwVersion]
+if (sbwTarget == null) {
+    throw new GradleException("Unknown -Psbw=${sbwVersion}; use one of ${sbwTargets.keySet()}")
+}
+def versionResources = "src/${sbwTarget.dir}/resources"
+
+sourceSets.main {
+    java.srcDir "src/${sbwTarget.dir}/java"
+    // The version dir comes first: processResources keeps the first copy of a duplicated path.
+    resources.srcDirs = [versionResources, 'src/main/resources']
+    // Each version has its own output folder, so nothing of one gets into the other's jar without a clean.
+    output.resourcesDir = layout.buildDirectory.dir("resources/main-${sbwTarget.dir}").get().asFile
+}
+
 base {
     archivesName = mod_id
 }
 
 // mods.toml's version = "${file.jarVersion}" resolves from this manifest attribute at mod load.
 tasks.named('jar', Jar) {
+    // sbwarmory-<version>.jar (0.8.9.x; the CurseForge workflow needs that exact name) or
+    // sbwarmory-<version>-sbw0.8.8.jar.
+    archiveClassifier = sbwTarget.classifier
     manifest {
         attributes(['Implementation-Version': project.version])
     }
@@ -74,19 +105,23 @@ dependencies {
     // Hard dependency: SmokeClusterGrenadeEntity extends SuperbWarfare's GunGrenadeEntity directly.
     // Compiled against 0.8.9.1-hotfix; the same jar also runs on 0.8.9.0 (see SbwCompat).
     // Run the dev client/server on 0.8.9.0 with `-Psbw_runtime_file=8104849`.
+    // With -Psbw=0.8.8 the file is 7270841 (SBW 0.8.8).
     // `python tools/sbw_compat_check.py 8104849` (after compileJava) lists what 0.8.9.0 lacks; only the
-    // version-guarded spots should show - ClientModEvents.ModernVehicleRenderers and VehicleAmmoBoxItem's decoys.
-    def sbwCompileFile = project.findProperty('sbw_file') ?: '8689629'
+    // version-guarded spots should show - SbwVersionHooks.ModernVehicleRenderers, AssaultBoatRenderer and SbwApi's decoys.
+    def sbwCompileFile = project.findProperty('sbw_file') ?: sbwTarget.file
     modCompileOnly "curse.maven:superb-warfare-1218165:${sbwCompileFile}"
     modRuntimeOnly "curse.maven:superb-warfare-1218165:${project.findProperty('sbw_runtime_file') ?: sbwCompileFile}"
 
     // Simple Bedrock Model, the model library SBW 0.8.9.1+ bundles (jar-in-jar) and loads at runtime.
     // AssaultBoatRenderer turns bones through its BoneState API, so it is needed to compile only.
     // Same coordinates SBW 0.8.9.1 builds against.
-    modCompileOnly 'com.github.mcmodderanchor:simplebedrockmodel:2.5.1-forge-mc1.20.1'
     // Simple Bedrock Model's model classes extend MAE types (it bundles mae-1.1.4 as jar-in-jar),
     // so javac needs MAE to see VehicleModelInstance's supertypes. Plain library on Maven Central.
-    compileOnly 'com.maydaymemory:mae:1.1.4'
+    // SBW 0.8.8 has neither.
+    if (sbwVersion == '0.8.9') {
+        modCompileOnly 'com.github.mcmodderanchor:simplebedrockmodel:2.5.1-forge-mc1.20.1'
+        compileOnly 'com.maydaymemory:mae:1.1.4'
+    }
 
     // GrenadeCarbineItem/GrenadeCarbineItemModel compile directly against GeckoLib's renderer API.
     modImplementation 'curse.maven:geckolib-388172:8285794'
@@ -100,11 +135,77 @@ dependencies {
     modRuntimeOnly 'maven.modrinth:u6dRKJwZ:MdKE2PdF' // JEI 15.20.0.128
 }
 
-// SBW 0.8.9.0 renders vehicles with GeckoLib, which only loads geo files from geo/ - ship a copy of
+// SBW 0.8.8 and 0.8.9.0 render vehicles with GeckoLib, which only loads geo files from geo/ - ship a copy of
 // each vehicle model there too (referenced by the "Model" block in assets/sbwarmory/sbw/vehicles/*.json).
 tasks.named('processResources', ProcessResources) {
-    from('src/main/resources/assets/sbwarmory/models/bedrock/vehicle') {
-        include '*.geo.json'
-        into 'assets/sbwarmory/geo/vehicle'
+    // Copy tasks don't remove files that are no longer a source (moved, or newly excluded).
+    def outputDir = sourceSets.main.output.resourcesDir
+    doFirst {
+        delete outputDir
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def sharedRoot = file('src/main/resources').toPath()
+    def sharedExcludes = sbwTarget.sharedExcludes
+    inputs.property 'sharedExcludes', sharedExcludes
+    exclude { element ->
+        def path = element.relativePath.pathString
+        element.file.toPath().startsWith(sharedRoot) && sharedExcludes.any { path == it || path.startsWith(it + '/') }
+    }
+    for (root in [versionResources, 'src/main/resources']) {
+        from("${root}/assets/sbwarmory/models/bedrock/vehicle") {
+            include '*.geo.json'
+            into 'assets/sbwarmory/geo/vehicle'
+        }
+    }
+    // Token replacement rather than expand(): mods.toml's literal ${file.jarVersion} must survive.
+    def tokens = [sbwRange: sbwTarget.sbwRange, geckolibRange: sbwTarget.geckolibRange]
+    inputs.properties tokens
+    filesMatching('META-INF/mods.toml') {
+        filter(org.apache.tools.ant.filters.ReplaceTokens, tokens: tokens)
+    }
+
+    // Rewrites of the copied JSON for versions that need them; the sources are never touched.
+    def idMapFile = file("src/${sbwTarget.dir}/id_map.json") // outside resources/, so isn't packaged
+    def legacyData = sbwTarget.legacyData
+    if (idMapFile.exists()) {
+        inputs.file idMapFile
+    }
+    inputs.property 'legacyData', legacyData
+    doLast {
+        def rewrite = { String pattern, Closure<String> change ->
+            fileTree(dir: outputDir, include: pattern).each { File json ->
+                def text = json.getText('UTF-8')
+                def changed = change(json, text)
+                if (changed != text) {
+                    json.setText(changed, 'UTF-8')
+                }
+            }
+        }
+        if (idMapFile.exists()) {
+            // A flat {"0.8.9 text": "replacement"} object, applied as literal text in file order.
+            def unescape = { String s -> s.replaceAll(/\\(.)/) { all, c -> c } }
+            def idMap = (idMapFile.getText('UTF-8') =~ /"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+                    .collect { [unescape(it[1]), unescape(it[2])] }
+            rewrite('data/sbwarmory/**/*.json') { json, text ->
+                idMap.inject(text) { result, pair -> result.replace(pair[0], pair[1]) }
+            }
+        }
+        if (legacyData) {
+            // SBW 0.8.8 has no "Collision" OBB part (SbwCompat strips it for 0.8.9.0 while loading; 0.8.8 has
+            // no loading event, so it is done here).
+            def box = /\{\s*"Part"\s*:\s*"Collision"[^{}]*\}/
+            rewrite('data/sbwarmory/sbw/vehicles/*.json') { json, text ->
+                text.replaceAll(box + /\s*,\s*/, '').replaceAll(/\s*,\s*/ + box, '')
+            }
+            // Without an "ID" key SBW 0.8.8 falls back to the file name, with a warning on every reload.
+            for (kind in ['data', 'assets']) {
+                for (folder in ['vehicles', 'guns']) {
+                    rewrite("${kind}/sbwarmory/sbw/${folder}/*.json") { json, text ->
+                        def id = "sbwarmory:${json.name - '.json'}"
+                        text.contains('"ID"') ? text : text.replaceFirst(/\{/, "{\n  \"ID\": \"${id}\",")
+                    }
+                }
+            }
+        }
     }
 }

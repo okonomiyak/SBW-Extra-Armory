@@ -1,9 +1,6 @@
 package uk.iwaservice.sbwarmory.entity;
 
-import com.atsuishio.superbwarfare.entity.projectile.Blu43Entity;
-import com.atsuishio.superbwarfare.entity.projectile.C4Entity;
-import com.atsuishio.superbwarfare.entity.projectile.ClaymoreEntity;
-import com.atsuishio.superbwarfare.entity.projectile.Tm62Entity;
+import uk.iwaservice.sbwarmory.SbwApi;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -19,8 +16,7 @@ public final class ExplosiveDefusal {
     public static final int TICKS = 60;
 
     public static boolean isDefusable(Entity entity) {
-        return !entity.isRemoved() && (entity instanceof C4Entity || entity instanceof ClaymoreEntity
-                || entity instanceof Blu43Entity || entity instanceof Tm62Entity);
+        return !entity.isRemoved() && SbwApi.isExplosive(entity);
     }
 
     /** The defusable explosive nearest to the point and within reach of it, or null. */
@@ -46,13 +42,11 @@ public final class ExplosiveDefusal {
         if (!isDefusable(entity)) {
             return false;
         }
-        if (entity instanceof C4Entity c4) {
-            c4.defuse();
+        if (SbwApi.defuseC4(entity)) {
             return true;
         }
         // By id: the mines have no defuse of their own.
-        String id = entity instanceof ClaymoreEntity ? "claymore_mine"
-                : entity instanceof Blu43Entity ? "blu_43_mine" : "tm_62";
+        String id = SbwApi.mineItemId(entity);
         entity.spawnAtLocation(new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", id))));
         entity.discard();
         return true;
