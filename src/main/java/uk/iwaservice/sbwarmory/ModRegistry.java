@@ -75,7 +75,7 @@ public final class ModRegistry {
             () -> new uk.iwaservice.sbwarmory.item.WokFriedRiceItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> FRIED_RICE_ITEM = ITEMS.register("fried_rice",
-            () -> new Item(new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder()
+            () -> new uk.iwaservice.sbwarmory.item.FriedRiceItem(new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder()
                     .nutrition(10)
                     .saturationMod(0.8f)
                     .effect(() -> new net.minecraft.world.effect.MobEffectInstance(
