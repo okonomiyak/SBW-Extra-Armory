@@ -27,12 +27,14 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModRegistry.COMA_GRENADE.get(), ComaGrenadeEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.FLASHBANG_GRENADE.get(), uk.iwaservice.sbwarmory.client.FlashbangGrenadeEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.STUN_GRENADE.get(), uk.iwaservice.sbwarmory.client.StunGrenadeEntityRenderer::new);
+        event.registerEntityRenderer(ModRegistry.RKG_3.get(), uk.iwaservice.sbwarmory.client.Rkg3GrenadeEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.THROWING_KNIFE.get(), ThrowingKnifeEntityRenderer::new);
-        event.registerEntityRenderer(ModRegistry.SRAW_MISSILE.get(), BasicProjectileRenderer::new);
+        event.registerEntityRenderer(ModRegistry.SRAW_MISSILE.get(), uk.iwaservice.sbwarmory.client.SrawMissileEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.CRUISE_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.BEAST_MISSILE.get(), BasicProjectileRenderer::new);
         event.registerEntityRenderer(ModRegistry.MUSHROOM_CLOUD.get(), MushroomCloudEntityRenderer::new);
         event.registerEntityRenderer(ModRegistry.ACTIVE_DEFENSE_SYSTEM.get(), ActiveDefenseSystemRenderer::new);
+        event.registerEntityRenderer(ModRegistry.EOD_ROBOT.get(), uk.iwaservice.sbwarmory.client.EodRobotRenderer::new);
         // Same look as SBW's target.
         event.registerEntityRenderer((net.minecraft.world.entity.EntityType) ModRegistry.ADVANCED_TARGET.get(),
                 (net.minecraft.client.renderer.entity.EntityRendererProvider) com.atsuishio.superbwarfare.client.renderer.entity.TargetRenderer::new);

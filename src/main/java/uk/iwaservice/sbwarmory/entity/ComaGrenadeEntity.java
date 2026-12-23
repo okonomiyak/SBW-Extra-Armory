@@ -19,8 +19,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * A non-lethal utility grenade (zero damage) that bursts into a cloud of {@link ModRegistry#COMA}
- * on impact, briefly slowing and blinding everyone caught nearby. Renders as the (recolored) smoke
- * cluster grenade model via {@link uk.iwaservice.sbwarmory.client.ComaGrenadeEntityRenderer}.
+ * on impact, briefly slowing and blinding everyone caught nearby. Rendered via
+ * {@link uk.iwaservice.sbwarmory.client.ComaGrenadeEntityRenderer}.
  */
 public class ComaGrenadeEntity extends HandGrenadeEntity implements GeoEntity {
 

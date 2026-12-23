@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ICI",
+    "MTM",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "M": {
+      "item": "superbwarfare:motor"
+    },
+    "T": {
+      "item": "sbwarmory:gas_torch"
+    },
+    "B": {
+      "item": "superbwarfare:battery"
+    }
+  },
+  "result": {
+    "item": "sbwarmory:eod_robot",
+    "count": 1
+  }
+}

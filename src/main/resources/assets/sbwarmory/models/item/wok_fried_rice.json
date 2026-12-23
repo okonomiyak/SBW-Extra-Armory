@@ -1,0 +1,21 @@
+{
+ "gui_light": "side",
+ "loader": "forge:separate_transforms",
+ "textures": {
+  "particle": "sbwarmory:item/wok"
+ },
+ "base": {
+  "parent": "sbwarmory:item/wok_fried_rice_base"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "sbwarmory:item/wok_fried_rice_still"
+  },
+  "ground": {
+   "parent": "sbwarmory:item/wok_fried_rice_still"
+  },
+  "fixed": {
+   "parent": "sbwarmory:item/wok_fried_rice_still"
+  }
+ }
+}

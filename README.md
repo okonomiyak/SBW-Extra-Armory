@@ -24,6 +24,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | **Coma Grenade** | Non-lethal. Puts every living entity within 5 blocks into a 1-second coma (slowed and blinded). |
 | **Flashbang Grenade** | Bounces, then goes off after 1.5 s. Anyone within 12 blocks with line of sight is blinded white for up to 7 s (shorter if far away or facing away); mobs lose their target. |
 | **Stun Grenade** | Same throw and fuse. Applies SuperbWarfare's taser shock to everything within 6 blocks that isn't behind cover - including the thrower. |
+| **RKG-3 Anti-Tank Grenade** | Opens a small chute, falls head first and explodes on impact. A direct hit matches SuperbWarfare's anti-tank RPG rocket; the blast itself is very weak. |
 | **Throwing Knife** | A thrown blade using SuperbWarfare's generic bullet entity, so headshots get its native damage multiplier. Flies dead straight (zero gravity). |
 
 ### Guns
@@ -38,6 +39,7 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | Item | Description |
 |---|---|
 | **Cruise Missile Designator** | Right-click to aim down the sight (spyglass-style scope overlay, scroll to zoom), then hold left-click to call in a cruise missile at the marked point. The missile hovers out of sight for a few seconds (with an air-raid siren warning everyone nearby), then falls and hits a wide configurable area. Consumed on use. |
+| **Artillery Designator** | Same call-in system, but for an artillery barrage: a single ranging round lands on the marked point, then a dozen of SuperbWarfare's HE shells come down scattered around it. Shell count, spread and damage are configurable. Consumed on use. |
 | **Beast Missile Designator** | Same call-in system, played for laughs - the "siren" is SuperbWarfare's own senpai mob growl, the missile takes twice as long to arrive, and impact scatters rock debris with a comedic voice line instead of a mushroom cloud. |
 
 ### Defense
@@ -45,6 +47,8 @@ Items are in the **SBW Extra Armory** creative tab; vehicles have their own **SB
 | Item | Description |
 |---|---|
 | **Active Defense System** | A placeable tripod that destroys incoming grenades, primed TNT and swelling creepers within 5 blocks, once every 5 seconds. Guided missiles are not intercepted. Also intercepts LesRaisins Tactical Equipments grenades if that mod is installed. Fragile - one hit breaks it. |
+| **Gas Torch** | Hold right-click on a damaged vehicle within 4 blocks to repair it (same rate as SuperbWarfare's repair tool). Repair only - no damage, no fire, and wrecks can't be fixed. 1200 uses; repair it with blaze powder in an anvil. |
+| **EOD Robot** | A small tracked robot that repairs vehicles and burns players and mobs, driven with SuperbWarfare's monitor. Right-click it with the monitor to link, then right-click to drive it through its camera (move keys to drive, hold use to work the arm, which turns with your view: it repairs vehicles at the same speed as SuperbWarfare's repair tool and burns any player or mob it touches (about 10 damage per second, armor applies), but never damages vehicles; sneak to exit). Holding use with the arm on a SuperbWarfare C4, Claymore, BLU-43 or TM-62 for 3 seconds defuses it, whoever placed it, and drops it as an item; while one is in reach the arm does nothing else. Claymores do not react to the robot and it is too small to set off a TM-62, but a BLU-43 goes off if the robot itself drives onto it. Range 64 blocks, keep the monitor in hand. A monitor linked to a drone must be unlinked first; SuperbWarfare's monitor-clearing recipe also removes the robot link. 40 HP; sneak + empty hand picks it up. |
 | **Advanced Target** | Like SuperbWarfare's target, but right-click it with an empty hand to open a settings screen for max health, armor and armor toughness. Hits show damage before/after armor and remaining HP on the action bar. Sneak + empty hand to pick it up. Craft: SBW Target Deployer + comparator + iron ingot. |
 
 All cruise-missile and defense system balance (damage, footprint, timing, siren volume) is configurable server-side in `config/sbwarmory-server.toml`.
@@ -61,6 +65,7 @@ All cruise-missile and defense system balance (damage, footprint, timing, siren 
 | Item | Description |
 |---|---|
 | **Iced Tea** | Drinks fast. Guaranteed 10-second coma. |
+| **Wok / Fried Rice** | Fill the wok with 2 wheat, an egg, a raw porkchop and wheat seeds, then hold use to toss it 3 times. Letting go early starts over. You keep the empty wok. Eating the rice gives 30 seconds of Fire Resistance. |
 
 ### Creative-only utilities
 

@@ -6,10 +6,10 @@
   "loader": "forge:separate_transforms",
   "perspectives": {
     "gui": {
-      "parent": "sbwarmory:item/laser_designator_icon"
+      "parent": "sbwarmory:item/beast_missile_designator_icon"
     }
   },
   "textures": {
-    "particle": "sbwarmory:item/laser_designator_icon"
+    "particle": "sbwarmory:item/soflam_beast_icon"
   }
 }

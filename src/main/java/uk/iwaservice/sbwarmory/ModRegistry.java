@@ -67,6 +67,21 @@ public final class ModRegistry {
                     .fast()
                     .build())));
 
+    /** Empty wok; crafted with ingredients into {@link #WOK_FRIED_RICE_ITEM} and handed back when the rice is done. */
+    public static final RegistryObject<Item> WOK_ITEM = ITEMS.register("wok",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> WOK_FRIED_RICE_ITEM = ITEMS.register("wok_fried_rice",
+            () -> new uk.iwaservice.sbwarmory.item.WokFriedRiceItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> FRIED_RICE_ITEM = ITEMS.register("fried_rice",
+            () -> new uk.iwaservice.sbwarmory.item.FriedRiceItem(new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(10)
+                    .saturationMod(0.8f)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 600, 0), 1.0F)
+                    .build())));
+
     public static final RegistryObject<SimpleParticleType> MUSHROOM_PUFF = PARTICLE_TYPES.register("mushroom_puff",
             () -> new SimpleParticleType(false));
 
@@ -179,6 +194,18 @@ public final class ModRegistry {
     public static final RegistryObject<Item> STUN_GRENADE_ITEM = ITEMS.register("stun_grenade",
             () -> new uk.iwaservice.sbwarmory.item.StunGrenadeItem(new Item.Properties().stacksTo(16)));
 
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity>> RKG_3 = ENTITY_TYPES.register(
+            "rkg_3",
+            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity>of(
+                            uk.iwaservice.sbwarmory.entity.Rkg3GrenadeEntity::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f)
+                    .clientTrackingRange(6)
+                    .updateInterval(1)
+                    .build("rkg_3"));
+
+    public static final RegistryObject<Item> RKG_3_ITEM = ITEMS.register("rkg_3",
+            () -> new uk.iwaservice.sbwarmory.item.Rkg3GrenadeItem(new Item.Properties().stacksTo(8)));
+
     public static final RegistryObject<Item> SRAW_LAUNCHER_ITEM = ITEMS.register("sraw_launcher",
             SrawLauncherItem::new);
 
@@ -201,6 +228,9 @@ public final class ModRegistry {
 
     public static final RegistryObject<Item> BEAST_MISSILE_DESIGNATOR_ITEM = ITEMS.register("beast_missile_designator",
             () -> new uk.iwaservice.sbwarmory.item.BeastMissileDesignatorItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ARTILLERY_DESIGNATOR_ITEM = ITEMS.register("artillery_designator",
+            () -> new uk.iwaservice.sbwarmory.item.ArtilleryDesignatorItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> NIGHT_VISION_GOGGLES_ITEM = ITEMS.register("night_vision_goggles",
             () -> new uk.iwaservice.sbwarmory.item.NightVisionGogglesItem(new Item.Properties().stacksTo(1)));
@@ -267,6 +297,21 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ACTIVE_DEFENSE_SYSTEM_ITEM = ITEMS.register("active_defense_system",
             () -> new uk.iwaservice.sbwarmory.item.ActiveDefenseSystemItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> GAS_TORCH_ITEM = ITEMS.register("gas_torch",
+            () -> new uk.iwaservice.sbwarmory.item.GasTorchItem(new Item.Properties().durability(1200)));
+
+    public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.EodRobotEntity>> EOD_ROBOT = ENTITY_TYPES.register(
+            "eod_robot",
+            () -> EntityType.Builder.<uk.iwaservice.sbwarmory.entity.EodRobotEntity>of(
+                            uk.iwaservice.sbwarmory.entity.EodRobotEntity::new, MobCategory.MISC)
+                    .sized(0.85f, 0.9f)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build("eod_robot"));
+
+    public static final RegistryObject<Item> EOD_ROBOT_ITEM = ITEMS.register("eod_robot",
+            () -> new uk.iwaservice.sbwarmory.item.EodRobotItem(new Item.Properties().stacksTo(1)));
+
     // Same size/tracking as SBW's own target.
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.AdvancedTargetEntity>> ADVANCED_TARGET = ENTITY_TYPES.register(
             "advanced_target",
@@ -298,16 +343,16 @@ public final class ModRegistry {
                     .build("mushroom_cloud"));
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> PROBOX_WAGON =
-            civilianCar("probox_wagon", 3.0f, 2.625f);
+            civilianCar("probox_wagon", 2.25f, 1.95f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> HIACE_VAN =
-            civilianCar("hiace_van", 3.0f, 3.625f);
+            civilianCar("hiace_van", 2.25f, 2.6f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> LUXURY_SEDAN =
-            civilianCar("luxury_sedan", 3.375f, 3.25f);
+            civilianCar("luxury_sedan", 2.5f, 2.0f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.CivilianCarEntity>> PROBOX_MG =
-            civilianCar("probox_mg", 3.0f, 2.625f);
+            civilianCar("probox_mg", 2.25f, 1.95f);
 
     public static final RegistryObject<EntityType<uk.iwaservice.sbwarmory.entity.HovercraftEntity>> HOVERCRAFT =
             vehicle("hovercraft", uk.iwaservice.sbwarmory.entity.HovercraftEntity::new, 3.0f, 2.0f);
@@ -360,13 +405,20 @@ public final class ModRegistry {
                 output.accept(SRAW_MISSILE_ITEM.get());
                 output.accept(SRAW_MISSILE_BLUEPRINT_ITEM.get());
                 output.accept(LASER_DESIGNATOR_ITEM.get());
+                output.accept(ARTILLERY_DESIGNATOR_ITEM.get());
                 output.accept(BEAST_MISSILE_DESIGNATOR_ITEM.get());
                 output.accept(ACTIVE_DEFENSE_SYSTEM_ITEM.get());
+                output.accept(GAS_TORCH_ITEM.get());
+                output.accept(EOD_ROBOT_ITEM.get());
                 output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
                 output.accept(ICED_TEA_ITEM.get());
+                output.accept(WOK_ITEM.get());
+                output.accept(WOK_FRIED_RICE_ITEM.get());
+                output.accept(FRIED_RICE_ITEM.get());
                 output.accept(COMA_GRENADE_ITEM.get());
                 output.accept(FLASHBANG_GRENADE_ITEM.get());
                 output.accept(STUN_GRENADE_ITEM.get());
+                output.accept(RKG_3_ITEM.get());
                 output.accept(NIGHT_VISION_GOGGLES_ITEM.get());
                 output.accept(NIGHT_VISION_GOGGLES_RED_ITEM.get());
                 output.accept(HELMET_BLUE_ITEM.get());

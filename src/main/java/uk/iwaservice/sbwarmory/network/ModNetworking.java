@@ -23,6 +23,8 @@ public final class ModNetworking {
                 ToggleNightVisionPacket::encode, ToggleNightVisionPacket::decode, ToggleNightVisionPacket::handle);
         CHANNEL.registerMessage(id++, SetAdvancedTargetPacket.class,
                 SetAdvancedTargetPacket::encode, SetAdvancedTargetPacket::decode, SetAdvancedTargetPacket::handle);
+        CHANNEL.registerMessage(id++, ControlEodRobotPacket.class,
+                ControlEodRobotPacket::encode, ControlEodRobotPacket::decode, ControlEodRobotPacket::handle);
     }
 
     private ModNetworking() {}

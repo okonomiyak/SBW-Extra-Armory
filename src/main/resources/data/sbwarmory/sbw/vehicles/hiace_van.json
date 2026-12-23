@@ -5,90 +5,90 @@
     {
       "Part": "Collision",
       "Size": [
-        1.45375,
-        1.0,
-        4.0425
+        1.0903,
+        0.75,
+        3.0319
       ],
       "Position": [
-        0.0,
-        1.0,
-        -0.05875
+        0,
+        0.75,
+        -0.0441
       ]
     },
     {
       "Size": [
-        0.1875,
-        0.595,
-        0.595
+        0.1406,
+        0.4463,
+        0.4463
       ],
       "Position": [
-        1.26375,
-        0.595,
-        2.20875
+        0.9478,
+        0.4463,
+        1.6566
       ],
       "Part": "WheelLeft"
     },
     {
       "Size": [
-        0.1875,
-        0.595,
-        0.595
+        0.1406,
+        0.4463,
+        0.4463
       ],
       "Position": [
-        -1.26375,
-        0.595,
-        2.20875
+        -0.9478,
+        0.4463,
+        1.6566
       ],
       "Part": "WheelRight"
     },
     {
       "Size": [
-        0.1875,
-        0.595,
-        0.595
+        0.1406,
+        0.4463,
+        0.4463
       ],
       "Position": [
-        1.26375,
-        0.595,
-        -2.20875
+        0.9478,
+        0.4463,
+        -1.6566
       ],
       "Part": "WheelLeft"
     },
     {
       "Size": [
-        0.1875,
-        0.595,
-        0.595
+        0.1406,
+        0.4463,
+        0.4463
       ],
       "Position": [
-        -1.26375,
-        0.595,
-        -2.20875
+        -0.9478,
+        0.4463,
+        -1.6566
       ],
       "Part": "WheelRight"
     },
     {
       "Size": [
-        1.45375,
-        0.84375,
-        4.0425
+        1.0903,
+        0.6328,
+        3.0319
       ],
       "Position": [
-        0.0,
-        1.15625,
-        -0.05875
+        0,
+        0.8672,
+        -0.0441
       ]
     },
     {
       "Size": [
-        1.3625,
-        0.83125,
-        3.6125
+        1.0219,
+        0.6234,
+        2.7094
       ],
       "Position": [
-        0.0,
-        2.83125,
-        -0.4875
+        0,
+        2.1234,
+        -0.3656
       ]
     }
   ],
@@ -97,9 +97,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.725,
-        0.92,
-        1.7125
+        -0.5437,
+        0.38,
+        1.2844
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -109,9 +109,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -2.25,
+          -1.75,
           0.1375,
-          1.9125
+          1.4344
         ]
       }
     },
@@ -119,9 +119,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.725,
-        0.92,
-        1.7125
+        0.5438,
+        0.38,
+        1.2844
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -131,9 +131,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          2.25,
+          1.75,
           0.1375,
-          1.9125
+          1.4344
         ]
       }
     },
@@ -141,9 +141,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.75,
-        0.68,
-        0.2875
+        -0.5625,
+        0.3,
+        0.2156
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -153,9 +153,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -2.25,
+          -1.75,
           0.1375,
-          0.2875
+          0.2156
         ]
       }
     },
@@ -163,9 +163,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.0,
-        0.68,
-        0.2875
+        0,
+        0.3,
+        0.2156
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -175,9 +175,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -2.25,
+          -1.75,
           0.1375,
-          0.2875
+          0.2156
         ]
       }
     },
@@ -185,9 +185,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.75,
-        0.68,
-        0.2875
+        0.5625,
+        0.3,
+        0.2156
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -197,9 +197,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          2.25,
+          1.75,
           0.1375,
-          0.2875
+          0.2156
         ]
       }
     },
@@ -207,9 +207,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.775,
-        0.68,
-        -1.25
+        0.5813,
+        0.3,
+        -0.9375
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -219,9 +219,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          0.75,
+          0.5625,
           0.1375,
-          -4.75
+          -3.5625
         ]
       },
       "Orientation": -90
@@ -230,9 +230,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.775,
-        0.68,
-        -1.25
+        -0.5812,
+        0.3,
+        -0.9375
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -242,9 +242,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -0.75,
+          -0.5625,
           0.1375,
-          -4.75
+          -3.5625
         ]
       },
       "Orientation": 90
@@ -253,9 +253,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        0.68,
-        0.68,
-        -3.15
+        0.51,
+        0.3,
+        -2.3625
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -265,9 +265,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          0.75,
+          0.5625,
           0.1375,
-          -4.75
+          -3.5625
         ]
       },
       "Orientation": -90
@@ -276,9 +276,9 @@
       "IsEnclosed": true,
       "Transform": "Vehicle",
       "Position": [
-        -0.68,
-        0.68,
-        -3.15
+        -0.51,
+        0.3,
+        -2.3625
       ],
       "RotateWithVehicle": true,
       "MinPitch": -60,
@@ -288,9 +288,9 @@
       "DismountInfo": {
         "Transform": "Vehicle",
         "Position": [
-          -0.75,
+          -0.5625,
           0.1375,
-          -4.75
+          -3.5625
         ]
       },
       "Orientation": 90
@@ -300,7 +300,7 @@
   "EngineInfo": {
     "Buoyancy": 0,
     "EnergyCostRate": 28,
-    "WheelRotSpeed": 1.4,
+    "WheelRotSpeed": 1.8667,
     "WheelDifferential": 0.5,
     "MaxForwardSpeedRate": 1.48,
     "MaxBackwardSpeedRate": 1.1,
@@ -311,7 +311,7 @@
   },
   "UpStep": 1.1,
   "Mass": 3.2,
-  "RotateOffsetHeight": 3.0,
+  "RotateOffsetHeight": 2.25,
   "DamageModifiers": [
     "All - 2",
     "minecraft:lava + 2",
@@ -349,7 +349,7 @@
     "ExplosionRadius": 5
   },
   "ThirdPersonCameraPos": [
-    0.0,
+    0,
     0.625,
     3.75
   ],
@@ -375,26 +375,27 @@
   "HornSound": "superbwarfare:car_horn",
   "TerrainCompat": [
     [
-      1.26375,
-      0.0,
-      2.20875
+      0.9478,
+      0,
+      1.6566
     ],
     [
-      -1.26375,
-      0.0,
-      2.20875
+      -0.9478,
+      0,
+      1.6566
     ],
     [
-      1.26375,
-      0.0,
-      -2.20875
+      0.9478,
+      0,
+      -1.6566
     ],
     [
-      -1.26375,
-      0.0,
-      -2.20875
+      -0.9478,
+      0,
+      -1.6566
     ]
   ],
   "TerrainCompatRotateRate": 1.5,
-  "InertiaRotateRate": 0.6
+  "InertiaRotateRate": 0.6,
+  "PassengerRenderScale": 0.85
 }
