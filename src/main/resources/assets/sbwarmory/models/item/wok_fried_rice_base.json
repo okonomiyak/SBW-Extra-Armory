@@ -1,0 +1,76 @@
+{
+ "parent": "builtin/entity",
+ "textures": {
+  "particle": "sbwarmory:item/wok"
+ },
+ "display": {
+  "firstperson_righthand": {
+   "rotation": [
+    4,
+    -64,
+    0
+   ],
+   "translation": [
+    -4.5,
+    2.6,
+    -8
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    4,
+    116,
+    0
+   ],
+   "translation": [
+    -4.5,
+    2.6,
+    -8
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    72,
+    -90,
+    0
+   ],
+   "translation": [
+    0,
+    6.6,
+    -0.6
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    72,
+    90,
+    0
+   ],
+   "translation": [
+    0,
+    6.6,
+    -0.6
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

@@ -67,6 +67,21 @@ public final class ModRegistry {
                     .fast()
                     .build())));
 
+    /** Empty wok; crafted with ingredients into {@link #WOK_FRIED_RICE_ITEM} and handed back when the rice is done. */
+    public static final RegistryObject<Item> WOK_ITEM = ITEMS.register("wok",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> WOK_FRIED_RICE_ITEM = ITEMS.register("wok_fried_rice",
+            () -> new uk.iwaservice.sbwarmory.item.WokFriedRiceItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> FRIED_RICE_ITEM = ITEMS.register("fried_rice",
+            () -> new Item(new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(10)
+                    .saturationMod(0.8f)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 600, 0), 1.0F)
+                    .build())));
+
     public static final RegistryObject<SimpleParticleType> MUSHROOM_PUFF = PARTICLE_TYPES.register("mushroom_puff",
             () -> new SimpleParticleType(false));
 
@@ -393,6 +408,9 @@ public final class ModRegistry {
                 output.accept(EOD_ROBOT_ITEM.get());
                 output.accept(ADVANCED_TARGET_DEPLOYER_ITEM.get());
                 output.accept(ICED_TEA_ITEM.get());
+                output.accept(WOK_ITEM.get());
+                output.accept(WOK_FRIED_RICE_ITEM.get());
+                output.accept(FRIED_RICE_ITEM.get());
                 output.accept(COMA_GRENADE_ITEM.get());
                 output.accept(FLASHBANG_GRENADE_ITEM.get());
                 output.accept(STUN_GRENADE_ITEM.get());
