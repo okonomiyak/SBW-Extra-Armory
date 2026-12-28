@@ -1,7 +1,5 @@
 package uk.iwaservice.sbwarmory.entity;
 
-import com.atsuishio.superbwarfare.entity.vehicle.base.GeoVehicleEntity;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
@@ -11,15 +9,10 @@ import net.minecraft.world.level.Level;
  * Extends GeoVehicleEntity (not plain VehicleEntity) because SBW 0.8.9.0 renders vehicles through
  * GeckoLib and needs a GeoAnimatable; 0.8.9.1+ ignores it (see SbwCompat).
  */
-public class CivilianCarEntity extends GeoVehicleEntity {
+public class CivilianCarEntity extends AddonVehicleEntity {
 
     public CivilianCarEntity(EntityType<? extends CivilianCarEntity> type, Level level) {
         super(type, level);
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return super.hurt(OwnVehicleRpgDamage.unblock(this, source), amount);
     }
 
     @Override

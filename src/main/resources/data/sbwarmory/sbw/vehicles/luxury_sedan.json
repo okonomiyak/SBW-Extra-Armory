@@ -200,7 +200,7 @@
   "RotateOffsetHeight": 1.875,
   "DamageModifiers": [
     "All - 2",
-    "minecraft:lava + 2",
+    "minecraft:lava - -2",
     "All * 0.6",
     "minecraft:arrow * 0.2",
     "minecraft:trident * 0.4",
@@ -227,7 +227,7 @@
     "@superbwarfare:c4 * 2",
     "@superbwarfare:mortar_shell * 4",
     "@#superbwarfare:aa_missile * 1.5",
-    "$entity.getSourceAngle(source, 0.25) * damage"
+    "@#superbwarfare:at_rocket * 0.667"
   ],
   "VehicleContainerType": "Large",
   "DestroyInfo": {
@@ -283,5 +283,5 @@
   ],
   "TerrainCompatRotateRate": 1.5,
   "InertiaRotateRate": 0.6,
-  "PassengerRenderScale": 0.85
+  "PassengerRenderScale": 0.95
 }

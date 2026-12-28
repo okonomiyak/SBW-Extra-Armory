@@ -492,7 +492,7 @@
   },
   "DamageModifiers": [
     "All - 13",
-    "minecraft:lava + 13",
+    "minecraft:lava - -13",
     "minecraft:lava * 10",
     "@minecraft:tnt * 3",
     "@minecraft:tnt_minecart * 3",
@@ -521,7 +521,7 @@
     "@superbwarfare:mortar_shell * 1.1",
     "@superbwarfare:gun_grenade * 1.5",
     "@superbwarfare:javelin_missile * 0.8",
-    "$entity.getSourceAngle(source, 0.15) * damage"
+    "@#superbwarfare:at_rocket * 0.667"
   ],
   "CollisionLevel": {
     "Level": 3,

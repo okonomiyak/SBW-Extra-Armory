@@ -192,6 +192,15 @@ tasks.named('processResources', ProcessResources) {
                 idMap.inject(text) { result, pair -> result.replace(pair[0], pair[1]) }
             }
         }
+        // SBW reads a damage modifier it can't parse as "immune to everything". This is the 0.8.8 syntax, which every
+        // version reads: no "x + 2" (write "x - -2") and no 0.8.9.1+ "$..." scripts (see AddonVehicleEntity).
+        fileTree(dir: outputDir, include: 'data/sbwarmory/sbw/vehicles/*.json').each { File json ->
+            new groovy.json.JsonSlurper().parse(json, 'UTF-8').DamageModifiers.each { String modifier ->
+                if (!(modifier ==~ /(@#|#|@)?\w+(:\w+)?\s*[-*]?\s*([+-]?\d+(\.\d*)?)?/)) {
+                    throw new GradleException("${json.name}: damage modifier not readable by every SBW version: ${modifier}")
+                }
+            }
+        }
         if (legacyData) {
             // SBW 0.8.8 has no "Collision" OBB part (SbwCompat strips it for 0.8.9.0 while loading; 0.8.8 has
             // no loading event, so it is done here).
